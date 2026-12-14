@@ -45,6 +45,12 @@ export const DEFAULT_RSS_FEEDS: RssFeedSource[] = [
   { name: 'ESPN MLB', url: 'https://www.espn.com/espn/rss/mlb/news', category: 'baseball' },
   { name: 'ESPN NHL', url: 'https://www.espn.com/espn/rss/nhl/news', category: 'ice-hockey' },
   { name: 'ESPN Soccer', url: 'https://www.espn.com/espn/rss/soccer/news', category: 'football' },
+  // Google News RSS (free, query-based) - headlines + link-back only.
+  { name: 'Google News - Football', url: 'https://news.google.com/rss/search?q=football+soccer+match&hl=en-US&gl=US&ceid=US:en', category: 'football' },
+  { name: 'Google News - Basketball', url: 'https://news.google.com/rss/search?q=NBA+basketball&hl=en-US&gl=US&ceid=US:en', category: 'basketball' },
+  { name: 'Google News - Formula 1', url: 'https://news.google.com/rss/search?q=Formula+1+F1&hl=en-US&gl=US&ceid=US:en', category: 'formula-1' },
+  { name: 'Google News - Tennis', url: 'https://news.google.com/rss/search?q=tennis+ATP+WTA&hl=en-US&gl=US&ceid=US:en', category: 'tennis' },
+  { name: 'Google News - Cricket', url: 'https://news.google.com/rss/search?q=cricket+match&hl=en-US&gl=US&ceid=US:en', category: 'cricket' },
 ];
 
 function decodeEntities(value: string): string {

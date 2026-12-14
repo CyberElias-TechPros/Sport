@@ -1,8 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { resetPasswordWithToken } from '@/lib/server/auth';
+import { getClientIp, rateLimit } from '@/lib/server/rate-limit';
 
 export async function POST(request: NextRequest) {
   try {
+    const ip = getClientIp(request);
+    const rl = rateLimit(`reset:${ip}`, 10, 15 * 60 * 1000);
+    if (!rl.ok) {
+      return NextResponse.json({ error: 'Too many requests. Please try again later.' }, { status: 429 });
+    }
     const body = (await request.json().catch(() => ({}))) as { token?: string; password?: string };
     const token = String(body.token ?? '').trim();
     const password = String(body.password ?? '');

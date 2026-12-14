@@ -7,6 +7,7 @@ type Provider = { key: string; name: string; kind: string; enabled: boolean; rig
 
 type RunResult = Record<string, unknown>;
 type Report = { id: string; entity_type: string; entity_id: string; reason: string; details: string | null; status: string; created_at: string };
+type IngestionRun = { id: string; action: string; metadata: unknown; created_at: string };
 
 export default function AdminPage() {
   const [providers, setProviders] = useState<Provider[]>([]);
@@ -15,6 +16,7 @@ export default function AdminPage() {
   const [result, setResult] = useState<RunResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [reports, setReports] = useState<Report[]>([]);
+  const [runs, setRuns] = useState<IngestionRun[]>([]);
   const [emailMsg, setEmailMsg] = useState<string | null>(null);
   const [emailBusy, setEmailBusy] = useState(false);
 
@@ -24,6 +26,15 @@ export default function AdminPage() {
       if (!res.ok) return;
       const body = (await res.json()) as { data?: Report[] };
       setReports(Array.isArray(body.data) ? body.data : []);
+    } catch { /* ignore */ }
+  }
+
+  async function loadRuns() {
+    try {
+      const res = await fetch('/api/v1/admin/ingestion/runs', { cache: 'no-store' });
+      if (!res.ok) return;
+      const body = (await res.json()) as { data?: IngestionRun[] };
+      setRuns(Array.isArray(body.data) ? body.data : []);
     } catch { /* ignore */ }
   }
 
@@ -38,6 +49,7 @@ export default function AdminPage() {
       setProviders(Array.isArray(body.data) ? body.data : []);
       setStatus('ready');
       void loadReports();
+      void loadRuns();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Failed to load providers');
       setStatus('error');
@@ -59,6 +71,7 @@ export default function AdminPage() {
       const body = (await res.json()) as { data?: RunResult; error?: { message?: string } };
       if (!res.ok) throw new Error(body.error?.message ?? `HTTP ${res.status}`);
       setResult(body.data ?? {});
+      void loadRuns();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Ingestion failed');
     } finally {
@@ -207,6 +220,31 @@ export default function AdminPage() {
                         <button key={s} type="button" className="event-sport-filter" onClick={() => void setReportStatus(r.id, s)}>{s}</button>
                       ))}
                     </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+
+          <section className="page-panel" aria-label="Recent ingestion runs" style={{ marginTop: 16 }}>
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">INGESTION HISTORY</p>
+                <h2>Recent runs</h2>
+              </div>
+              <button type="button" className="event-sport-filter" onClick={() => void loadRuns()}>Refresh</button>
+            </div>
+            {runs.length === 0 ? (
+              <p style={{ marginTop: 8, opacity: 0.8 }}>No ingestion runs logged yet.</p>
+            ) : (
+              <div style={{ display: 'grid', gap: 10, marginTop: 12 }}>
+                {runs.map((r) => (
+                  <div key={r.id} className="page-panel" style={{ padding: 12 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+                      <strong>{r.action}</strong>
+                      <span style={{ opacity: 0.8, fontSize: 13 }}>{new Date(r.created_at).toLocaleString()}</span>
+                    </div>
+                    <pre style={{ margin: '8px 0 0', whiteSpace: 'pre-wrap', fontSize: 12, opacity: 0.85 }}>{JSON.stringify(r.metadata)}</pre>
                   </div>
                 ))}
               </div>

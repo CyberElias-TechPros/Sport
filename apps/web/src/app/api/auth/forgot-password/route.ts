@@ -1,9 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createPasswordResetToken } from '@/lib/server/auth';
 import { isEmailConfigured, sendEmail } from '@/lib/server/email';
+import { getClientIp, rateLimit } from '@/lib/server/rate-limit';
 
 export async function POST(request: NextRequest) {
   try {
+    const ip = getClientIp(request);
+    const rl = rateLimit(`forgot:${ip}`, 5, 15 * 60 * 1000);
+    if (!rl.ok) {
+      return NextResponse.json({ error: 'Too many requests. Please try again later.' }, { status: 429 });
+    }
     const body = (await request.json().catch(() => ({}))) as { email?: string };
     const email = String(body.email ?? '').trim().toLowerCase();
     if (!email || !email.includes('@')) {

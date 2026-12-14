@@ -1,8 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createUser, createSession, sessionCookieOptions, SESSION_COOKIE_NAME } from '@/lib/server/auth';
+import { getClientIp, rateLimit } from '@/lib/server/rate-limit';
 
 export async function POST(request: NextRequest) {
   try {
+    const ip = getClientIp(request);
+    const rl = rateLimit(`register:${ip}`, 5, 60 * 60 * 1000);
+    if (!rl.ok) {
+      return NextResponse.json({ error: 'Too many account creation attempts. Please try again later.' }, { status: 429 });
+    }
+
     const body = (await request.json()) as { email?: string; password?: string; displayName?: string };
     const email = String(body.email ?? '').trim().toLowerCase();
     const password = String(body.password ?? '');

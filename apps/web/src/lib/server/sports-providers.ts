@@ -37,6 +37,12 @@ const ESPN_LEAGUES: EspnLeague[] = [
   { espnSport: 'soccer', espnLeague: 'uefa.champions', sportSlug: 'football', competitionName: 'UEFA Champions League', competitionSlug: 'uefa-champions-league' },
   { espnSport: 'soccer', espnLeague: 'usa.1', sportSlug: 'football', competitionName: 'MLS', competitionSlug: 'mls' },
   { espnSport: 'racing', espnLeague: 'f1', sportSlug: 'formula-1', competitionName: 'Formula 1', competitionSlug: 'formula-1-world-championship' },
+  { espnSport: 'tennis', espnLeague: 'atp', sportSlug: 'tennis', competitionName: 'ATP Tennis', competitionSlug: 'atp-tour' },
+  { espnSport: 'tennis', espnLeague: 'wta', sportSlug: 'tennis', competitionName: 'WTA Tennis', competitionSlug: 'wta-tour' },
+  { espnSport: 'golf', espnLeague: 'pga', sportSlug: 'golf', competitionName: 'PGA Tour', competitionSlug: 'pga-tour' },
+  { espnSport: 'mma', espnLeague: 'ufc', sportSlug: 'mma', competitionName: 'UFC', competitionSlug: 'ufc' },
+  { espnSport: 'football', espnLeague: 'college-football', sportSlug: 'american-football', competitionName: 'NCAA Football', competitionSlug: 'ncaa-football' },
+  { espnSport: 'basketball', espnLeague: 'mens-college-basketball', sportSlug: 'basketball', competitionName: "NCAA Men's Basketball", competitionSlug: 'ncaa-mens-basketball' },
 ];
 
 function mapEspnStatus(state: unknown, name: unknown): NormalizedEvent['status'] {

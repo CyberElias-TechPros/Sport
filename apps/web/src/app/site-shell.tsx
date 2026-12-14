@@ -10,6 +10,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <div className="site-footer__inner">
           <p>Sporteefied · Every Sport. Every Story. Every Fan.</p>
           <nav aria-label="Footer links">
+            <Link href="/about">About</Link>
             <Link href="/news">News</Link>
             <Link href="/sports">Sports</Link>
             <Link href="/communities">Communities</Link>

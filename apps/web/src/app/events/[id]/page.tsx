@@ -1,7 +1,7 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { DataState } from '../../data-state';
-
 import { dbQuery, isDatabaseConfigured } from '@/lib/server/db';
 
 type EventDetail = {
@@ -75,6 +75,22 @@ function labelForStatus(status: string) {
   return status.charAt(0).toUpperCase() + status.slice(1);
 }
 
+export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+  const event = await loadEvent(params.id).catch(() => null);
+  if (!event) return { title: 'Event not found' };
+  const home = event.participants.find((p) => p.side === 'home')?.name ?? 'TBD';
+  const away = event.participants.find((p) => p.side === 'away')?.name ?? 'TBD';
+  const title = `${home} vs ${away} — ${event.sport.name}`;
+  const description = `${labelForStatus(event.status)} ${event.sport.name}${event.competition ? ` ${event.competition.name}` : ''}: ${home} vs ${away}. ${event.venue ? `Venue: ${event.venue}. ` : ''}Live score, schedule, and details on Sporteefied.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: `/events/${event.id}` },
+    openGraph: { title, description, type: 'website', url: `/events/${event.id}` },
+    twitter: { card: 'summary', title, description },
+  };
+}
+
 export default async function EventDetailPage({ params }: { params: { id: string } }) {
   const { id } = params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
@@ -91,9 +107,30 @@ export default async function EventDetailPage({ params }: { params: { id: string
 
   const home = event?.participants.find((p) => p.side === 'home') ?? event?.participants[0] ?? null;
   const away = event?.participants.find((p) => p.side === 'away') ?? event?.participants[1] ?? null;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sporteefied.vercel.app';
+  const homeName = home?.name ?? 'TBD';
+  const awayName = away?.name ?? 'TBD';
+
+  const jsonLd = event ? {
+    '@context': 'https://schema.org',
+    '@type': 'SportsEvent',
+    name: `${homeName} vs ${awayName}`,
+    sport: event.sport.name,
+    startDate: event.startTimeUtc,
+    eventStatus: event.status === 'cancelled' ? 'https://schema.org/EventCancelled'
+      : event.status === 'postponed' ? 'https://schema.org/EventPostponed'
+      : 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: event.venue ? { '@type': 'Place', name: event.venue } : undefined,
+    homeTeam: home ? { '@type': 'SportsTeam', name: home.name } : undefined,
+    awayTeam: away ? { '@type': 'SportsTeam', name: away.name } : undefined,
+    url: `${siteUrl}/events/${event.id}`,
+    description: `${event.sport.name}${event.competition ? ` - ${event.competition.name}` : ''}: ${homeName} vs ${awayName}`,
+  } : null;
 
   return (
     <main className="page-container content-page">
+      {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
       <nav className="breadcrumb" aria-label="Breadcrumb">
         <Link href="/events">Events</Link>
         <span aria-hidden="true">/</span>
@@ -108,7 +145,7 @@ export default async function EventDetailPage({ params }: { params: { id: string
         <>
           <header className="page-intro">
             <p className="eyebrow">{event.sport.name}{event.competition ? ` · ${event.competition.name}` : ''}</p>
-            <h1>{home?.name ?? 'TBD'} <span style={{ opacity: 0.7 }}>vs</span> {away?.name ?? 'TBD'}</h1>
+            <h1>{homeName} <span style={{ opacity: 0.7 }}>vs</span> {awayName}</h1>
             <p>{formatDate(event.startTimeUtc)}{event.venue ? ` · ${event.venue}` : ''}</p>
           </header>
 
@@ -141,7 +178,7 @@ export default async function EventDetailPage({ params }: { params: { id: string
 
             <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginTop: 20 }}>
               <div><dt className="eyebrow">Status</dt><dd>{labelForStatus(event.status)}</dd></div>
-              <div><dt className="eyebrow">Kickoff / Start</dt><dd>{formatDate(event.startTimeUtc)}</dd></div>
+              <div><dt className="eyebrow">Start</dt><dd>{formatDate(event.startTimeUtc)}</dd></div>
               <div><dt className="eyebrow">Venue</dt><dd>{event.venue || 'TBA'}</dd></div>
               <div><dt className="eyebrow">Round</dt><dd>{event.round || '—'}</dd></div>
             </dl>
@@ -151,8 +188,9 @@ export default async function EventDetailPage({ params }: { params: { id: string
             </p>
           </section>
 
-          <div style={{ marginTop: 16 }}>
+          <div style={{ marginTop: 16, display: 'flex', gap: 16, flexWrap: 'wrap' }}>
             <Link className="text-link" href={`/sports/${event.sport.slug}`}>More {event.sport.name} <span aria-hidden="true">→</span></Link>
+            <Link className="text-link" href="/events">All events <span aria-hidden="true">→</span></Link>
           </div>
         </>
       )}

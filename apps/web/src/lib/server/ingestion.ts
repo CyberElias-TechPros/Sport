@@ -184,7 +184,7 @@ export async function runRssNewsIngestion() {
     }
   }
 
-  return {
+  const result = {
     provider: 'rss-news',
     feeds: DEFAULT_RSS_FEEDS.length,
     failedFeeds,
@@ -193,20 +193,24 @@ export async function runRssNewsIngestion() {
     note: 'Headlines/summaries/links only. No full-article republishing.',
     feedResults: feedResults.slice(0, 10),
   };
+  await logIngestion('rss-news', result as unknown as Record<string, unknown>);
+  return result;
 }
 
 export async function runMockIngestion() {
   if (!isDatabaseConfigured()) throw new Error('Database not configured');
   const events = mockEvents();
   const result = await upsertNormalizedEvents(events);
-  return { provider: 'mock', ...result, note: 'Demo data only. No external licensed feed.' };
+  const out = { provider: 'mock', ...result, note: 'Demo data only. No external licensed feed.' };
+  await logIngestion('mock-sports', out as unknown as Record<string, unknown>);
+  return out;
 }
 
 export async function runEspnSportsIngestion() {
   if (!isDatabaseConfigured()) throw new Error('Database not configured');
   const { events, leaguesFetched, leaguesFailed, errors } = await fetchEspnScoreboardEvents();
   const result = await upsertNormalizedEvents(events);
-  return {
+  const out = {
     provider: 'espn-scoreboard',
     ...result,
     leaguesFetched,
@@ -214,6 +218,20 @@ export async function runEspnSportsIngestion() {
     errors: errors.slice(0, 5),
     note: 'Factual score/schedule data from public ESPN scoreboard endpoints (keyless). Attribution retained in event metadata.',
   };
+  await logIngestion('espn-sports', out as unknown as Record<string, unknown>);
+  return out;
+}
+
+async function logIngestion(action: string, metadata: Record<string, unknown>) {
+  try {
+    await dbQuery(
+      `insert into public.audit_logs (action, entity_type, entity_id, metadata)
+       values ($1, 'ingestion', $2, $3::jsonb)`,
+      [action, action, JSON.stringify(metadata)],
+    );
+  } catch {
+    // best-effort logging only
+  }
 }
 
 export async function runAllFreeIngestion() {
@@ -222,8 +240,10 @@ export async function runAllFreeIngestion() {
     runRssNewsIngestion(),
     runEspnSportsIngestion(),
   ]);
-  return {
+  const result = {
     rssNews: rss.status === 'fulfilled' ? rss.value : { error: rss.reason instanceof Error ? rss.reason.message : 'failed' },
     espnSports: espn.status === 'fulfilled' ? espn.value : { error: espn.reason instanceof Error ? espn.reason.message : 'failed' },
   };
+  await logIngestion('all-free', result as unknown as Record<string, unknown>);
+  return result;
 }

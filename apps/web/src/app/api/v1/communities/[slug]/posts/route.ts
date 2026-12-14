@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { dbQuery, isDatabaseConfigured } from '@/lib/server/db';
 import { getCurrentUser } from '@/lib/server/auth';
+import { getClientIp, rateLimit } from '@/lib/server/rate-limit';
 
 export async function GET(_request: NextRequest, { params }: { params: { slug: string } }) {
   if (!isDatabaseConfigured()) return Response.json({ data: [], source: 'sample' });
@@ -40,6 +41,9 @@ export async function GET(_request: NextRequest, { params }: { params: { slug: s
 }
 
 export async function POST(request: NextRequest, { params }: { params: { slug: string } }) {
+  const ip = getClientIp(request);
+  const rl = rateLimit(`post:${ip}`, 20, 15 * 60 * 1000);
+  if (!rl.ok) return NextResponse.json({ error: { code: 'RATE_LIMITED', message: 'Too many posts. Please slow down.' } }, { status: 429 });
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: { code: 'UNAUTHORIZED', message: 'Authentication required.' } }, { status: 401 });
   if (!isDatabaseConfigured()) return NextResponse.json({ error: { code: 'DB_NOT_CONFIGURED', message: 'Database not configured.' } }, { status: 503 });

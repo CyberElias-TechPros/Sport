@@ -1,8 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { authenticateUser, createSession, sessionCookieOptions, SESSION_COOKIE_NAME } from '@/lib/server/auth';
+import { getClientIp, rateLimit } from '@/lib/server/rate-limit';
 
 export async function POST(request: NextRequest) {
   try {
+    const ip = getClientIp(request);
+    const rl = rateLimit(`login:${ip}`, 10, 10 * 60 * 1000);
+    if (!rl.ok) {
+      return NextResponse.json({ error: 'Too many sign-in attempts. Please try again later.' }, { status: 429 });
+    }
+
     const body = (await request.json()) as { email?: string; password?: string };
     const email = String(body.email ?? '').trim().toLowerCase();
     const password = String(body.password ?? '');
