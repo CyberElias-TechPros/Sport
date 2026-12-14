@@ -135,6 +135,11 @@ export default function AuthPage() {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
+          {mode === 'sign-in' && (
+            <p style={{ marginTop: 8 }}>
+              <Link className="text-link" href="/auth/forgot-password">Forgot password?</Link>
+            </p>
+          )}
           {mode === 'sign-up' && (
             <>
               <label htmlFor="auth-confirm-password">Confirm password</label>
@@ -159,7 +164,7 @@ export default function AuthPage() {
         {error && <p className="auth-error" role="alert">{error}</p>}
 
         <p className="auth-notice" role="status">
-          Email link, password recovery, and social sign-in are temporarily unavailable while Sporteefied runs on its new standalone backend.
+          Social sign-in and email-link sign-in are not configured yet. Password recovery is available by email when the mail provider is configured.
         </p>
 
         <Link className="auth-guest-link" href="/">

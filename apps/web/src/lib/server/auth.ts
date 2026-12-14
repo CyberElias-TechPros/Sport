@@ -181,3 +181,57 @@ export function sessionCookieOptions() {
     maxAge: SESSION_TTL_DAYS * 24 * 60 * 60,
   };
 }
+
+export async function createPasswordResetToken(email: string): Promise<{ token: string; user: AppUser } | null> {
+  if (!isDatabaseConfigured()) throw new Error('Database is not configured.');
+  const normalizedEmail = email.trim().toLowerCase();
+  const rows = await dbQuery<{ id: string; email: string; display_name: string | null; is_active: boolean }>(
+    `select id, email, display_name, is_active from public.app_users where email = $1 limit 1`,
+    [normalizedEmail],
+  );
+  const row = rows[0];
+  if (!row || !row.is_active) return null;
+
+  // Basic cooldown: don't create more than one token per 5 minutes.
+  const recent = await dbQuery<{ id: string }>(
+    `select id from public.password_reset_tokens
+     where user_id = $1 and created_at > now() - interval '5 minutes' and used_at is null
+     limit 1`,
+    [row.id],
+  );
+  if (recent[0]) {
+    // Still return null-like signal? Better to silently behave the same to avoid enumeration.
+    // But we can skip creating a new token; caller will still show generic success.
+    return { token: '', user: { id: row.id, email: row.email, displayName: row.display_name } };
+  }
+
+  const token = randomBytes(32).toString('base64url');
+  const tokenHash = hashToken(token);
+  const expiresAt = new Date(Date.now() + 60 * 60 * 1000).toISOString(); // 1 hour
+  await dbQuery(
+    `insert into public.password_reset_tokens (user_id, token_hash, expires_at)
+     values ($1, $2, $3::timestamptz)`,
+    [row.id, tokenHash, expiresAt],
+  );
+  return { token, user: { id: row.id, email: row.email, displayName: row.display_name } };
+}
+
+export async function resetPasswordWithToken(token: string, newPassword: string): Promise<boolean> {
+  if (!isDatabaseConfigured()) throw new Error('Database is not configured.');
+  const tokenHash = hashToken(token);
+  const rows = await dbQuery<{ id: string; user_id: string }>(
+    `select id, user_id from public.password_reset_tokens
+     where token_hash = $1 and used_at is null and expires_at > now()
+     limit 1`,
+    [tokenHash],
+  );
+  const row = rows[0];
+  if (!row) return false;
+
+  const passwordHash = hashPassword(newPassword);
+  await dbQuery(`update public.app_users set password_hash = $2, updated_at = now() where id = $1`, [row.user_id, passwordHash]);
+  await dbQuery(`update public.password_reset_tokens set used_at = now() where id = $1`, [row.id]);
+  // Revoke all sessions for safety.
+  await dbQuery(`delete from public.app_sessions where user_id = $1`, [row.user_id]);
+  return true;
+}

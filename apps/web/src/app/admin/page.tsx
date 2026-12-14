@@ -15,6 +15,8 @@ export default function AdminPage() {
   const [result, setResult] = useState<RunResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [reports, setReports] = useState<Report[]>([]);
+  const [emailMsg, setEmailMsg] = useState<string | null>(null);
+  const [emailBusy, setEmailBusy] = useState(false);
 
   async function loadReports() {
     try {
@@ -74,6 +76,25 @@ export default function AdminPage() {
       if (!res.ok) return;
       void loadReports();
     } catch { /* ignore */ }
+  }
+
+  async function sendTestEmail() {
+    setEmailBusy(true);
+    setEmailMsg(null);
+    try {
+      const res = await fetch('/api/v1/admin/email-test', { method: 'POST' });
+      const body = (await res.json().catch(() => ({}))) as { message?: string; error?: { message?: string } | string };
+      if (!res.ok) {
+        const msg = typeof body.error === 'string' ? body.error : body.error?.message;
+        setEmailMsg(msg || `Email test failed (HTTP ${res.status}).`);
+        return;
+      }
+      setEmailMsg(body.message || 'Test email sent.');
+    } catch (e) {
+      setEmailMsg(e instanceof Error ? e.message : 'Email test failed.');
+    } finally {
+      setEmailBusy(false);
+    }
   }
 
   return (
@@ -142,6 +163,23 @@ export default function AdminPage() {
                 {JSON.stringify(result, null, 2)}
               </pre>
             )}
+          </section>
+
+          <section className="page-panel" aria-label="Email" style={{ marginTop: 16 }}>
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">EMAIL (BREVO)</p>
+                <h2>Email delivery</h2>
+              </div>
+              <span className="status-pill status-pill--positive">Configured via env</span>
+            </div>
+            <p style={{ marginTop: 8, opacity: 0.85 }}>Brevo is used for password reset emails (and future notifications). Send a test to your admin account email.</p>
+            <div style={{ marginTop: 12, display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+              <button type="button" className="event-sport-filter is-active" disabled={emailBusy} onClick={() => void sendTestEmail()}>
+                {emailBusy ? 'Sending…' : 'Send test email'}
+              </button>
+              {emailMsg ? <span className="auth-message">{emailMsg}</span> : null}
+            </div>
           </section>
 
           <section className="page-panel" aria-label="Reports" style={{ marginTop: 16 }}>
