@@ -56,8 +56,13 @@ async function createClient(): Promise<PgClient & { connect: () => Promise<void>
     ssl?: { rejectUnauthorized: boolean };
   }) => PgClient & { connect: () => Promise<void> };
 
+  // Strip sslmode from the URL so our explicit ssl config is not overridden by
+  // pg-connection-string's sslmode=require -> verify-full mapping.
+  const cleanUrl = connectionString.replace(/([?&])sslmode=[^&]*(&?)/g, (_, p1, p2) =>
+    p2 ? p1 : '',
+  );
   const client = new PgClientClass({
-    connectionString,
+    connectionString: cleanUrl,
     ssl: { rejectUnauthorized: false },
   });
   await client.connect();

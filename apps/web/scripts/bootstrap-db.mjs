@@ -536,8 +536,13 @@ async function main() {
 
   const require = createRequire(import.meta.url);
   const pg = require('pg');
+  // Strip sslmode from the URL so our explicit ssl config is not overridden by
+  // pg-connection-string's sslmode=require -> verify-full mapping.
+  const cleanUrl = connectionString.replace(/([?&])sslmode=[^&]*(&?)/g, (_, p1, p2) =>
+    p2 ? p1 : '',
+  );
   const client = new pg.Client({
-    connectionString,
+    connectionString: cleanUrl,
     ssl: { rejectUnauthorized: false },
   });
 
