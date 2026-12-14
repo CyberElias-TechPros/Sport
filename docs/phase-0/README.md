@@ -18,6 +18,7 @@ Remove uncertainty before committing to architecture and implementation. No crit
 | [`sports-coverage-matrix.md`](./sports-coverage-matrix.md) | Per-sport capability plan (taxonomy vs live-data reality) | P0-04 |
 | [`db-api-spec.md`](./db-api-spec.md) | Database entities/relationships/mapping strategy + API contracts | P0-07 |
 | [`ui-ux-spec.md`](./ui-ux-spec.md) | Web + Android screen map, flows, components, states | P0-08 |
+| [`ui-screens-and-stitch-prompt.md`](./ui-screens-and-stitch-prompt.md) | Expanded web/Android screen inventory with design explanations and a copy-ready Google Stitch prompt | P0-08 |
 | [`security-moderation-baseline.md`](./security-moderation-baseline.md) | Security/privacy/threat model + moderation workflow/UGC gate | P0-09 |
 | [`deployment-workflow-decision.md`](./deployment-workflow-decision.md) | $0 deployment/workflow decision record (proposed default) | P0-10 |
 | [`backlog.md`](./backlog.md) | Implementation-ready backlog (P0–P8, 0/106 mapped) with deps/acceptance/evidence | All phases |

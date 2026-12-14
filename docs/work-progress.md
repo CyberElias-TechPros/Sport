@@ -121,3 +121,8 @@ User reviews Phase 0 drafts, resolves/defers open decisions, and confirms go/no-
 - **Scope:** README, docs/phase-0, docs, skills, apps/web, apps/android, services/api, packages/*, database, scripts, tsconfig, package manifests/lockfile.
 - **Excluded:** build artifacts (`.next/`, `dist/`, `node_modules/`) which were cleaned; regenerated lockfile.
 - **Verification:** `npm run test --workspace @sporteefied/types` ✅, `npm run test --workspace @sporteefied/api` ✅, `npm run typecheck` ✅, `npm run build:web` ✅, `npm run build:api` ✅.
+
+## Expanded UI inventory and Google Stitch prompt
+- **Date:** 2026-12-13 (UTC)
+- Added `docs/phase-0/ui-screens-and-stitch-prompt.md` with a shared design foundation, detailed web page inventory (public, account, admin, legal/system), Android screens, shared states/modals, design explanations, and full + short Google Stitch prompts.
+- Conditional/role-gated screens are labeled by purpose; actual production scope remains subject to unresolved Phase 0 decisions and available licensed data.
