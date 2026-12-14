@@ -82,8 +82,12 @@ const sampleSports: SportResponse[] = [
 
 export const dynamic = 'force-dynamic';
 
-async function readSportsFromSupabase(): Promise<SportResponse[] | null> {
-  if (!isSupabaseConfigured()) return null;
+type SupabaseReadResult =
+  | { ok: true; data: SportResponse[] }
+  | { ok: false; reason: string };
+
+async function readSportsFromSupabase(): Promise<SupabaseReadResult> {
+  if (!isSupabaseConfigured()) return { ok: false, reason: 'not_configured' };
 
   const fetchSports = async () => {
     const { url, publishableKey } = getSupabasePublicEnvironment();
@@ -110,17 +114,25 @@ async function readSportsFromSupabase(): Promise<SportResponse[] | null> {
       }
     }
 
-    if (error || !data || data.length === 0) return null;
+    if (error) {
+      return { ok: false, reason: `db_error:${error.code ?? 'unknown'}` };
+    }
+    if (!data || data.length === 0) return { ok: false, reason: 'empty' };
 
-    return (data as SportRow[]).map((row) => ({
-      id: row.id,
-      slug: row.slug,
-      name: row.name,
-      category: row.category,
-      isActive: row.is_active,
-    }));
-  } catch {
-    return null;
+    return {
+      ok: true,
+      data: (data as SportRow[]).map((row) => ({
+        id: row.id,
+        slug: row.slug,
+        name: row.name,
+        category: row.category,
+        isActive: row.is_active,
+      })),
+    };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    const safe = message.replace(/https?:\/\/[^\s]+/g, '[url]').slice(0, 120);
+    return { ok: false, reason: `exception:${safe}` };
   }
 }
 
@@ -161,18 +173,18 @@ export async function GET() {
     // If the internal API is only returning sample data, prefer a direct DB read
     // (the web deployment may have Supabase configured even when the API does not).
     if (internal?.source === 'sample') {
-      const dbSports = await readSportsFromSupabase();
-      if (dbSports) {
-        return Response.json({ data: dbSports, nextCursor: null, source: 'supabase' });
+      const dbResult = await readSportsFromSupabase();
+      if (dbResult.ok) {
+        return Response.json({ data: dbResult.data, nextCursor: null, source: 'supabase' });
       }
-      return Response.json(internal);
+      return Response.json({ ...internal, diagnostics: { supabase: dbResult.reason } });
     }
   }
 
-  const dbSports = await readSportsFromSupabase();
-  if (dbSports) {
+  const dbResult = await readSportsFromSupabase();
+  if (dbResult.ok) {
     return Response.json({
-      data: dbSports,
+      data: dbResult.data,
       nextCursor: null,
       source: 'supabase',
     });
@@ -191,6 +203,7 @@ export async function GET() {
           process.env.SUPABASE_PUBLISHABLE_KEY ||
           process.env.SUPABASE_ANON_KEY,
       ),
+      supabase: dbResult.reason,
     },
   });
 }
