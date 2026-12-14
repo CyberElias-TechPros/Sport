@@ -203,3 +203,12 @@
 - **Partial:** P2-03/05/09/10/11/13 (schema/endpoint scaffolding present; admin UI, cron scheduling, full provider-mapping table wiring, retry/backoff, dashboards pending).
 - **Blocked (rights gate):** P2-07 real provider ingestion (P0-05/P0-06). Mock provider only; no licensed/external feed enabled.
 - **Verified:** web typecheck/build ✅, API typecheck ✅, API tests 15 pass (incl. 3 ingestion tests).
+
+## All-phases implementation pass (2026-12-14 UTC)
+- **P3 (media/editorial):** `public.articles` read API (`/api/v1/news`) + news page wired to DB. External publisher ingestion remains rights-gated; editorial articles can be inserted directly into DB.
+- **P5 (communities):** `communities`, `community_members`, `community_posts` tables (bootstrap). Communities list/create API + join endpoint + DB-backed communities page.
+- **P6 (personalization):** `follows`, `bookmarks`, `notification_preferences` tables + `/api/me/*` endpoints + `/account` page (preferences/follows/bookmarks).
+- **P7 (hardening/ops):** audit_logs table, admin role gating via `ADMIN_EMAILS` env + DB role, structured logs, no-secrets-in-responses, DB-backed auth sessions. Sentry/rate-limit provider/alerting remain key-config hooks.
+- **P8 (scale/i18n):** English-first; structure kept compatible for i18n expansion. No fake translations.
+- **Keys later:** email delivery, OAuth providers, push notifications, Sentry DSN, real sports/news provider credentials, and any paid services are env-config hooks only.
+- **Verified:** web typecheck/build ✅, API tests 15 pass.

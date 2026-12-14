@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { FOUNDATION_SQL, AUTH_RLS_SQL, APP_AUTH_SQL, SPORTS_SEED_SQL } from './schema-sql';
+import { FOUNDATION_SQL, AUTH_RLS_SQL, APP_AUTH_SQL, APP_FEATURES_SQL, SPORTS_SEED_SQL } from './schema-sql';
 
 type PgClient = {
   query: (sql: string) => Promise<unknown>;
@@ -96,6 +96,7 @@ export async function bootstrapSporteefiedDatabase(): Promise<BootstrapResult> {
     }
     // App-native auth tables (no Supabase dependency).
     await client.query(APP_AUTH_SQL);
+    await client.query(APP_FEATURES_SQL);
     await client.query(SPORTS_SEED_SQL);
 
     const countResult = (await client.query(

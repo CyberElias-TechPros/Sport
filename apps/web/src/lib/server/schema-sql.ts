@@ -529,6 +529,84 @@ create index if not exists idx_app_sessions_user_id on public.app_sessions(user_
 create index if not exists idx_app_sessions_expires_at on public.app_sessions(expires_at);
 `;
 
+export const APP_FEATURES_SQL = `
+-- P3/P5/P6 additive tables (idempotent). No Supabase dependency.
+
+create table if not exists public.communities (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null unique,
+  name text not null,
+  description text,
+  sport_slug text,
+  visibility text not null default 'public' check (visibility in ('public','private')),
+  is_active boolean not null default true,
+  created_by uuid references public.app_users(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.community_members (
+  community_id uuid not null references public.communities(id) on delete cascade,
+  user_id uuid not null references public.app_users(id) on delete cascade,
+  role text not null default 'member' check (role in ('member','moderator','owner')),
+  joined_at timestamptz not null default now(),
+  primary key (community_id, user_id)
+);
+
+create table if not exists public.community_posts (
+  id uuid primary key default gen_random_uuid(),
+  community_id uuid not null references public.communities(id) on delete cascade,
+  author_id uuid references public.app_users(id) on delete set null,
+  title text,
+  body text not null,
+  status text not null default 'visible' check (status in ('visible','hidden','deleted')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.follows (
+  user_id uuid not null references public.app_users(id) on delete cascade,
+  entity_type text not null check (entity_type in ('sport','team','competition','community')),
+  entity_id text not null,
+  created_at timestamptz not null default now(),
+  primary key (user_id, entity_type, entity_id)
+);
+
+create table if not exists public.bookmarks (
+  user_id uuid not null references public.app_users(id) on delete cascade,
+  entity_type text not null check (entity_type in ('event','article','post')),
+  entity_id text not null,
+  created_at timestamptz not null default now(),
+  primary key (user_id, entity_type, entity_id)
+);
+
+create table if not exists public.notification_preferences (
+  user_id uuid primary key references public.app_users(id) on delete cascade,
+  email_enabled boolean not null default false,
+  push_enabled boolean not null default false,
+  product_updates boolean not null default true,
+  followed_events boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.audit_logs (
+  id uuid primary key default gen_random_uuid(),
+  actor_user_id uuid references public.app_users(id) on delete set null,
+  action text not null,
+  entity_type text,
+  entity_id text,
+  metadata jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_community_members_user on public.community_members(user_id);
+create index if not exists idx_community_posts_community on public.community_posts(community_id, created_at desc);
+create index if not exists idx_follows_user on public.follows(user_id);
+create index if not exists idx_bookmarks_user on public.bookmarks(user_id);
+create index if not exists idx_audit_logs_created on public.audit_logs(created_at desc);
+`;
+
 export const SPORTS_SEED_SQL = `-- Sporteefied initial sports taxonomy seed (extensible; no live-data guarantee per sport)
 insert into sports (slug, name, category) values
   ('football', 'Football', 'team'),

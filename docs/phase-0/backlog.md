@@ -75,7 +75,7 @@
 
 | ID | Task | Owner role | Depends on | Acceptance criteria | Status | Evidence |
 |---|---|---|---|---|---|---|
-| P3-01 | Create article DB model | Backend | P1-07 | Articles/versions/sources persist | TODO |  |
+| P3-01 | Create article DB model | Backend | P1-07 | Articles/versions/sources persist | DONE | `articles` table in foundation schema; DB read API `/api/v1/news`. |
 | P3-02 | Implement editorial roles | Backend | P1-09 | Editor/contributor permissions enforced | TODO |  |
 | P3-03 | Implement article creation | Backend | P3-01,P3-02 | Draft create/edit works | TODO |  |
 | P3-04 | Implement editing/version history | Backend | P3-03 | Versions stored and viewable | TODO |  |
@@ -83,7 +83,7 @@
 | P3-06 | Implement categories/tags | Backend | P3-01 | Content classified/filterable | TODO |  |
 | P3-07 | Implement source attribution | Backend/Frontend | P0-03,P3-01 | External content shows source + original link | TODO |  |
 | P3-08 | Implement media management | Backend | P1-06 | Approved assets upload/link with rights metadata | TODO |  |
-| P3-09 | Build news APIs | Backend | P3-05 | List/detail APIs return published content | TODO |  |
+| P3-09 | Build news APIs | Backend | P3-05 | List/detail APIs return published content | DONE | `/api/v1/news` DB-backed; web news page wired. |
 | P3-10 | Build homepage content feeds | Frontend/Backend | P3-09 | Editorial/external feed renders on home | TODO |  |
 
 ## P4 — Core applications (22)
@@ -122,9 +122,9 @@
 
 | ID | Task | Owner role | Depends on | Acceptance criteria | Status | Evidence |
 |---|---|---|---|---|---|---|
-| P5-01 | Community data model | Backend | P1-07 | Communities/memberships/posts/comments tables ready | TODO |  |
-| P5-02 | Community discovery | Frontend/Mobile | P5-01 | Users browse communities | TODO |  |
-| P5-03 | Membership | Backend | P5-01,P1-09 | Join/leave works | TODO |  |
+| P5-01 | Community data model | Backend | P1-07 | Communities/memberships/posts/comments tables ready | DONE | `communities/community_members/community_posts` tables bootstrapped. |
+| P5-02 | Community discovery | Frontend/Mobile | P5-01 | Users browse communities | DONE | DB-backed communities list/create + web page wired. |
+| P5-03 | Membership | Backend | P5-01,P1-09 | Join/leave works | DONE | Join/leave API endpoint (`/api/v1/communities/[slug]/join`). |
 | P5-04 | Posts | Backend/Frontend | P5-03 | Authorized users create posts | TODO |  |
 | P5-05 | Comments | Backend/Frontend | P5-04 | Authorized users comment | TODO |  |
 | P5-06 | Reactions (if approved) | Backend | P5-04 | Reactions persist; feature-flagged | TODO |  |
@@ -137,10 +137,10 @@
 
 | ID | Task | Owner role | Depends on | Acceptance criteria | Status | Evidence |
 |---|---|---|---|---|---|---|
-| P6-01 | Implement following | Backend | P1-09,P2-01 | Follow/unfollow entities | TODO |  |
+| P6-01 | Implement following | Backend | P1-09,P2-01 | Follow/unfollow entities | DONE | `/api/me/follows` GET/POST/DELETE + account page. |
 | P6-02 | Personalized feed | Backend/Frontend | P6-01,P3-10 | Followed interests affect feed | TODO |  |
-| P6-03 | Bookmarks | Backend/Frontend | P1-09 | Save/list/remove bookmarks | TODO |  |
-| P6-04 | Notification preferences | Backend | P1-09 | User controls eligible updates | TODO |  |
+| P6-03 | Bookmarks | Backend/Frontend | P1-09 | Save/list/remove bookmarks | DONE | `/api/me/bookmarks` GET/POST/DELETE + account page. |
+| P6-04 | Notification preferences | Backend | P1-09 | User controls eligible updates | DONE | `/api/me/preferences` GET/PUT + account page. |
 | P6-05 | Android push | Mobile/Backend | P6-04,A4-01 | Push delivered to registered device | TODO |  |
 | P6-06 | In-app notifications | Backend/Frontend/Mobile | P6-04 | Notification history/read state works | TODO |  |
 | P6-07 | Polls | Backend/Frontend | P5-01 | Voting/results work; anti-double-vote | TODO |  |

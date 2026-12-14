@@ -1,6 +1,41 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import { DataState } from '../data-state';
 
+type Article = {
+  id: string;
+  title: string;
+  slug: string;
+  summary: string | null;
+  type: string;
+  sourceName: string | null;
+  sourceUrl: string | null;
+  imageUrl: string | null;
+  publishedAt: string | null;
+};
+
 export default function NewsPage() {
+  const [articles, setArticles] = useState<Article[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  const [source, setSource] = useState('loading');
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/v1/news', { cache: 'no-store' })
+      .then((r) => r.json() as Promise<{ data?: Article[]; source?: string }>)
+      .then((body) => {
+        if (cancelled) return;
+        setArticles(Array.isArray(body.data) ? body.data : []);
+        setSource(body.source ?? 'unknown');
+      })
+      .catch(() => {
+        if (!cancelled) { setArticles([]); setSource('unavailable'); }
+      })
+      .finally(() => { if (!cancelled) setLoaded(true); });
+    return () => { cancelled = true; };
+  }, []);
+
   return (
     <main className="page-container content-page news-page">
       <header className="page-intro page-intro--spread">
@@ -8,61 +43,45 @@ export default function NewsPage() {
           <p className="eyebrow">EDITORIAL &amp; VERIFIED SOURCES</p>
           <h1>Sports news</h1>
           <p>
-            The newsroom will bring together first-party coverage and rights-cleared stories from
-            verified publishers.
+            First-party coverage and rights-cleared stories from verified publishers.
           </p>
-        </div>
-        <div className="news-sort" aria-label="Story order">
-          <button type="button" aria-pressed="true" disabled>
-            Latest
-          </button>
-          <button type="button" aria-pressed="false" disabled>
-            Trending
-          </button>
         </div>
       </header>
 
-      <section className="news-filter-panel" aria-label="News filters">
-        <div className="news-filter-controls">
-          <label>
-            <span className="visually-hidden">Filter by sport</span>
-            <select aria-label="Filter by sport" disabled defaultValue="all-sports">
-              <option value="all-sports">All sports</option>
-            </select>
-          </label>
-          <label>
-            <span className="visually-hidden">Filter by competition</span>
-            <select aria-label="Filter by competition" disabled defaultValue="all-competitions">
-              <option value="all-competitions">All competitions</option>
-            </select>
-          </label>
-          <label>
-            <span className="visually-hidden">Filter by source</span>
-            <select aria-label="Filter by source" disabled defaultValue="all-sources">
-              <option value="all-sources">All sources</option>
-            </select>
-          </label>
-          <label>
-            <span className="visually-hidden">Filter by date</span>
-            <select aria-label="Filter by date" disabled defaultValue="all-dates">
-              <option value="all-dates">All dates</option>
-            </select>
-          </label>
-        </div>
-        <span className="status-pill">No verified stories</span>
+      <section className="news-filter-panel" aria-label="News status">
+        <span className="status-pill">{articles.length > 0 ? `${articles.length} stories` : 'No stories yet'}</span>
       </section>
 
       <section className="news-empty" aria-label="News stories">
-        <DataState
-          eyebrow="SOURCE RIGHTS GATE"
-          title="News coverage is not connected yet"
-          description="External publishers are not enabled until source rights are verified. When coverage becomes available, Sporteefied will show only permitted summaries, clear publisher attribution, freshness, and a link to the original."
-          tone="warning"
-        />
+        {!loaded && <DataState title="Loading news" description="Fetching the latest published stories." tone="neutral" />}
+        {loaded && articles.length === 0 && (
+          <>
+            <DataState
+              eyebrow="NEWSROOM"
+              title="No published stories yet"
+              description="Published editorial articles and rights-cleared external links will appear here. External publishers remain disabled until source rights are verified."
+              tone="warning"
+            />
+            <p className="provenance-line">External sources: none configured · Last updated: unavailable</p>
+          </>
+        )}
+        {loaded && articles.length > 0 && (
+          <div style={{ display: 'grid', gap: 16 }}>
+            {articles.map((a) => (
+              <article key={a.id} className="page-panel" style={{ padding: 16 }}>
+                <p className="eyebrow" style={{ margin: 0 }}>{a.sourceName ?? (a.type === 'editorial' ? 'Sporteefied editorial' : 'Source')}</p>
+                <h3 style={{ margin: '8px 0' }}>
+                  {a.sourceUrl ? <a href={a.sourceUrl} target="_blank" rel="noreferrer noopener">{a.title}</a> : a.title}
+                </h3>
+                {a.summary && <p style={{ margin: '0 0 8px', opacity: 0.85 }}>{a.summary}</p>}
+                <p className="provenance-line" style={{ margin: 0 }}>
+                  {a.publishedAt ? new Date(a.publishedAt).toLocaleString() : ''}{a.sourceUrl ? ' · Original source' : ''}
+                </p>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
-      <p className="provenance-line">
-        External sources: none configured · Last updated: unavailable
-      </p>
     </main>
   );
 }
