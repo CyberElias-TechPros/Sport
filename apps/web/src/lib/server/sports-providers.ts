@@ -43,6 +43,16 @@ const ESPN_LEAGUES: EspnLeague[] = [
   { espnSport: 'mma', espnLeague: 'ufc', sportSlug: 'mma', competitionName: 'UFC', competitionSlug: 'ufc' },
   { espnSport: 'football', espnLeague: 'college-football', sportSlug: 'american-football', competitionName: 'NCAA Football', competitionSlug: 'ncaa-football' },
   { espnSport: 'basketball', espnLeague: 'mens-college-basketball', sportSlug: 'basketball', competitionName: "NCAA Men's Basketball", competitionSlug: 'ncaa-mens-basketball' },
+  { espnSport: 'basketball', espnLeague: 'wnba', sportSlug: 'basketball', competitionName: 'WNBA', competitionSlug: 'wnba' },
+  { espnSport: 'basketball', espnLeague: 'womens-college-basketball', sportSlug: 'basketball', competitionName: "NCAA Women's Basketball", competitionSlug: 'ncaa-womens-basketball' },
+  { espnSport: 'soccer', espnLeague: 'uefa.europa', sportSlug: 'football', competitionName: 'UEFA Europa League', competitionSlug: 'uefa-europa-league' },
+  { espnSport: 'soccer', espnLeague: 'eng.2', sportSlug: 'football', competitionName: 'EFL Championship', competitionSlug: 'efl-championship' },
+  { espnSport: 'soccer', espnLeague: 'eng.fa', sportSlug: 'football', competitionName: 'FA Cup', competitionSlug: 'fa-cup' },
+  { espnSport: 'soccer', espnLeague: 'ned.1', sportSlug: 'football', competitionName: 'Eredivisie', competitionSlug: 'eredivisie' },
+  { espnSport: 'soccer', espnLeague: 'por.1', sportSlug: 'football', competitionName: 'Primeira Liga', competitionSlug: 'primeira-liga' },
+  { espnSport: 'soccer', espnLeague: 'mex.1', sportSlug: 'football', competitionName: 'Liga MX', competitionSlug: 'liga-mx' },
+  { espnSport: 'soccer', espnLeague: 'sco.1', sportSlug: 'football', competitionName: 'Scottish Premiership', competitionSlug: 'scottish-premiership' },
+  { espnSport: 'racing', espnLeague: 'irl', sportSlug: 'motorsport', competitionName: 'IndyCar', competitionSlug: 'indycar-series' },
 ];
 
 function mapEspnStatus(state: unknown, name: unknown): NormalizedEvent['status'] {

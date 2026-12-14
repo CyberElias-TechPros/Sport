@@ -9,6 +9,11 @@ type Article = {
   image_url: string | null; published_at: string | null; created_at: string; updated_at: string;
 };
 
+type RelatedArticle = {
+  id: string; title: string; slug: string; summary: string | null; source_name: string | null;
+  image_url: string | null; published_at: string | null; created_at: string; type: string;
+};
+
 async function loadArticle(slug: string): Promise<Article | null> {
   if (!isDatabaseConfigured()) return null;
   const rows = await dbQuery<Article>(
@@ -17,6 +22,22 @@ async function loadArticle(slug: string): Promise<Article | null> {
     [slug],
   );
   return rows[0] ?? null;
+}
+
+async function loadRelated(current: Article): Promise<RelatedArticle[]> {
+  if (!isDatabaseConfigured()) return [];
+  try {
+    return await dbQuery<RelatedArticle>(
+      `select id, title, slug, summary, source_name, image_url, published_at, created_at, type
+       from public.articles
+       where status = 'published' and id <> $1
+       order by coalesce(published_at, created_at) desc
+       limit 4`,
+      [current.id],
+    );
+  } catch {
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
@@ -57,9 +78,10 @@ export default async function ArticleDetailPage({ params }: { params: { slug: st
   const article = await loadArticle(params.slug).catch(() => null);
   if (!article) notFound();
 
+  const related = await loadRelated(article);
   const published = formatDate(article.published_at ?? article.created_at);
   const isExternal = article.type === 'external';
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sporteefied.vercel.app';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sporteefied.name.ng';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -79,48 +101,85 @@ export default async function ArticleDetailPage({ params }: { params: { slug: st
     <main className="page-container content-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav className="breadcrumb" aria-label="Breadcrumb">
+        <Link href="/">Home</Link>
+        <span aria-hidden="true">/</span>
         <Link href="/news">News</Link>
         <span aria-hidden="true">/</span>
-        <span>{article.source_name || 'Article'}</span>
+        <span>{article.source_name || 'Story'}</span>
       </nav>
 
-      <article className="page-panel" style={{ padding: 24 }}>
-        <p className="eyebrow">{article.source_name ?? (isExternal ? 'External source' : 'Sporteefied editorial')}</p>
-        <h1 style={{ marginTop: 8 }}>{article.title}</h1>
-        <p className="provenance-line">
-          {published ? `Published ${published}` : 'Published date unavailable'}
-          {isExternal && article.source_name ? ` · Source: ${article.source_name}` : ''}
-        </p>
+      <div className="article-layout">
+        <article className="page-panel article-main">
+          <p className="eyebrow">{isExternal ? (article.source_name ?? 'External source') : 'Sporteefied Editorial'}</p>
+          <h1 className="article-title">{article.title}</h1>
+          <div className="article-meta">
+            <span>{published ? `Published ${published}` : 'Published date unavailable'}</span>
+            {isExternal && article.source_name ? <span>Source: {article.source_name}</span> : null}
+            {!isExternal && article.source_name ? <span>By {article.source_name}</span> : null}
+          </div>
 
-        {article.image_url ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={article.image_url} alt="" style={{ width: '100%', maxHeight: 420, objectFit: 'cover', borderRadius: 12, marginTop: 16 }} loading="lazy" />
-        ) : null}
+          {article.image_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={article.image_url} alt="" className="article-hero-image" loading="eager" />
+          ) : null}
 
-        {article.summary && <p style={{ marginTop: 16, fontSize: 18, lineHeight: 1.7 }}>{article.summary}</p>}
+          {article.summary && <p className="article-dek">{article.summary}</p>}
 
-        {article.body && (
-          <div style={{ marginTop: 16, lineHeight: 1.8, whiteSpace: 'pre-wrap' }}>{article.body}</div>
-        )}
+          {article.body ? (
+            <div className="article-body">
+              {article.body.split(/\n{2,}/).map((para, i) => (
+                <p key={i}>{para}</p>
+              ))}
+            </div>
+          ) : null}
 
-        {isExternal && article.source_url && (
-          <div style={{ marginTop: 20, padding: 16, border: '1px solid rgba(255,255,255,0.12)', borderRadius: 12 }}>
-            <p style={{ margin: 0, fontWeight: 600 }}>Read the full story at the original source</p>
-            <p style={{ margin: '8px 0 0', opacity: 0.85 }}>
-              Sporteefied shows a headline and summary with attribution. Full coverage is available from the publisher.
-            </p>
-            <p style={{ marginTop: 12 }}>
+          {isExternal && article.source_url && (
+            <div className="article-source-cta">
+              <p className="article-source-cta__title">Read the full story at the original source</p>
+              <p className="article-source-cta__text">
+                Sporteefied aggregates headlines and short summaries with attribution. The full report is published by {article.source_name || 'the original publisher'}.
+              </p>
               <a className="btn btn-primary" href={article.source_url} target="_blank" rel="noreferrer noopener">
-                Read on {article.source_name || 'source'} <span aria-hidden="true">↗</span>
+                Read full story on {article.source_name || 'source'} <span aria-hidden="true">↗</span>
               </a>
+            </div>
+          )}
+
+          {!isExternal && !article.body && article.summary && (
+            <p className="article-note">This story is published on Sporteefied. More reporting can be added by editors from the admin desk.</p>
+          )}
+
+          {!isExternal && !article.body && !article.summary && (
+            <p className="article-note">No article body is available yet.</p>
+          )}
+        </article>
+
+        <aside className="article-aside" aria-label="More stories">
+          <div className="page-panel">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">MORE STORIES</p>
+                <h2 style={{ fontSize: '1.2rem', margin: 0 }}>Latest from Sporteefied</h2>
+              </div>
+            </div>
+            {related.length === 0 ? (
+              <p className="meta-line" style={{ marginTop: 12 }}>More stories will appear as ingestion runs.</p>
+            ) : (
+              <div className="aside-story-list">
+                {related.map((r) => (
+                  <Link key={r.id} href={`/news/${r.slug}`} className="aside-story">
+                    <span className="aside-story__source">{r.source_name ?? (r.type === 'editorial' ? 'Sporteefied' : 'Source')}</span>
+                    <span className="aside-story__title">{r.title}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+            <p style={{ marginTop: 16 }}>
+              <Link className="text-link" href="/news">All news →</Link>
             </p>
           </div>
-        )}
-
-        {!isExternal && !article.body && !article.summary && (
-          <p style={{ marginTop: 16, opacity: 0.8 }}>No article body is available yet.</p>
-        )}
-      </article>
+        </aside>
+      </div>
     </main>
   );
 }

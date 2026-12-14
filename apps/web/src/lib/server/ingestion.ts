@@ -164,7 +164,18 @@ export async function runRssNewsIngestion() {
         );
         if (existing[0]) { skipped++; continue; }
 
-        const slug = articleSlug(feed.name, item.title);
+        // Also dedupe by normalized title to avoid same story from multiple aggregators.
+        const titleKey = item.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 120);
+        if (titleKey.length > 20) {
+          const titleDup = await dbQuery<{ id: string }>(
+            `select id from public.articles where lower(regexp_replace(title, '[^a-zA-Z0-9]+', ' ', 'g')) = $1 limit 1`,
+            [titleKey],
+          );
+          if (titleDup[0]) { skipped++; continue; }
+        }
+
+        const displaySource = item.publisherName || item.sourceName;
+        const slug = articleSlug(displaySource, item.title);
         // Ensure slug uniqueness.
         const slugExists = await dbQuery<{ id: string }>(`select id from public.articles where slug = $1 limit 1`, [slug]);
         const finalSlug = slugExists[0] ? `${slug}-${Date.now().toString(36).slice(-4)}` : slug;
@@ -174,7 +185,7 @@ export async function runRssNewsIngestion() {
             (type, title, slug, summary, status, source_name, source_url, canonical_url, image_url, published_at)
            values ('external', $1, $2, $3, 'published', $4, $5, $6, $7, $8::timestamptz)
            on conflict (slug) do nothing`,
-          [item.title, finalSlug, item.summary, item.sourceName, item.link, item.link, item.imageUrl, item.publishedAt],
+          [item.title, finalSlug, item.summary, displaySource, item.link, item.link, item.imageUrl, item.publishedAt],
         );
         inserted++;
       }
