@@ -8,8 +8,8 @@
 ## Purpose
 Expo app architecture, navigation, deep links, secure storage, push notifications, offline resilience, Play Store release.
 
-## Sportified application
-Sportified Android app with bottom nav, deep links, FCM push, cached screens, EAS free-tier builds, Play Store News policy compliance.
+## Sporteefied application
+Sporteefied Android app with bottom nav, deep links, FCM push, cached screens, EAS free-tier builds, Play Store News policy compliance.
 
 ## Free-tier / $0 constraints
 - Prefer open-source, self-hostable, or free-tier tools with documented limits.
@@ -50,5 +50,5 @@ Sportified Android app with bottom nav, deep links, FCM push, cached screens, EA
 - Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.
 
 ## Source
-- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
+- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
 - Repo list snapshot generated from GitHub search on 2026-12-13.

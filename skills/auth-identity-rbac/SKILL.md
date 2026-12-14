@@ -8,7 +8,7 @@
 ## Purpose
 Authentication, sessions, RBAC/ownership enforcement, account lifecycle, secure token handling.
 
-## Sportified application
+## Sporteefied application
 Supabase Auth or equivalent; visitor/user/contributor/editor/moderator/admin/service roles; server-side permission checks; secure web/mobile token storage.
 
 ## Free-tier / $0 constraints
@@ -50,5 +50,5 @@ Supabase Auth or equivalent; visitor/user/contributor/editor/moderator/admin/ser
 - Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.
 
 ## Source
-- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
+- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
 - Repo list snapshot generated from GitHub search on 2026-12-13.

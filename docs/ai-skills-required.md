@@ -1,11 +1,11 @@
-# Sportified — AI-Agent Skills Required (All Professional Angles)
+# Sporteefied — AI-Agent Skills Required (All Professional Angles)
 
-> Purpose: a comprehensive map of the AI-agent skills/capabilities needed to fully implement **Sportified** from scratch to production, per the README plan.
+> Purpose: a comprehensive map of the AI-agent skills/capabilities needed to fully implement **Sporteefied** from scratch to production, per the README plan.
 > Constraint: **totally free to implement** ($0 tooling/hosting/services/licenses where possible). This constraint shapes every skill below.
 
 ## Framing
 
-“Fully implemented from scratch to production” for Sportified means: Phase 0 decisions/specs verified → a working monorepo (Next.js web + React Native/Expo Android + TS backend/services + Postgres) → provider adapters + ingestion workers → editorial/news + sports data + community + moderation + notifications → security/testing/observability → deployed web + releasable Android, all running on the same backend/business rules/identity.
+“Fully implemented from scratch to production” for Sporteefied means: Phase 0 decisions/specs verified → a working monorepo (Next.js web + React Native/Expo Android + TS backend/services + Postgres) → provider adapters + ingestion workers → editorial/news + sports data + community + moderation + notifications → security/testing/observability → deployed web + releasable Android, all running on the same backend/business rules/identity.
 
 ### The $0 (totally free) constraint — cross-cutting rules
 - Prefer open-source tooling and free tiers (Supabase/Neon/Postgres free tier, Vercel/Cloudflare Pages/Workers free tier, GitHub Actions cron, Firebase FCM free, Expo/EAS free limits, Sentry free tier).
@@ -19,7 +19,7 @@
 ---
 
 ## A. Cross-cutting AI-agent execution skills
-| Skill | What it means for Sportified |
+| Skill | What it means for Sporteefied |
 |---|---|
 | Repo & context comprehension | Read large README/specs; extract confirmed vs open vs brainstorm; map plan to codebase state. |
 | Decomposition & planning | Turn 0/106 roadmap into dependency-ordered, acceptance-testable work packages; phase gating (no screens before rights/data model settled). |
@@ -75,7 +75,7 @@
 - Component system: news/featured/live-score cards, match status, tables/standings, team/player cards, stats panels, post/comment/poll, notifications, search/filters, skeletons.
 - Responsive layout (mobile/tablet/desktop) and Android-native feel.
 - Data-dense scoreboard/stat visualization readable on small screens.
-- Brand identity execution (Sportified) with free/open tooling.
+- Brand identity execution (Sporteefied) with free/open tooling.
 
 ## D. Engineering skills
 
@@ -231,4 +231,4 @@
 | P8 Expansion | all, evidence-driven (new sports/providers/languages/features) |
 
 ## Bottom line
-To ship Sportified for $0, the agent must be strongest at (1) **legal/source-rights + provider evaluation**, (2) **provider-independent data modeling/ingestion**, (3) **full-stack web+mobile+backend+Postgres delivery**, and (4) **security/moderation/observability** — because the hardest constraints (per README) are licensing/redistribution limits, multi-sport data normalization, and free-tier reliability, not just building screens.
+To ship Sporteefied for $0, the agent must be strongest at (1) **legal/source-rights + provider evaluation**, (2) **provider-independent data modeling/ingestion**, (3) **full-stack web+mobile+backend+Postgres delivery**, and (4) **security/moderation/observability** — because the hardest constraints (per README) are licensing/redistribution limits, multi-sport data normalization, and free-tier reliability, not just building screens.

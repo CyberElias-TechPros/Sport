@@ -1,5 +1,5 @@
 {
-  "name": "@sportified/validation",
+  "name": "@sporteefied/validation",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "tsc -p tsconfig.json",
-    "test": "node -e \"console.log('no tests yet: @sportified/validation')\""
+    "test": "node -e \"console.log('no tests yet: @sporteefied/validation')\""
   },
   "devDependencies": {
     "typescript": "^5.6.3"

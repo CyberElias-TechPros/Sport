@@ -8,7 +8,7 @@
 ## Purpose
 Relational modeling, migrations, RLS, indexing, provider-mapping/dedup, flexible sport-specific extensions.
 
-## Sportified application
+## Sporteefied application
 Authoritative Postgres schema for sports/events/editorial/community/ops; external IDs never primary; shared event model + sport_specific_event_data; RLS/least privilege.
 
 ## Free-tier / $0 constraints
@@ -50,5 +50,5 @@ Authoritative Postgres schema for sports/events/editorial/community/ops; externa
 - Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.
 
 ## Source
-- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
+- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
 - Repo list snapshot generated from GitHub search on 2026-12-13.

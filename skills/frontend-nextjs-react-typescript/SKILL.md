@@ -8,8 +8,8 @@
 ## Purpose
 Next.js App Router, SSR/ISR, TypeScript strict UI, accessible/responsive components, web performance.
 
-## Sportified application
-Sportified web app: SEO-friendly public pages, feeds, article/event/community pages, shared types/contracts, $0 deploy on Vercel/Cloudflare.
+## Sporteefied application
+Sporteefied web app: SEO-friendly public pages, feeds, article/event/community pages, shared types/contracts, $0 deploy on Vercel/Cloudflare.
 
 ## Free-tier / $0 constraints
 - Prefer open-source, self-hostable, or free-tier tools with documented limits.
@@ -50,5 +50,5 @@ Sportified web app: SEO-friendly public pages, feeds, article/event/community pa
 - Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.
 
 ## Source
-- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
+- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
 - Repo list snapshot generated from GitHub search on 2026-12-13.

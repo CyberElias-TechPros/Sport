@@ -1,4 +1,4 @@
-# Sportified — Phase 0 (Discovery & Verification)
+# Sporteefied — Phase 0 (Discovery & Verification)
 
 > Status: **Draft artifacts created (pending user review/approval)**  
 > Date: 2026-12-13  

@@ -1,2 +1,2 @@
-// @sportified/validation - placeholder (P1 foundation)
+// @sporteefied/validation - placeholder (P1 foundation)
 export const validation = "validation";

@@ -23,7 +23,7 @@ test('GET /health returns ok', async () => {
     assert.equal(res.status, 200);
     const body = (await res.json()) as { status: string; service: string };
     assert.equal(body.status, 'ok');
-    assert.equal(body.service, 'sportified-api');
+    assert.equal(body.service, 'sporteefied-api');
   });
 });
 

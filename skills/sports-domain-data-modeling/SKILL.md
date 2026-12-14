@@ -8,7 +8,7 @@
 ## Purpose
 Sports taxonomies, competition structures, sport-specific scoring/stats semantics, entity disambiguation.
 
-## Sportified application
+## Sporteefied application
 Extensible multi-sport taxonomy; shared event model + sport-specific extensions (football goals/cards, tennis sets/games, cricket innings/wickets); provider-independent IDs/mappings.
 
 ## Free-tier / $0 constraints
@@ -51,5 +51,5 @@ Extensible multi-sport taxonomy; shared event model + sport-specific extensions 
 - Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.
 
 ## Source
-- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
+- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
 - Repo list snapshot generated from GitHub search on 2026-12-13.

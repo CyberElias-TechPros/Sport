@@ -8,7 +8,7 @@
 ## Purpose
 Rights-safe image handling, optimization, responsive delivery, storage/CDN within free limits.
 
-## Sportified application
+## Sporteefied application
 Only use images/thumbnails when permitted; prefer source links; optimize/transform; respect storage/bandwidth limits; no unlicensed copying.
 
 ## Free-tier / $0 constraints
@@ -20,7 +20,7 @@ Only use images/thumbnails when permitted; prefer source links; optimize/transfo
 
 ## Checklist
 - [ ] Define media rights policy: only licensed/owned/permitted assets; prefer source links/thumbnails when allowed.
-- [ ] Never copy unlicensed publisher images/article bodies into Sportified storage.
+- [ ] Never copy unlicensed publisher images/article bodies into Sporteefied storage.
 - [ ] Optimize images (size/format/responsive) within free-tier bandwidth/storage.
 - [ ] Use safe upload validation (type/size/malware scan where possible) for UGC/editorial uploads.
 - [ ] Store media in S3-compatible/Supabase storage with access controls.
@@ -50,5 +50,5 @@ Only use images/thumbnails when permitted; prefer source links; optimize/transfo
 - Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.
 
 ## Source
-- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
+- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
 - Repo list snapshot generated from GitHub search on 2026-12-13.

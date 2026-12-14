@@ -1,6 +1,6 @@
-# Sportified — Imported Skills Index
+# Sporteefied — Imported Skills Index
 
-This folder contains the AI-agent skills needed to implement Sportified from scratch to production on a **$0** budget.
+This folder contains the AI-agent skills needed to implement Sporteefied from scratch to production on a **$0** budget.
 
 ## How to use
 - Start with `docs/plan-understanding.md` and `docs/ai-skills-required.md`.

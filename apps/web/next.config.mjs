@@ -2,11 +2,11 @@
 const nextConfig = {
   reactStrictMode: true,
   transpilePackages: [
-    '@sportified/types',
-    '@sportified/api-client',
-    '@sportified/design-tokens',
-    '@sportified/business-logic',
-    '@sportified/validation',
+    '@sporteefied/types',
+    '@sporteefied/api-client',
+    '@sporteefied/design-tokens',
+    '@sporteefied/business-logic',
+    '@sporteefied/validation',
   ],
 };
 

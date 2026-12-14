@@ -8,7 +8,7 @@
 ## Purpose
 Data minimization, consent/notice, retention/deletion, PII handling, jurisdiction-aware privacy controls.
 
-## Sportified application
+## Sporteefied application
 Global audience (GDPR-aware baseline), privacy policy/terms, account deletion/export basics, minimal analytics, no exposing private activity.
 
 ## Free-tier / $0 constraints
@@ -50,5 +50,5 @@ Global audience (GDPR-aware baseline), privacy policy/terms, account deletion/ex
 - Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.
 
 ## Source
-- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
+- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
 - Repo list snapshot generated from GitHub search on 2026-12-13.

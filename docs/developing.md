@@ -1,4 +1,4 @@
-# Developing Sportified (P1 Foundation)
+# Developing Sporteefied (P1 Foundation)
 
 > $0-first local setup. No secrets required for the basic foundation.
 
@@ -29,8 +29,8 @@ npm run dev:web
 
 ### Android (Expo)
 ```bash
-npm install --workspace @sportified/android
-npm run start --workspace @sportified/android
+npm install --workspace @sporteefied/android
+npm run start --workspace @sporteefied/android
 ```
 Set `EXPO_PUBLIC_API_BASE_URL` in `apps/android/.env` (see `.env.example`). For Android emulator use `http://10.0.2.2:4000`; for a physical device use your machine LAN IP.
 

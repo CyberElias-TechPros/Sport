@@ -1,7 +1,7 @@
-# Sportified — Skills Catalog (Top 10 GitHub Repos per Skill)
+# Sporteefied — Skills Catalog (Top 10 GitHub Repos per Skill)
 
 > Generated: 2026-12-13  
-> Purpose: top GitHub repositories/resources for each AI/agent skill needed to build Sportified from scratch to production on a $0 budget.  
+> Purpose: top GitHub repositories/resources for each AI/agent skill needed to build Sporteefied from scratch to production on a $0 budget.  
 > Note: stars/descriptions are a snapshot from GitHub search at generation time; verify license/fitness before use.
 
 ## Index
@@ -42,7 +42,7 @@
 **Name:** AI Agent Execution & Workflow  
 **Phase:** P0-P8 (all phases)  
 **Description:** Agentic planning, decomposition, tool use, debugging, verification, and safe autonomous execution for building software end-to-end.  
-**Sportified relevance:** Drive Phase 0-8 execution: read README/specs, decompose 0/106 tasks, use git/shell/CI, make $0-constrained decisions, verify with evidence, never leak secrets.
+**Sporteefied relevance:** Drive Phase 0-8 execution: read README/specs, decompose 0/106 tasks, use git/shell/CI, make $0-constrained decisions, verify with evidence, never leak secrets.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -63,7 +63,7 @@
 **Name:** Product Management & Discovery  
 **Phase:** P0 (primary), all phases  
 **Description:** PRDs, user journeys, scope/MVP slicing, acceptance criteria, roadmap/backlog management.  
-**Sportified relevance:** Phase 0 PRD, user flows, coverage matrix, open-decision log, phased 0/106 backlog with acceptance gates.
+**Sporteefied relevance:** Phase 0 PRD, user flows, coverage matrix, open-decision log, phased 0/106 backlog with acceptance gates.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -84,7 +84,7 @@
 **Name:** Legal, Licensing, Copyright & Policy Compliance  
 **Phase:** P0 (primary), P2/P3/P5/P7 ongoing  
 **Description:** Content rights, API/data licensing, copyright-safe aggregation, privacy/GDPR, app-store policies, ToS.  
-**Sportified relevance:** Snippet+link-only news, source rights/licence register, provider ToS checks (TheSportsDB/NewsAPI/GNews limits), Google Play News policy, privacy/terms for global audience.
+**Sporteefied relevance:** Snippet+link-only news, source rights/licence register, provider ToS checks (TheSportsDB/NewsAPI/GNews limits), Google Play News policy, privacy/terms for global audience.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -105,7 +105,7 @@
 **Name:** Sports Domain & Multi-Sport Data Modeling  
 **Phase:** P0,P2 (primary), P8  
 **Description:** Sports taxonomies, competition structures, sport-specific scoring/stats semantics, entity disambiguation.  
-**Sportified relevance:** Extensible multi-sport taxonomy; shared event model + sport-specific extensions (football goals/cards, tennis sets/games, cricket innings/wickets); provider-independent IDs/mappings.
+**Sporteefied relevance:** Extensible multi-sport taxonomy; shared event model + sport-specific extensions (football goals/cards, tennis sets/games, cricket innings/wickets); provider-independent IDs/mappings.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -126,7 +126,7 @@
 **Name:** Content Strategy & Editorial Operations  
 **Phase:** P0,P3 (primary), P5/P8  
 **Description:** Editorial workflows, attribution/provenance, taxonomy/tagging, syndication dedupe, publishing governance.  
-**Sportified relevance:** Draft->review->publish->update with version history; source attribution and canonical link-out; dedupe syndicated headlines across 100+ sources.
+**Sporteefied relevance:** Draft->review->publish->update with version history; source attribution and canonical link-out; dedupe syndicated headlines across 100+ sources.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -147,7 +147,7 @@
 **Name:** UX Research & Information Architecture  
 **Phase:** P0,P4 (primary), P5/P6  
 **Description:** IA, user flows, navigation patterns, state design (loading/empty/error/offline), trust/clarity UX.  
-**Sportified relevance:** Dense multi-sport IA (home/live/scores/fixtures/sports/competitions/teams/players/communities/search/profile); mobile bottom nav + responsive web; clear live-vs-final, timestamps, attribution.
+**Sporteefied relevance:** Dense multi-sport IA (home/live/scores/fixtures/sports/competitions/teams/players/communities/search/profile); mobile bottom nav + responsive web; clear live-vs-final, timestamps, attribution.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -168,7 +168,7 @@
 **Name:** UI/Visual Design & Design System  
 **Phase:** P1,P4 (primary), P5/P6  
 **Description:** Design tokens, theming, accessible component systems, data-dense sports UI patterns.  
-**Sportified relevance:** Dark-first/light theme Sportified brand; reusable score/news/table/stat/community components; readable data-dense mobile scoreboards; accessible contrast.
+**Sporteefied relevance:** Dark-first/light theme Sporteefied brand; reusable score/news/table/stat/community components; readable data-dense mobile scoreboards; accessible contrast.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -189,7 +189,7 @@
 **Name:** Frontend Web (Next.js/React/TypeScript)  
 **Phase:** P1,P4 (primary), P3/P5/P6/P7  
 **Description:** Next.js App Router, SSR/ISR, TypeScript strict UI, accessible/responsive components, web performance.  
-**Sportified relevance:** Sportified web app: SEO-friendly public pages, feeds, article/event/community pages, shared types/contracts, $0 deploy on Vercel/Cloudflare.
+**Sporteefied relevance:** Sporteefied web app: SEO-friendly public pages, feeds, article/event/community pages, shared types/contracts, $0 deploy on Vercel/Cloudflare.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -210,7 +210,7 @@
 **Name:** Android/Mobile (React Native/Expo/TypeScript)  
 **Phase:** P1,P4 (primary), P5/P6/P7  
 **Description:** Expo app architecture, navigation, deep links, secure storage, push notifications, offline resilience, Play Store release.  
-**Sportified relevance:** Sportified Android app with bottom nav, deep links, FCM push, cached screens, EAS free-tier builds, Play Store News policy compliance.
+**Sporteefied relevance:** Sporteefied Android app with bottom nav, deep links, FCM push, cached screens, EAS free-tier builds, Play Store News policy compliance.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -231,7 +231,7 @@
 **Name:** Backend/API Engineering (TypeScript)  
 **Phase:** P1-P7 (core)  
 **Description:** Versioned APIs, validation, authz, rate limiting, idempotency, business-rule centralization, audit logging.  
-**Sportified relevance:** Sportified backend owns business logic; clients never call providers directly; stable /api/v1 contracts for web+Android; RBAC + safe errors.
+**Sporteefied relevance:** Sporteefied backend owns business logic; clients never call providers directly; stable /api/v1 contracts for web+Android; RBAC + safe errors.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -252,7 +252,7 @@
 **Name:** Database & Data Architecture (PostgreSQL/Supabase)  
 **Phase:** P1,P2,P3,P5 (core), all  
 **Description:** Relational modeling, migrations, RLS, indexing, provider-mapping/dedup, flexible sport-specific extensions.  
-**Sportified relevance:** Authoritative Postgres schema for sports/events/editorial/community/ops; external IDs never primary; shared event model + sport_specific_event_data; RLS/least privilege.
+**Sporteefied relevance:** Authoritative Postgres schema for sports/events/editorial/community/ops; external IDs never primary; shared event model + sport_specific_event_data; RLS/least privilege.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -273,7 +273,7 @@
 **Name:** Data Ingestion / ETL / Integrations  
 **Phase:** P2 (primary), P3/P8  
 **Description:** RSS/API adapters, normalization, dedupe, scheduling, retries/backoff, provenance, rate-limit compliance.  
-**Sportified relevance:** Ingest 100+ RSS/APIs via adapters -> validate/map/dedupe/upsert/provenance; cron on free infra; provider outages isolated; respect quotas/ToS.
+**Sporteefied relevance:** Ingest 100+ RSS/APIs via adapters -> validate/map/dedupe/upsert/provenance; cron on free infra; provider outages isolated; respect quotas/ToS.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -294,7 +294,7 @@
 **Name:** Search Engineering  
 **Phase:** P3,P4 (primary), P8  
 **Description:** Full-text search, indexing, ranking, filters, typo tolerance; Postgres FTS and lightweight search engines.  
-**Sportified relevance:** Search articles/teams/players/competitions/communities; Postgres FTS initially ($0), optional Meilisearch/Typesense later.
+**Sporteefied relevance:** Search articles/teams/players/competitions/communities; Postgres FTS initially ($0), optional Meilisearch/Typesense later.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -315,7 +315,7 @@
 **Name:** Realtime, Notifications & Engagement  
 **Phase:** P4,P6 (primary), P2/P5  
 **Description:** Realtime updates, push/in-app notifications, deep links, preference/opt-out management, engagement mechanics.  
-**Sportified relevance:** Live score/community updates (Realtime/polling fallback), FCM push + in-app notification history, deep links, follows/bookmarks/polls.
+**Sporteefied relevance:** Live score/community updates (Realtime/polling fallback), FCM push + in-app notification history, deep links, follows/bookmarks/polls.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -336,7 +336,7 @@
 **Name:** Auth, Identity & RBAC  
 **Phase:** P1 (primary), P5/P6/P7  
 **Description:** Authentication, sessions, RBAC/ownership enforcement, account lifecycle, secure token handling.  
-**Sportified relevance:** Supabase Auth or equivalent; visitor/user/contributor/editor/moderator/admin/service roles; server-side permission checks; secure web/mobile token storage.
+**Sporteefied relevance:** Supabase Auth or equivalent; visitor/user/contributor/editor/moderator/admin/service roles; server-side permission checks; secure web/mobile token storage.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -357,7 +357,7 @@
 **Name:** Security Engineering  
 **Phase:** P1,P7 (primary), all phases  
 **Description:** Threat modeling, secure defaults, AppSec testing, secrets/dependency hygiene, audit logging.  
-**Sportified relevance:** Protect auth/UGC/admin/provider secrets; prevent IDOR/XSS/CSRF/SSRF/injection/upload abuse; RLS/policy tests; rate limits; no secrets in frontend/logs.
+**Sporteefied relevance:** Protect auth/UGC/admin/provider secrets; prevent IDOR/XSS/CSRF/SSRF/injection/upload abuse; RLS/policy tests; rate limits; no secrets in frontend/logs.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -378,7 +378,7 @@
 **Name:** Privacy Engineering & Compliance  
 **Phase:** P0,P1,P7 (primary), all phases  
 **Description:** Data minimization, consent/notice, retention/deletion, PII handling, jurisdiction-aware privacy controls.  
-**Sportified relevance:** Global audience (GDPR-aware baseline), privacy policy/terms, account deletion/export basics, minimal analytics, no exposing private activity.
+**Sporteefied relevance:** Global audience (GDPR-aware baseline), privacy policy/terms, account deletion/export basics, minimal analytics, no exposing private activity.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -399,7 +399,7 @@
 **Name:** Trust & Safety / Moderation Systems  
 **Phase:** P0,P5 (primary), P7/P8  
 **Description:** Reporting workflows, moderation queues/actions, anti-spam/abuse controls, auditability, automated assist with human review.  
-**Sportified relevance:** UGC reports -> queue -> review -> action/close -> record+notify; moderation before open participation; anti-spam/rate limits; auditable decisions.
+**Sporteefied relevance:** UGC reports -> queue -> review -> action/close -> record+notify; moderation before open participation; anti-spam/rate limits; auditable decisions.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -420,7 +420,7 @@
 **Name:** DevOps / SRE / Infrastructure (Free Tier)  
 **Phase:** P1 (primary), P2-P8  
 **Description:** CI/CD, deployment, env/secrets, DNS/HTTPS/CDN, backups/rollbacks, capacity within free tiers.  
-**Sportified relevance:** $0 deploy: Vercel/Cloudflare Pages + Supabase/Neon + Workers/GitHub Actions cron + FCM + Expo EAS; staging/prod; migrations; rollback; quota awareness.
+**Sporteefied relevance:** $0 deploy: Vercel/Cloudflare Pages + Supabase/Neon + Workers/GitHub Actions cron + FCM + Expo EAS; staging/prod; migrations; rollback; quota awareness.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -441,7 +441,7 @@
 **Name:** Observability & Operations  
 **Phase:** P1,P2,P7 (primary), all phases  
 **Description:** Structured logs, error tracking, metrics/alerts, job health, runbooks, incident response.  
-**Sportified relevance:** Monitor ingestion jobs/provider freshness/failures, Sentry errors, quota exhaustion; runbooks for provider outage/bad feed/schema drift.
+**Sporteefied relevance:** Monitor ingestion jobs/provider freshness/failures, Sentry errors, quota exhaustion; runbooks for provider outage/bad feed/schema drift.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -462,7 +462,7 @@
 **Name:** QA & Test Engineering  
 **Phase:** P1-P7 (continuous)  
 **Description:** Test strategy/automation across unit-integration-contract-E2E-security-UI-device-performance-resilience.  
-**Sportified relevance:** Phase-gated acceptance; provider mocks/fixtures; E2E journeys (read/follow/live/search/post/report/moderate/publish); Android/web responsive tests.
+**Sporteefied relevance:** Phase-gated acceptance; provider mocks/fixtures; E2E journeys (read/follow/live/search/post/report/moderate/publish); Android/web responsive tests.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -483,7 +483,7 @@
 **Name:** Performance Engineering  
 **Phase:** P4,P7 (primary), all phases  
 **Description:** Web/mobile/API/DB performance, caching, bundle/list virtualization, quota-protective efficiency.  
-**Sportified relevance:** Core Web Vitals, image/font optimization, RN list perf, DB indexes/query plans, caching to protect free-tier quotas and rate limits.
+**Sporteefied relevance:** Core Web Vitals, image/font optimization, RN list perf, DB indexes/query plans, caching to protect free-tier quotas and rate limits.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -504,7 +504,7 @@
 **Name:** Accessibility & Internationalization  
 **Phase:** P4 (primary), P3/P5/P6/P7  
 **Description:** WCAG semantics/keyboard/contrast/screen-reader, localization-ready dates/numbers/timezones/RTL.  
-**Sportified relevance:** Global audience; accessible sports data tables/scoreboards/nav; localization-ready even if launch language undecided.
+**Sporteefied relevance:** Global audience; accessible sports data tables/scoreboards/nav; localization-ready even if launch language undecided.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -525,7 +525,7 @@
 **Name:** SEO & Web Discoverability  
 **Phase:** P3,P4 (primary), P7/P8  
 **Description:** Technical SEO, metadata/structured data, sitemaps/canonicals, crawlable content, performance signals.  
-**Sportified relevance:** Public article/event/team pages indexable; link-out attribution preserved; $0 organic discovery channel for free product.
+**Sporteefied relevance:** Public article/event/team pages indexable; link-out attribution preserved; $0 organic discovery channel for free product.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -546,7 +546,7 @@
 **Name:** Analytics & Measurement (Privacy-Conscious, Free)  
 **Phase:** P1,P6,P7 (primary), P8  
 **Description:** Event taxonomy, privacy-minimal product analytics, dashboards, experimentation basics.  
-**Sportified relevance:** Track reads/follows/searches/alerts/engagement with minimal data; free/self-hosted analytics; no privacy/cost violations.
+**Sporteefied relevance:** Track reads/follows/searches/alerts/engagement with minimal data; free/self-hosted analytics; no privacy/cost violations.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -567,7 +567,7 @@
 **Name:** Technical Writing & Documentation  
 **Phase:** P0 (primary), all phases  
 **Description:** PRDs/specs, architecture/API/schema docs, runbooks, policies, contributor docs, ADRs.  
-**Sportified relevance:** Phase 0 PRD/provider matrix/DB-API spec/backlog; source rights register; terms/privacy/community rules/about-attribution; runbooks.
+**Sporteefied relevance:** Phase 0 PRD/provider matrix/DB-API spec/backlog; source rights register; terms/privacy/community rules/about-attribution; runbooks.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -588,7 +588,7 @@
 **Name:** Project/Release Management & OSS Workflow  
 **Phase:** P0 (primary), all phases  
 **Description:** GitHub workflow, issue/milestone tracking, PR/CI discipline, release/versioning/changelog.  
-**Sportified relevance:** Map P0-P8 to milestones/issues; branch/PR/CI; release web deploys and Android builds; keep risk/decision log explicit.
+**Sporteefied relevance:** Map P0-P8 to milestones/issues; branch/PR/CI; release web deploys and Android builds; keep risk/decision log explicit.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -609,7 +609,7 @@
 **Name:** Free-Tier / Cost Stewardship (FinOps for $0)  
 **Phase:** P0 (primary), all phases (non-negotiable)  
 **Description:** Map components to free plans/limits/fallbacks; quota budgeting; caching to minimize calls; graceful degradation.  
-**Sportified relevance:** Non-negotiable for Sportified: $0 infra, license-compliant sources, stay within DB/egress/invocation/build/rate limits; fallbacks when limits hit.
+**Sporteefied relevance:** Non-negotiable for Sporteefied: $0 infra, license-compliant sources, stay within DB/egress/invocation/build/rate limits; fallbacks when limits hit.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -630,7 +630,7 @@
 **Name:** Media/Asset Pipeline  
 **Phase:** P3,P4 (primary), P8  
 **Description:** Rights-safe image handling, optimization, responsive delivery, storage/CDN within free limits.  
-**Sportified relevance:** Only use images/thumbnails when permitted; prefer source links; optimize/transform; respect storage/bandwidth limits; no unlicensed copying.
+**Sporteefied relevance:** Only use images/thumbnails when permitted; prefer source links; optimize/transform; respect storage/bandwidth limits; no unlicensed copying.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|
@@ -651,7 +651,7 @@
 **Name:** ML/Personalization & Automation (Optional, Phase-later)  
 **Phase:** P8 only (optional, evidence-driven)  
 **Description:** Rule-based/ML ranking, recommendations, spam/toxicity assist — only when justified and $0-viable.  
-**Sportified relevance:** README: advanced personalization/expansion later; automated moderation assist with human review. Rule-based first; no paid ML dependency.
+**Sporteefied relevance:** README: advanced personalization/expansion later; automated moderation assist with human review. Rule-based first; no paid ML dependency.
 
 | # | Repo | Stars | Lang | License | Updated | Why relevant |
 |---:|---|---:|---|---|---|---|

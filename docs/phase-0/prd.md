@@ -1,17 +1,17 @@
-# Sportified — Phase 0 Product Requirements Document (PRD)
+# Sporteefied — Phase 0 Product Requirements Document (PRD)
 
 > Status: **Draft (Phase 0 baseline)**  
 > Date: 2026-12-13  
-> Source: `README.md` (Sportified Product Specification & Execution Roadmap) + `docs/plan-understanding.md`  
+> Source: `README.md` (Sporteefied Product Specification & Execution Roadmap) + `docs/plan-understanding.md`  
 > Rule: Do not invent requirements. Items not confirmed in the README are listed as **Open Decisions** and must not be implemented as assumptions.
 
 ## 1. Document purpose
 
-This PRD defines the product scope, users, workflows, permissions, exclusions, and acceptance criteria for Sportified so Phase 1+ implementation can proceed without guessing. It is an implementation-governing document, not marketing copy.
+This PRD defines the product scope, users, workflows, permissions, exclusions, and acceptance criteria for Sporteefied so Phase 1+ implementation can proceed without guessing. It is an implementation-governing document, not marketing copy.
 
 ## 2. Product summary
 
-- **Name:** Sportified (fixed)
+- **Name:** Sporteefied (fixed)
 - **Tagline:** Every Sport. Every Story. Every Fan.
 - **Positioning:** A global, multi-sport digital media and fan-community platform.
 - **Core proposition:** A fan should be able to follow the sports they care about, discover what is happening across other sports, understand the stories behind events, and participate in communities with other fans.
@@ -21,7 +21,7 @@ This PRD defines the product scope, users, workflows, permissions, exclusions, a
 
 | Decision | Confirmed direction |
 |---|---|
-| Product name | Sportified |
+| Product name | Sporteefied |
 | Tagline | Every Sport. Every Story. Every Fan. |
 | Audience | Global |
 | Sports coverage | All sports (extensible taxonomy; not complete live data for every sport day 1) |
@@ -94,7 +94,7 @@ This PRD defines the product scope, users, workflows, permissions, exclusions, a
 | Polls | Community voting |
 | Predictions | Optional engagement feature (requires OD-06) |
 | Video | Display permitted video content or links (rights-constrained) |
-| Search | Search across supported Sportified content |
+| Search | Search across supported Sporteefied content |
 | Notifications | Deliver relevant updates |
 | Administration | Manage content, users, integrations, moderation |
 
@@ -116,7 +116,7 @@ Phase 0/1/2/3/4 deliver foundation + verifiable content/data surfaces. Communiti
 
 | ID | Actor | Journey | Success criteria |
 |---|---|---|---|
-| J-01 | Visitor | Open Sportified home and read a sports story (link-out to original source when external) | Story displays headline/summary/attribution/timestamp; external link works |
+| J-01 | Visitor | Open Sporteefied home and read a sports story (link-out to original source when external) | Story displays headline/summary/attribution/timestamp; external link works |
 | J-02 | Visitor/Registered | Browse live scores/fixtures and open event details | Event status/time/participants/score (if available) display; unavailable data labeled |
 | J-03 | Visitor/Registered | Search for team/player/competition/article | Relevant results returned; empty state clear |
 | J-04 | New user | Register/sign in and select sports interests (onboarding) | Account created; interests saved; feed reflects interests (when personalization enabled) |
@@ -183,7 +183,7 @@ Same backend, content records, user identities, roles, and business rules. No se
 | Class | Allowed | Not allowed |
 |---|---|---|
 | External content | Permitted headlines, metadata, limited excerpts where allowed, attribution, link to original publisher | Full-text republication, unlicensed images/media copying |
-| Sportified editorial | Original articles created/commissioned for platform | Publishing without rights/attribution for third-party material |
+| Sporteefied editorial | Original articles created/commissioned for platform | Publishing without rights/attribution for third-party material |
 | User-generated content | Posts/comments/polls/permitted contributions | UGC without moderation/reporting controls at public launch |
 
 ### 8.2 Sports/data rules

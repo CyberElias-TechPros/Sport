@@ -7,10 +7,10 @@ export const v1Router = Router();
 
 v1Router.get('/', (_req, res) => {
   res.json({
-    name: 'Sportified API',
+    name: 'Sporteefied API',
     version: 'v1',
     status: 'foundation',
-    message: 'Sportified API v1 foundation is running. Resource endpoints land in Phase 2+.',
+    message: 'Sporteefied API v1 foundation is running. Resource endpoints land in Phase 2+.',
     links: {
       health: '/health',
       sports: '/api/v1/sports',

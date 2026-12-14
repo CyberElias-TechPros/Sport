@@ -8,7 +8,7 @@
 ## Purpose
 WCAG semantics/keyboard/contrast/screen-reader, localization-ready dates/numbers/timezones/RTL.
 
-## Sportified application
+## Sporteefied application
 Global audience; accessible sports data tables/scoreboards/nav; localization-ready even if launch language undecided.
 
 ## Free-tier / $0 constraints
@@ -50,5 +50,5 @@ Global audience; accessible sports data tables/scoreboards/nav; localization-rea
 - Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.
 
 ## Source
-- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
+- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
 - Repo list snapshot generated from GitHub search on 2026-12-13.

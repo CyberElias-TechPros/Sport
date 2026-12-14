@@ -19,16 +19,16 @@
     "sourceMap": true,
     "baseUrl": ".",
     "paths": {
-      "@sportified/types": ["packages/types/src/index.ts"],
-      "@sportified/types/*": ["packages/types/src/*"],
-      "@sportified/validation": ["packages/validation/src/index.ts"],
-      "@sportified/validation/*": ["packages/validation/src/*"],
-      "@sportified/api-client": ["packages/api-client/src/index.ts"],
-      "@sportified/api-client/*": ["packages/api-client/src/*"],
-      "@sportified/business-logic": ["packages/business-logic/src/index.ts"],
-      "@sportified/business-logic/*": ["packages/business-logic/src/*"],
-      "@sportified/design-tokens": ["packages/design-tokens/src/index.ts"],
-      "@sportified/design-tokens/*": ["packages/design-tokens/src/*"]
+      "@sporteefied/types": ["packages/types/src/index.ts"],
+      "@sporteefied/types/*": ["packages/types/src/*"],
+      "@sporteefied/validation": ["packages/validation/src/index.ts"],
+      "@sporteefied/validation/*": ["packages/validation/src/*"],
+      "@sporteefied/api-client": ["packages/api-client/src/index.ts"],
+      "@sporteefied/api-client/*": ["packages/api-client/src/*"],
+      "@sporteefied/business-logic": ["packages/business-logic/src/index.ts"],
+      "@sporteefied/business-logic/*": ["packages/business-logic/src/*"],
+      "@sporteefied/design-tokens": ["packages/design-tokens/src/index.ts"],
+      "@sporteefied/design-tokens/*": ["packages/design-tokens/src/*"]
     }
   },
   "exclude": ["node_modules", "dist", "build", ".next"]

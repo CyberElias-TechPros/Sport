@@ -8,7 +8,7 @@
 ## Purpose
 Content rights, API/data licensing, copyright-safe aggregation, privacy/GDPR, app-store policies, ToS.
 
-## Sportified application
+## Sporteefied application
 Snippet+link-only news, source rights/licence register, provider ToS checks (TheSportsDB/NewsAPI/GNews limits), Google Play News policy, privacy/terms for global audience.
 
 ## Free-tier / $0 constraints
@@ -20,7 +20,7 @@ Snippet+link-only news, source rights/licence register, provider ToS checks (The
 
 ## Checklist
 - [ ] Create source rights/licence register per provider/feed (ToS URL, license, commercial-use, redistribution, images, attribution, rate limits, free-tier production limits, review date).
-- [ ] Classify every content item: external (snippet+link) / Sportified editorial / UGC.
+- [ ] Classify every content item: external (snippet+link) / Sporteefied editorial / UGC.
 - [ ] Enforce snippet+link-only for external news; never store/reproduce full article bodies or unlicensed images.
 - [ ] Verify production-use rights before enabling any provider (block TheSportsDB-as-free-publishing, NewsAPI/GNews free-prod restrictions unless licensed).
 - [ ] Draft/publish Terms, Privacy Policy, Community Rules, About/Publisher contact, attribution page before public launch.
@@ -51,5 +51,5 @@ Snippet+link-only news, source rights/licence register, provider ToS checks (The
 - Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.
 
 ## Source
-- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
+- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
 - Repo list snapshot generated from GitHub search on 2026-12-13.

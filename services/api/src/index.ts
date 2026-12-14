@@ -8,7 +8,7 @@ app.listen(port, '0.0.0.0', () => {
   console.log(
     JSON.stringify({
       level: 'info',
-      message: 'Sportified API listening',
+      message: 'Sporteefied API listening',
       port,
       env: process.env.NODE_ENV || 'development',
     }),

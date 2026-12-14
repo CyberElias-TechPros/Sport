@@ -8,7 +8,7 @@
 ## Purpose
 IA, user flows, navigation patterns, state design (loading/empty/error/offline), trust/clarity UX.
 
-## Sportified application
+## Sporteefied application
 Dense multi-sport IA (home/live/scores/fixtures/sports/competitions/teams/players/communities/search/profile); mobile bottom nav + responsive web; clear live-vs-final, timestamps, attribution.
 
 ## Free-tier / $0 constraints
@@ -50,5 +50,5 @@ Dense multi-sport IA (home/live/scores/fixtures/sports/competitions/teams/player
 - Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.
 
 ## Source
-- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
+- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
 - Repo list snapshot generated from GitHub search on 2026-12-13.
