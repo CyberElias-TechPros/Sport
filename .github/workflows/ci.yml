@@ -39,7 +39,16 @@ jobs:
         run: npm run db:reset
 
       - name: Run database authorization tests
-        run: npm exec -- supabase test db
+        shell: bash
+        run: |
+          set +e
+          npm exec -- supabase test db 2>&1 | tee /tmp/supabase-db-test.log
+          test_status=${PIPESTATUS[0]}
+          if [ "$test_status" -ne 0 ]; then
+            summary=$(tail -n 20 /tmp/supabase-db-test.log | tr '\n' ' ' | sed 's/%/%25/g; s/\r/%0D/g' | cut -c1-6000)
+            echo "::error file=supabase/tests/rls_baseline.test.sql,line=1::$summary"
+          fi
+          exit "$test_status"
 
       - name: Stop local Supabase stack
         if: always()

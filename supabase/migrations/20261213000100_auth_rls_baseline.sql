@@ -188,9 +188,6 @@ revoke all on all tables in schema public from anon, authenticated;
 alter default privileges in schema public revoke all on tables from anon, authenticated;
 alter default privileges in schema public revoke all on sequences from anon, authenticated;
 alter default privileges revoke execute on functions from public, anon, authenticated;
--- Keep extension functions (including pgTAP in local DB tests) callable as usual;
--- extension schemas are not exposed by the PostgREST API configuration.
-alter default privileges in schema extensions grant execute on functions to public;
 grant usage on schema public to anon, authenticated;
 grant select on public.user_profiles to anon, authenticated;
 grant update (display_name, handle, avatar_url, bio, country_code, timezone, visibility)

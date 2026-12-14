@@ -2,6 +2,9 @@ create extension if not exists pgtap with schema extensions;
 
 begin;
 set local search_path = public, extensions;
+-- pgTAP assertions run after role switches; these test-only grants roll back below.
+grant usage on schema extensions to anon, authenticated;
+grant execute on all functions in schema extensions to anon, authenticated;
 select plan(17);
 
 -- Fixtures live in this transaction and are rolled back after pgTAP completes.
