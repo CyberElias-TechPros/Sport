@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sports Directory — Sporteefied</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B0F14',
+        'on-surface': '#F5F7FA',
+        'surface-container': '#121923',
+        'on-surface-container': '#F5F7FA',
+        'surface-container-high': '#182131',
+        'on-surface-container-high': '#F5F7FA',
+        'on-surface-variant': '#A7B3C2',
+        'outline': '#243041',
+        'outline-strong': '#36465E',
+        'primary': '#3DDC97',
+        'on-primary': '#002112',
+        'primary-container': '#003822',
+        'on-primary-container': '#BFFFD8',
+        'secondary': '#4EA1FF',
+        'on-secondary': '#001C39',
+        'secondary-container': '#00315C',
+        'on-secondary-container': '#D3E3FF',
+        'live': '#FF5A5A',
+        'on-live': '#410005',
+        'live-container': '#410005',
+        'on-live-container': '#FFDAD7',
+        'error': '#FF5A5A',
+        'on-error': '#410005',
+        'error-container': '#68000D',
+        'on-error-container': '#FFDAD7',
+        'warning': '#FFB454',
+        'on-warning': '#2B1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB9',
+        'success': '#3DDC97',
+        'on-success': '#002112',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-score': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-stat': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Manrope:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Web App Shell Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+      <div class="max-w-[1280px] mx-auto px-xl h-16 flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-xl">
+          <a href="#home" class="flex items-center gap-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-display text-title-lg">S</span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight">Sporteefied</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-xs">
+            <a href="#home" class="px-md py-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md">Home</a>
+            <a href="#news" class="px-md py-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md">News</a>
+            <a href="#live" class="px-md py-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md inline-flex items-center gap-xs">
+              <span class="w-2 h-2 rounded-full bg-live" aria-hidden="true"></span>
+              <span>Live</span>
+            </a>
+            <a href="#scores" class="px-md py-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md">Scores</a>
+            <a href="#fixtures" class="px-md py-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md">Fixtures</a>
+            <a href="#sports" aria-current="page" class="px-md py-sm rounded bg-surface-container-high text-primary font-label text-label-md">Sports</a>
+            <a href="#communities" class="px-md py-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-md">Communities</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <button type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-11 h-11 rounded bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-xs rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">3</span>
+          </button>
+          <button type="button" aria-label="Open profile menu" class="inline-flex items-center gap-sm h-11 pl-xs pr-md rounded bg-surface-container border border-outline">
+            <span class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label text-label-md">MR</span>
+            <span data-design-text-token="label-md" class="hidden sm:inline font-label text-label-md text-on-surface">Marcus</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Sports Catalog -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-xl py-xl flex flex-col gap-xl">
+
+      <div class="flex flex-wrap items-end justify-between gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">All Sports</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Follow global sports for live scores, verified news, and moderated communities.</p>
+        </div>
+        <div class="flex items-center bg-surface-container border border-outline rounded px-md h-11 w-full sm:w-72">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant mr-sm" aria-hidden="true">search</span>
+          <input type="search" aria-label="Filter sports" placeholder="Find a sport..." class="bg-transparent border-0 p-0 w-full text-body-sm text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+        </div>
+      </div>
+
+      <!-- Featured Sports Grid -->
+      <section aria-label="Sports catalog" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+
+        <article class="h-full rounded-md bg-surface-container border border-outline p-lg flex flex-col justify-between gap-md">
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="w-11 h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">sports_soccer</span>
+              </span>
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Football</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Live scores · News · 42 leagues</span>
+              </div>
+            </div>
+            <button type="button" class="px-md py-xs rounded bg-surface-container-high border border-outline text-on-surface font-label text-label-md">Following</button>
+          </div>
+          <a href="#sport-football" class="font-label text-label-md text-secondary hover:underline">Open Football hub →</a>
+        </article>
+
+        <article class="h-full rounded-md bg-surface-container border border-outline p-lg flex flex-col justify-between gap-md">
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">sports_basketball</span>
+              </span>
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Basketball</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Live scores · News · NBA &amp; EuroLeague</span>
+              </div>
+            </div>
+            <button type="button" class="px-md py-xs rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">Follow</button>
+          </div>
+          <a href="#sport-basketball" class="font-label text-label-md text-secondary hover:underline">Open Basketball hub →</a>
+        </article>
+
+        <article class="h-full rounded-md bg-surface-container border border-outline p-lg flex flex-col justify-between gap-md">
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="w-11 h-11 rounded bg-warning-container text-on-warning-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">sports_motorsports</span>
+              </span>
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Formula 1</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Live timing · News · Standings</span>
+              </div>
+            </div>
+            <button type="button" class="px-md py-xs rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">Follow</button>
+          </div>
+          <a href="#sport-f1" class="font-label text-label-md text-secondary hover:underline">Open Formula 1 hub →</a>
+        </article>
+
+        <article class="h-full rounded-md bg-surface-container border border-outline p-lg flex flex-col justify-between gap-md">
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="w-11 h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">sports_tennis</span>
+              </span>
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Tennis</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">ATP · WTA · Grand Slams</span>
+              </div>
+            </div>
+            <button type="button" class="px-md py-xs rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">Follow</button>
+          </div>
+          <a href="#sport-tennis" class="font-label text-label-md text-secondary hover:underline">Open Tennis hub →</a>
+        </article>
+
+        <article class="h-full rounded-md bg-surface-container border border-outline p-lg flex flex-col justify-between gap-md">
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">sports_cricket</span>
+              </span>
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Cricket</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tests · ODI · T20 Leagues</span>
+              </div>
+            </div>
+            <button type="button" class="px-md py-xs rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">Follow</button>
+          </div>
+          <a href="#sport-cricket" class="font-label text-label-md text-secondary hover:underline">Open Cricket hub →</a>
+        </article>
+
+        <article class="h-full rounded-md bg-surface-container border border-outline p-lg flex flex-col justify-between gap-md">
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="w-11 h-11 rounded bg-surface-container-high text-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">sports_rugby</span>
+              </span>
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Rugby Union</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">News &amp; Community (Live stats unavailable)</span>
+              </div>
+            </div>
+            <button type="button" class="px-md py-xs rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">Follow</button>
+          </div>
+          <a href="#sport-rugby" class="font-label text-label-md text-secondary hover:underline">Open Rugby hub →</a>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-outline bg-surface-container mt-auto">
+      <div class="max-w-[1280px] mx-auto px-xl py-lg flex flex-wrap items-center justify-between gap-md">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Sporteefied · Every Sport. Every Story. Every Fan.</span>
+        <nav aria-label="Footer links" class="flex flex-wrap items-center gap-lg">
+          <a href="#about" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">About</a>
+          <a href="#sources" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">Attribution &amp; Sources</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

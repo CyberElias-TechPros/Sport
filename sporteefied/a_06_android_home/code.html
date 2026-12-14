@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sporteefied — Android Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B0F14',
+        'on-surface': '#F5F7FA',
+        'surface-container': '#121923',
+        'on-surface-container': '#F5F7FA',
+        'surface-container-high': '#182131',
+        'on-surface-container-high': '#F5F7FA',
+        'on-surface-variant': '#A7B3C2',
+        'outline': '#243041',
+        'outline-strong': '#36465E',
+        'primary': '#3DDC97',
+        'on-primary': '#002112',
+        'primary-container': '#003822',
+        'on-primary-container': '#BFFFD8',
+        'secondary': '#4EA1FF',
+        'on-secondary': '#001C39',
+        'secondary-container': '#00315C',
+        'on-secondary-container': '#D3E3FF',
+        'live': '#FF5A5A',
+        'on-live': '#410005',
+        'live-container': '#410005',
+        'on-live-container': '#FFDAD7',
+        'error': '#FF5A5A',
+        'on-error': '#410005',
+        'error-container': '#68000D',
+        'on-error-container': '#FFDAD7',
+        'warning': '#FFB454',
+        'on-warning': '#2B1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB9',
+        'success': '#3DDC97',
+        'on-success': '#002112',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-score': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-stat': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Manrope:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Android Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline px-lg h-14 flex items-center justify-between">
+      <div class="flex items-center gap-sm">
+        <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center font-display text-title-md">S</span>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Sporteefied</span>
+      </div>
+      <div class="flex items-center gap-xs">
+        <button type="button" aria-label="Search" class="inline-flex items-center justify-center w-11 h-11 rounded text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">search</span>
+        </button>
+        <button type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-11 h-11 rounded text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+          <span aria-hidden="true" class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-primary"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Mobile Feed -->
+    <main class="flex-1 flex flex-col gap-lg px-lg py-lg">
+
+      <!-- Horizontal Live Strip -->
+      <section aria-label="Live matches" class="flex items-center gap-sm overflow-x-auto pb-xs">
+        <a href="#m1" class="shrink-0 w-48 p-md rounded-md bg-surface-container border border-outline flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-live uppercase">LIVE · 68&#39;</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">EPL</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Arsenal</span>
+            <span data-design-text-token="mono-stat" class="font-mono text-mono-stat text-on-surface tabular-nums">2</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Aston Villa</span>
+            <span data-design-text-token="mono-stat" class="font-mono text-mono-stat text-on-surface-variant tabular-nums">1</span>
+          </div>
+        </a>
+
+        <a href="#m2" class="shrink-0 w-48 p-md rounded-md bg-surface-container border border-outline flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-live uppercase">LIVE · Q4</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">NBA</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Boston</span>
+            <span data-design-text-token="mono-stat" class="font-mono text-mono-stat text-on-surface tabular-nums">104</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">New York</span>
+            <span data-design-text-token="mono-stat" class="font-mono text-mono-stat text-on-surface-variant tabular-nums">99</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- Sport Filter Chips -->
+      <section aria-label="Sport filters" class="flex items-center gap-sm overflow-x-auto">
+        <button type="button" aria-pressed="true" class="shrink-0 min-h-[36px] px-md rounded bg-primary-container border border-primary text-on-primary-container font-label text-label-md">For you</button>
+        <button type="button" aria-pressed="false" class="shrink-0 min-h-[36px] px-md rounded bg-surface-container border border-outline text-on-surface-variant font-label text-label-md">Football</button>
+        <button type="button" aria-pressed="false" class="shrink-0 min-h-[36px] px-md rounded bg-surface-container border border-outline text-on-surface-variant font-label text-label-md">Basketball</button>
+        <button type="button" aria-pressed="false" class="shrink-0 min-h-[36px] px-md rounded bg-surface-container border border-outline text-on-surface-variant font-label text-label-md">Formula 1</button>
+        <button type="button" aria-pressed="false" class="shrink-0 min-h-[36px] px-md rounded bg-surface-container border border-outline text-on-surface-variant font-label text-label-md">Cricket</button>
+      </section>
+
+      <!-- Featured Story Card -->
+      <article class="rounded-lg bg-surface-container border border-outline overflow-hidden flex flex-col">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMaoAX7aBNIEHYhvn5fZ8HgUFGx621HqGCwXP14XeSU0s9fy7TZafwFLL0bD9Wtlv7s4bAv0BVhJT5DnuSyaHA8BK2os-YY5lg9lW53rFRZxgIBTmdw5X65Pm46WuxHrgvQutNO5Xms5wM3oNlvz-j6i-Ka4PJnK9vHOeIsCpvluRfiMYW1FRHn397XHUqqVCd9dPbPQP1hYpj45gjRrrFEzYlrvQnOnyS92z1C7ZUmyzUbFIuWAzp9ARxklk" alt="Floodlit football stadium pitch" class="w-full h-44 object-cover">
+        <div class="p-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Sporteefied Editorial</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">18m ago</span>
+          </div>
+          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+            Midfield Pressing Reshapes the December Title Race
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Three clubs sit within two points as high-line rotations decide matches late.
+          </p>
+        </div>
+      </article>
+
+      <!-- External News Feed Card -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-surface-container border border-outline p-lg flex flex-col gap-md">
+        <header class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">The Athletic · 24m ago</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">External</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">
+            Celtics Bench Depth Answers Fourth-Quarter Surge
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Permitted summary: Perimeter spacing opened driving lanes late in the fourth quarter.
+          </p>
+        </header>
+        <footer class="flex items-center justify-between pt-sm border-t border-outline">
+          <a href="#inapp-browser" data-design-text-token="label-md" class="inline-flex items-center gap-xs font-label text-label-md text-secondary">
+            <span>Read original</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+          </a>
+          <button type="button" aria-label="Bookmark story" class="inline-flex items-center justify-center w-11 h-11 rounded text-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark_border</span>
+          </button>
+        </footer>
+      </article>
+
+    </main>
+
+    <!-- Android Bottom Navigation (5 Tabs) -->
+    <nav aria-label="Bottom navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container border-t border-outline h-16 px-sm grid grid-cols-5 items-center">
+      <a href="#home" aria-current="page" class="flex flex-col items-center justify-center gap-xs text-primary min-h-[44px]">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="#live" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant min-h-[44px]">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">sensors</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Live</span>
+      </a>
+      <a href="#discover" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant min-h-[44px]">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Discover</span>
+      </a>
+      <a href="#community" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant min-h-[44px]">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">forum</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Community</span>
+      </a>
+      <a href="#profile" class="flex flex-col items-center justify-center gap-xs text-on-surface-variant min-h-[44px]">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>
