@@ -590,11 +590,37 @@ create table if not exists public.audit_logs (
   metadata jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now()
 );
+
+create table if not exists public.reports (
+  id uuid primary key default gen_random_uuid(),
+  reporter_user_id uuid references public.app_users(id) on delete set null,
+  entity_type text not null check (entity_type in ('post','article','user','community')),
+  entity_id text not null,
+  reason text not null,
+  details text,
+  status text not null default 'open' check (status in ('open','reviewing','resolved','dismissed')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.notifications (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.app_users(id) on delete cascade,
+  kind text not null,
+  title text not null,
+  body text,
+  href text,
+  is_read boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
 create index if not exists idx_community_members_user on public.community_members(user_id);
 create index if not exists idx_community_posts_community on public.community_posts(community_id, created_at desc);
 create index if not exists idx_follows_user on public.follows(user_id);
 create index if not exists idx_bookmarks_user on public.bookmarks(user_id);
 create index if not exists idx_audit_logs_created on public.audit_logs(created_at desc);
+create index if not exists idx_reports_status on public.reports(status, created_at desc);
+create index if not exists idx_notifications_user on public.notifications(user_id, created_at desc);
 `;
 
 const SPORTS_SEED_SQL = `-- Sporteefied initial sports taxonomy seed (extensible; no live-data guarantee per sport)

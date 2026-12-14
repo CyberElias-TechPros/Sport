@@ -12,6 +12,7 @@ const items = [
   { href: '/fixtures', label: 'Fixtures' },
   { href: '/sports', label: 'Sports' },
   { href: '/communities', label: 'Communities' },
+  { href: '/admin', label: 'Admin' },
 ];
 
 export function SiteNav() {

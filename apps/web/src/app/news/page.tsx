@@ -19,10 +19,19 @@ export default function NewsPage() {
   const [articles, setArticles] = useState<Article[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [source, setSource] = useState('loading');
+  const [q, setQ] = useState('');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setQ(params.get('q') ?? '');
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
-    fetch('/api/v1/news', { cache: 'no-store' })
+    const params = new URLSearchParams();
+    if (q.trim()) params.set('q', q.trim());
+    const qs = params.toString();
+    fetch(`/api/v1/news${qs ? `?${qs}` : ''}`, { cache: 'no-store' })
       .then((r) => r.json() as Promise<{ data?: Article[]; source?: string }>)
       .then((body) => {
         if (cancelled) return;
@@ -34,7 +43,7 @@ export default function NewsPage() {
       })
       .finally(() => { if (!cancelled) setLoaded(true); });
     return () => { cancelled = true; };
-  }, []);
+  }, [q]);
 
   return (
     <main className="page-container content-page news-page">
@@ -48,8 +57,10 @@ export default function NewsPage() {
         </div>
       </header>
 
-      <section className="news-filter-panel" aria-label="News status">
+      <section className="news-filter-panel" aria-label="News status" style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
         <span className="status-pill">{articles.length > 0 ? `${articles.length} stories` : 'No stories yet'}</span>
+        {q.trim() ? <span className="status-pill">Filter: {q.trim()}</span> : null}
+        {q.trim() ? <a className="text-link" href="/news">Clear filter</a> : null}
       </section>
 
       <section className="news-empty" aria-label="News stories">

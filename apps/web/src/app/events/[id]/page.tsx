@@ -1,54 +1,161 @@
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { DataState } from '../../data-state';
 
-export default function EventDetailPage() {
+import { dbQuery, isDatabaseConfigured } from '@/lib/server/db';
+
+type EventDetail = {
+  id: string;
+  startTimeUtc: string;
+  venue: string | null;
+  status: string;
+  round: string | null;
+  sport: { slug: string; name: string };
+  competition: { slug: string; name: string } | null;
+  participants: Array<{ name: string; shortName: string | null; side: string | null; score: string | null }>;
+  provenance: { source: string | null; attribution: string | null; lastSyncedAt: string | null };
+};
+
+async function loadEvent(id: string): Promise<EventDetail | null> {
+  if (!isDatabaseConfigured()) return null;
+  const rows = await dbQuery<{
+    id: string;
+    start_time_utc: string;
+    venue: string | null;
+    status: string;
+    round: string | null;
+    sport_slug: string;
+    sport_name: string;
+    competition_name: string | null;
+    competition_slug: string | null;
+    sport_specific_data: unknown;
+    last_synced_at: string | null;
+  }>(
+    `select e.id, e.start_time_utc, e.venue, e.status, e.round,
+            s.slug as sport_slug, s.name as sport_name,
+            c.name as competition_name, c.slug as competition_slug,
+            e.sport_specific_data, e.last_synced_at
+     from public.events e
+     join public.sports s on s.id = e.sport_id
+     left join public.competitions c on c.id = e.competition_id
+     where e.id = $1 limit 1`,
+    [id],
+  );
+  const row = rows[0];
+  if (!row) return null;
+  const participants = await dbQuery<{ name: string; short_name: string | null; side: string | null; score: string | null }>(
+    `select name, short_name, side, score from public.event_participants where event_id = $1 order by side asc nulls last, name asc`,
+    [id],
+  );
+  const ssd = row.sport_specific_data && typeof row.sport_specific_data === 'object' ? (row.sport_specific_data as Record<string, unknown>) : {};
+  return {
+    id: row.id,
+    startTimeUtc: row.start_time_utc,
+    venue: row.venue ?? null,
+    status: row.status,
+    round: row.round ?? null,
+    sport: { slug: row.sport_slug, name: row.sport_name },
+    competition: row.competition_name ? { slug: String(row.competition_slug), name: row.competition_name } : null,
+    participants: participants.map((p) => ({ name: p.name, shortName: p.short_name, side: p.side, score: p.score })),
+    provenance: {
+      source: typeof ssd.source === 'string' ? ssd.source : null,
+      attribution: typeof ssd.attribution === 'string' ? ssd.attribution : null,
+      lastSyncedAt: row.last_synced_at,
+    },
+  };
+}
+
+function formatDate(value: string) {
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  return d.toLocaleString(undefined, { dateStyle: 'full', timeStyle: 'short' });
+}
+
+function labelForStatus(status: string) {
+  return status.charAt(0).toUpperCase() + status.slice(1);
+}
+
+export default async function EventDetailPage({ params }: { params: { id: string } }) {
+  const { id } = params;
+  if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
+
+  let event: EventDetail | null = null;
+  let error: string | null = null;
+  try {
+    event = await loadEvent(id);
+  } catch (e) {
+    error = e instanceof Error ? e.message : 'Failed to load event';
+  }
+
+  if (!event && !error) notFound();
+
+  const home = event?.participants.find((p) => p.side === 'home') ?? event?.participants[0] ?? null;
+  const away = event?.participants.find((p) => p.side === 'away') ?? event?.participants[1] ?? null;
+
   return (
-    <main className="page-container content-page event-detail-page">
+    <main className="page-container content-page">
       <nav className="breadcrumb" aria-label="Breadcrumb">
-        <Link href="/live">Live hub</Link>
+        <Link href="/events">Events</Link>
         <span aria-hidden="true">/</span>
-        <span>Event details</span>
+        <span>{event?.sport.name ?? 'Event'}</span>
       </nav>
 
-      <header className="page-intro">
-        <p className="eyebrow">EVENT CENTER</p>
-        <h1>Event details</h1>
-        <p>
-          Verified event information is shown here when it is available from an approved source.
-        </p>
-      </header>
+      {error && (
+        <DataState title="Event unavailable" description="This event could not be loaded right now. Please try again later." tone="warning" />
+      )}
 
-      <section className="event-detail-summary" aria-label="Event summary">
-        <DataState
-          eyebrow="EVENT NOT AVAILABLE"
-          title="This event is not in the verified feed"
-          description="The event could not be matched to a current, rights-cleared schedule. No teams, scores, venue, or start time are inferred from the URL."
-          tone="warning"
-        />
-      </section>
+      {event && (
+        <>
+          <header className="page-intro">
+            <p className="eyebrow">{event.sport.name}{event.competition ? ` · ${event.competition.name}` : ''}</p>
+            <h1>{home?.name ?? 'TBD'} <span style={{ opacity: 0.7 }}>vs</span> {away?.name ?? 'TBD'}</h1>
+            <p>{formatDate(event.startTimeUtc)}{event.venue ? ` · ${event.venue}` : ''}</p>
+          </header>
 
-      <div className="event-detail-grid">
-        <section className="surface-card">
-          <p className="eyebrow">KEY EVENTS</p>
-          <h2>Event timeline</h2>
-          <DataState
-            title="Timeline unavailable"
-            description="Verified event updates are not connected."
-          />
-        </section>
-        <section className="surface-card">
-          <p className="eyebrow">MATCH CENTER</p>
-          <h2>Stats &amp; lineups</h2>
-          <DataState
-            title="Match data unavailable"
-            description="Stats and lineups will appear only when supplied by an approved source."
-          />
-        </section>
-      </div>
+          <section className="page-panel" aria-label="Event details">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">MATCH DETAILS</p>
+                <h2>Scoreboard</h2>
+              </div>
+              <span className="status-pill">{labelForStatus(event.status)}</span>
+            </div>
 
-      <Link className="text-link" href="/live">
-        Back to live hub <span aria-hidden="true">→</span>
-      </Link>
+            <div style={{ display: 'grid', gap: 12, marginTop: 16 }}>
+              {event.participants.map((p) => (
+                <div key={`${p.side}-${p.name}`} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                  <div>
+                    <strong>{p.name}</strong>
+                    {p.shortName ? <span style={{ opacity: 0.7 }}> ({p.shortName})</span> : null}
+                    {p.side ? <span style={{ opacity: 0.7, marginLeft: 8 }}>{p.side}</span> : null}
+                  </div>
+                  <div style={{ fontVariantNumeric: 'tabular-nums', fontSize: 20, fontWeight: 700 }}>
+                    {p.score ?? '–'}
+                  </div>
+                </div>
+              ))}
+              {event.participants.length === 0 && (
+                <DataState title="Participants unavailable" description="Participant details have not been synced for this event yet." tone="warning" />
+              )}
+            </div>
+
+            <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginTop: 20 }}>
+              <div><dt className="eyebrow">Status</dt><dd>{labelForStatus(event.status)}</dd></div>
+              <div><dt className="eyebrow">Kickoff / Start</dt><dd>{formatDate(event.startTimeUtc)}</dd></div>
+              <div><dt className="eyebrow">Venue</dt><dd>{event.venue || 'TBA'}</dd></div>
+              <div><dt className="eyebrow">Round</dt><dd>{event.round || '—'}</dd></div>
+            </dl>
+
+            <p className="provenance-line" style={{ marginTop: 20 }}>
+              Source: {event.provenance.source ?? 'configured provider'}{event.provenance.attribution ? ` · ${event.provenance.attribution}` : ''} · Last synced: {event.provenance.lastSyncedAt ? formatDate(event.provenance.lastSyncedAt) : 'unavailable'}
+            </p>
+          </section>
+
+          <div style={{ marginTop: 16 }}>
+            <Link className="text-link" href={`/sports/${event.sport.slug}`}>More {event.sport.name} <span aria-hidden="true">→</span></Link>
+          </div>
+        </>
+      )}
     </main>
   );
 }

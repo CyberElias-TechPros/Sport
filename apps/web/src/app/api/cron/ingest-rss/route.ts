@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { runRssNewsIngestion } from '@/lib/server/ingestion';
+import { runAllFreeIngestion } from '@/lib/server/ingestion';
 
 export async function GET(request: NextRequest) {
   const secret = process.env.CRON_SECRET;
@@ -13,10 +13,10 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const result = await runRssNewsIngestion();
+    const result = await runAllFreeIngestion();
     return NextResponse.json({ ok: true, data: result });
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'RSS ingestion failed';
+    const message = err instanceof Error ? err.message : 'Ingestion failed';
     return NextResponse.json({ ok: false, error: message }, { status: 500 });
   }
 }

@@ -24,6 +24,14 @@ export async function GET() {
         rightsVerified: true,
         note: 'Headlines/summaries + link-back only. No full-article republishing. Sources from README free list.',
       },
+      {
+        key: 'espn-scoreboard',
+        name: 'ESPN Public Scoreboard (keyless)',
+        kind: 'sports-data',
+        enabled: true,
+        rightsVerified: false,
+        note: 'Keyless public scoreboard JSON for factual scores/schedules across configured leagues. Attribution retained in metadata; config-gated/curated. Use only where terms allow.',
+      },
     ],
   });
 }

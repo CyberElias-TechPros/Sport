@@ -60,11 +60,11 @@ export default function CommunitiesPage() {
         {loaded && items.length > 0 && (
           <div style={{ display: 'grid', gap: 12 }}>
             {items.map((c) => (
-              <div key={c.id} className="page-panel" style={{ padding: 16 }}>
+              <Link key={c.id} href={`/communities/${c.slug}`} className="page-panel" style={{ display: 'block', padding: 16, textDecoration: 'none', color: 'inherit' }}>
                 <h3 style={{ margin: 0 }}>{c.name}</h3>
                 {c.description && <p style={{ margin: '8px 0', opacity: 0.85 }}>{c.description}</p>}
                 <p className="provenance-line" style={{ margin: 0 }}>{c.memberCount} members{c.sportSlug ? ` · ${c.sportSlug}` : ''}</p>
-              </div>
+              </Link>
             ))}
           </div>
         )}

@@ -218,3 +218,20 @@
 - Admin ingestion endpoint now supports `kind: "mock-sports" | "rss-news" | "all"`.
 - Added Vercel cron route `/api/cron/ingest-rss` (daily schedule in `apps/web/vercel.json`; requires `CRON_SECRET` in production).
 - Vercel project configured: `ADMIN_EMAILS` set; `sporteefied.name.ng` and `www.sporteefied.name.ng` added to project (DNS activation pending).
+
+## Free-source ingestion + phase hardening pass (2026-12-14 UTC, this turn)
+- **Free sports ingestion (keyless):** ESPN public scoreboard adapter (`apps/web/src/lib/server/sports-providers.ts`) fetches factual score/schedule JSON for configured leagues (NFL/NBA/MLB/NHL/EPL/La Liga/Bundesliga/Serie A/Ligue 1/UCL/MLS/F1). Normalized into existing events/competitions/participants upsert (idempotent by provider event id). Attribution stored in event metadata. No API key required.
+- **RSS news ingestion expanded:** existing README-curated RSS adapter kept (headlines/summaries + source link only, no full-article republishing).
+- **Ingestion orchestration:** `runAllFreeIngestion()` runs RSS news + ESPN sports. Admin run API supports `kind=all|all-free|rss-news|espn-sports|mock-sports|sports`. Provider registry lists rss-news + espn-scoreboard + mock.
+- **Cron:** `/api/cron/ingest-rss` now runs all free ingestion (RSS + ESPN). Vercel cron scheduled daily (`apps/web/vercel.json`); `CRON_SECRET` env set in Vercel production/preview/development.
+- **Event detail:** DB-backed `/api/v1/events/[id]` and `/events/[id]` page (scoreboard, status, venue, round, provenance/last sync). Event board links to detail.
+- **Sports detail:** `/sports/[slug]` now shows DB-backed events for the sport and links to news filter; includes follow/unfollow (uses `/api/me/follows`).
+- **Communities:** community detail page `/communities/[slug]` with join/leave + post list/create (membership required to post). APIs: `/api/v1/communities/[slug]`, `/api/v1/communities/[slug]/posts`.
+- **Moderation/reporting:** `reports` table + `POST /api/v1/reports` + admin `GET/PATCH /api/v1/admin/reports`; admin page shows reports.
+- **Notifications plumbing (no external keys):** `notifications` table + `/api/me/notifications` (list/mark read). Email/push delivery remains config-gated.
+- **Admin UI:** `/admin` page (provider list, run ingestion buttons, report moderation, ops notes). Nav includes Admin link.
+- **SEO/legal/a11y baseline:** metadataBase/OG/Twitter metadata, robots.txt, sitemap.xml, privacy/terms pages, skip-to-content link, footer legal links.
+- **Domain:** `www.sporteefied.name.ng` configured as 308 redirect to `sporteefied.name.ng` (DNS activation still pending).
+- **Env/docs:** `.env.example` includes `ADMIN_EMAILS` and `CRON_SECRET`.
+- **Verified:** web typecheck ✅, web build ✅ (Next 14 static build). API service tests not rerun this turn (no API service code changed).
+- **Still pending / key-gated:** real licensed provider credentials (Odds API keys, API-Football, etc.), Brevo/email delivery, OAuth providers, push delivery, Sentry DSN, full admin CRUD for every entity, richer moderation workflows, full i18n catalogs/translations, real production auth E2E with admin account, and DNS activation for `sporteefied.name.ng`.
