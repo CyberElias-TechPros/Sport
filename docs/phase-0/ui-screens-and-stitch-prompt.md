@@ -3,7 +3,8 @@
 > Date: 2026-12-13  
 > Source: Phase 0 PRD/UI-UX spec, README plan, imported skill packs (UX/IA, UI design system, accessibility, Next.js/RN, SEO, trust/safety).  
 > Name: **Sporteefied**. Tagline: **Every Sport. Every Story. Every Fan.**  
-> Constraint: $0/free-tier, rights-safe (snippet+link-out for external news, no unlicensed full-text/images), no misleading live data, no fabricated stats.  
+> Constraint: $0/free-tier, rights-safe (snippet+link-out for external news, no unlicensed full-text/images), no misleading live data, no fabricated stats.
+>
 > **Scope note:** this is a comprehensive candidate inventory, not a promise that every page ships in the first release. Auth, UGC/community, video, live-data, and admin screens depend on unresolved product decisions, verified source rights, and appropriate roles.
 
 ## 1. Shared design foundation (applies to web + Android)
