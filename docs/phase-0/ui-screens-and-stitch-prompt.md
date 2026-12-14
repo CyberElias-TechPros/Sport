@@ -3,7 +3,8 @@
 > Date: 2026-12-13  
 > Source: Phase 0 PRD/UI-UX spec, README plan, imported skill packs (UX/IA, UI design system, accessibility, Next.js/RN, SEO, trust/safety).  
 > Name: **Sporteefied**. Tagline: **Every Sport. Every Story. Every Fan.**  
-> Constraint: $0/free-tier, rights-safe (snippet+link-out for external news, no unlicensed full-text/images), no misleading live data, no fabricated stats.
+> Constraint: $0/free-tier, rights-safe (snippet+link-out for external news, no unlicensed full-text/images), no misleading live data, no fabricated stats.  
+> **Scope note:** this is a comprehensive candidate inventory, not a promise that every page ships in the first release. Auth, UGC/community, video, live-data, and admin screens depend on unresolved product decisions, verified source rights, and appropriate roles.
 
 ## 1. Shared design foundation (applies to web + Android)
 
@@ -132,19 +133,19 @@ App shell/nav, search bar, sport filter chips, league/competition selector, feat
 | A-11 | Discover | Browse sports/entities | Search, sports grid, competitions/teams/players sections | Discovery hub (matches web Sports+directories). |
 | A-12 | Sport detail | Sport hub | Follow, news/events/competitions/communities tabs | Handles news-only sports. |
 | A-13 | Competition detail | Competition hub | Standings/fixtures/results/news tabs | Table horizontal scroll on mobile. |
-| A-14 | Team detail | Team hub | Follow, matches/squad/stats/news |  |
-| A-15 | Player detail | Player hub | Stats/profile/news |  |
-| A-16 | Communities list | Discover communities | Search/filter/join |  |
+| A-14 | Team detail | Team hub | Follow, matches/squad/stats/news | Put team identity and follow action first, then next match/recent form and swipeable tabs; hide unavailable stats rather than showing empty numbers. |
+| A-15 | Player detail | Player hub | Stats/profile/news | Lead with name, team/sport, and a concise bio; use sport-specific stat cards and clearly label season/competition and data freshness. |
+| A-16 | Communities list | Discover communities | Search/filter/join | Show topic, sport, community rules indicator, and membership state on each card; joining is a clear one-tap action with a confirmation state. |
 | A-17 | Community feed | Community posts | Header/rules, post composer, feed | Moderation-safe UI. |
-| A-18 | Post detail | Post + comments | Thread, reply, report/share |  |
+| A-18 | Post detail | Post + comments | Thread, reply, report/share | Make the original post prominent and comments easy to scan; keep reply, share, and report actions accessible without crowding. Respect removed/locked states. |
 | A-19 | Create post | Compose UGC | Community picker, title/body, submit | Rate-limit/moderation feedback. |
 | A-20 | Search | Global search | Search bar, typed results tabs | Recent searches. |
-| A-21 | Notifications inbox | In-app notifications | Read/unread list, deep links |  |
-| A-22 | Profile | User profile | Avatar, follows, saved, activity | Own vs public view. |
-| A-23 | Saved/bookmarks | Saved items | Articles/events tabs |  |
-| A-24 | Settings | Preferences | Notifications, privacy, theme, account, about/legal |  |
-| A-25 | Notification settings | Alert controls | Per-entity toggles |  |
-| A-26 | Privacy/data settings | Privacy controls | Delete/export request, policy links |  |
+| A-21 | Notifications inbox | In-app notifications | Read/unread list, deep links | Group by recency, show unread state clearly, and deep-link each item to its match/story/community; include a useful empty state. |
+| A-22 | Profile | User profile | Avatar, follows, saved, activity | Separate public profile content from private account controls; show edit actions only to the profile owner and honor visibility settings. |
+| A-23 | Saved/bookmarks | Saved items | Articles/events tabs | Treat as a personal library with content-type filters, remove/save controls, and a first-save empty state. |
+| A-24 | Settings | Preferences | Notifications, privacy, theme, account, about/legal | Use grouped native-feeling rows with concise descriptions; destructive actions are separated and require confirmation. |
+| A-25 | Notification settings | Alert controls | Per-entity toggles | Organize toggles by followed sport/team/event/community and explain device-level notification permissions separately from in-app preferences. |
+| A-26 | Privacy/data settings | Privacy controls | Delete/export request, policy links | Explain export and deletion steps in plain language, provide status/confirmation, and avoid exposing sensitive account data in screenshots. |
 | A-27 | Report content | Report flow | Reason picker, details, submit | Modal/screen, confirmation. |
 | A-28 | About/legal/sources | Trust pages | About, contact, terms, privacy, rules, sources | Required for store/trust. |
 
@@ -163,12 +164,12 @@ App shell/nav, search bar, sport filter chips, league/competition selector, feat
 
 ## 4. Google Stitch prompt (copy-paste)
 
-Use the prompt below in Google Stitch. It’s intentionally detailed. If Stitch has a length limit, use the “short version” after it.
+Use the full prompt below as the master brief in Google Stitch. It enumerates all 50 web page templates and 35 Android screens/states in this inventory. Ask Stitch to create named frames/pages and keep one shared design system. A single generation may not be able to render every frame at once; if it stops early, keep the same project and generate the remaining screen groups in batches using the same master brief (do not redesign the tokens or navigation). The short version is only a fallback if the prompt field has a strict length limit.
 
 ### Full prompt
 
 ```text
-Design a premium, dark-first, multi-sport media and fan-community product UI for "Sporteefied" (tagline: "Every Sport. Every Story. Every Fan."). Create a complete, cohesive design system and all key screens for both responsive web and Android mobile.
+Design a premium, dark-first, multi-sport media and fan-community product UI for "Sporteefied" (tagline: "Every Sport. Every Story. Every Fan."). Create a complete, cohesive design system and the full screen inventory below for responsive web and Android mobile. Treat each numbered route/screen as a separate named frame; do not silently omit or merge screens. If one generation cannot fit all frames, first create the design system and core shells, then continue the remaining named screen groups in batches within the same project while preserving tokens, components, navigation, and interaction patterns.
 
 BRAND / VISUAL:
 - Premium global sports editorial + live scores + fan community.
@@ -184,58 +185,40 @@ UX RULES TO SHOW IN UI:
 - Include realistic empty/loading/error states.
 - Accessible high contrast, clear labels, color+text status indicators.
 
-WEB SCREENS (responsive desktop + mobile web):
-1) Home: top nav (Sporteefied logo, Home News Live Scores Sports Communities Search, profile), featured hero story, live-now horizontal score strip, main feed tabs (For You/Latest), news cards, right sidebar upcoming fixtures + trending communities.
-2) News listing: filters (sport, competition, source, date), article cards/list, pagination.
-3) Article detail (external-link version): headline, publisher, timestamp, hero image, short excerpt, prominent "Read original" button, related stories, tags.
-4) Article detail (Sporteefied editorial version): author/byline, body layout, related stories.
-5) Live hub: sport filters, date tabs, grouped live/upcoming/final match cards.
-6) Scores/results page.
-7) Fixtures/schedule page with date strip and timezone.
-8) Match/event detail: score header, teams, LIVE/FT status, tabs Overview/Timeline/Stats/Lineups/Standings/News, unavailable-data example.
-9) Sports directory.
-10) Sport hub: follow button, news/fixtures/results/competitions/communities tabs.
-11) Competition detail: season selector, standings table, fixtures/results.
-12) Team detail: header, follow, matches/squad/stats/news.
-13) Player detail: profile, stats panels, recent news.
-14) Communities directory.
-15) Community feed: rules, join button, post composer, posts/comments, poll card, report action.
-16) Post detail with comments.
-17) Search results: tabs All/News/Teams/Players/Competitions/Communities.
-18) Notifications center.
-19) Saved/bookmarks.
-20) Sign in / Sign up / Onboarding (choose favorite sports & teams).
-21) Profile and Settings (notifications/privacy/account).
-22) Admin dashboard (content, moderation queue, ingestion health, providers/source rights status).
-23) Moderation queue: report list, content preview, action buttons, audit note.
-24) About/Sources/Terms/Privacy/Community Rules (trust pages).
-25) Empty, loading skeleton, error/offline, 404 states.
+WEB SCREENS (responsive desktop and mobile web; name each frame with route):
+- W-01 `/`: Home with Sporteefied nav, featured story, live score strip, For You/Latest feed, upcoming fixtures and trending communities sidebar; responsive layout collapses cleanly to one column.
+- W-02 `/news`: news listing with sport/competition/source/date filters and latest/trending sort.
+- W-03 `/news/[slug]`: make two variants: external-source summary with publisher, timestamp, permitted excerpt and prominent “Read original”; Sporteefied-authored article with byline and article body.
+- W-04 `/live`: Live/Upcoming/Final tabs, date and sport filters, grouped event cards, “no live matches” state.
+- W-05 `/scores`: date-filtered score/result list; W-06 `/fixtures`: date strip, kickoff time and timezone.
+- W-07 `/events/[id]`: event header plus Overview/Timeline/Stats/Lineups/Standings/News tabs; show a real-looking unavailable-data example.
+- W-08 `/sports`: all-sports directory; W-09 `/sports/[slug]`: sport hub with follow action and available News/Fixtures/Results/Competitions/Teams/Communities tabs.
+- W-10 `/competitions`: directory; W-11 `/competitions/[id]`: competition hub with season selector, standings, fixtures, results, stats and news.
+- W-12 `/teams`: team directory; W-13 `/teams/[id]`: team hub with Overview/Matches/Squad/Stats/News/Community.
+- W-14 `/players`: player directory; W-15 `/players/[id]`: profile, sport-specific stats, recent matches and related news.
+- W-16 `/communities`: community directory; W-17 `/communities/[slug]`: rules, join state, post composer, Hot/New/Top feed, polls and report controls; W-18 `/communities/[slug]/posts/[id]`: post and threaded comments.
+- W-19 `/search`: global search with All/News/Teams/Players/Competitions/Communities tabs, filters and no-results state.
+- W-20 `/videos`: only rights-cleared embeds or outbound highlight links, visibly labeled by source/rights; no pirated streaming UI.
+- W-21 `/notifications`: unread/read notification center; W-22 `/saved`: saved stories/events/posts library.
+- W-23 `/auth/sign-in`; W-24 `/auth/sign-up`; W-25 forgot/reset password; W-26 email verification/OAuth callback success and failure; W-27 onboarding stepper to follow sports/teams/competitions, skippable.
+- W-28 `/profile/[handle]`: public profile; W-29 `/settings`: account and preferences; W-30 notification settings; W-31 privacy/data controls including export/delete request.
+- W-32 `/admin`: role-gated admin overview with editorial, moderation, ingestion and rights alerts.
+- W-33 `/admin/articles`: article list; W-34 `/admin/articles/[id]`: editorial editor with draft/review/publish states, attribution fields and preview; W-35 `/admin/media`: asset library with rights metadata.
+- W-36 `/admin/sports`: sport/entity taxonomy management; W-37 `/admin/providers`: integrations with rights/ToS gate and mapping health; W-38 `/admin/ingestion`: jobs/logs/retry.
+- W-39 `/admin/moderation`: report queue, content preview, decisions and audit trail; W-40 `/admin/users`: user/role management; W-41 `/admin/audit`: filterable audit log; W-42 `/admin/settings`: feature and policy configuration.
+- W-43 `/about`; W-44 `/contact`; W-45 `/terms`; W-46 `/privacy`; W-47 `/community-rules`; W-48 `/sources` attribution/source policy.
+- W-49 branded 404; W-50 safe 500/maintenance state. For every major page, also make loading skeleton, empty, error and unavailable-data variants where relevant.
 
-ANDROID MOBILE SCREENS:
-1) Splash.
-2) Onboarding (sports/team picker).
-3) Sign in / Sign up.
-4) Home feed (bottom nav: Home, Live, Discover, Community, Profile), live strip, featured story, news cards.
-5) Live matches.
-6) Match detail.
-7) News list.
-8) Article detail (external link opens in-app browser CTA).
-9) Discover (sports/competitions/teams/players).
-10) Sport detail.
-11) Competition detail.
-12) Team detail.
-13) Player detail.
-14) Communities list.
-15) Community feed.
-16) Post detail/comments.
-17) Create post.
-18) Search.
-19) Notifications.
-20) Profile.
-21) Saved.
-22) Settings / notification settings / privacy.
-23) Report flow.
-24) Empty/loading/error/offline/removed-content states.
+ANDROID SCREENS (native phone frames; use bottom navigation Home/Live/Discover/Community/Profile):
+- A-01 branded splash; A-02 skippable onboarding and sports/team picker; A-03 sign-in; A-04 sign-up; A-05 forgot/reset password.
+- A-06 Home feed with live strip, hero, feed, sport chips and pull-to-refresh; A-07 Live with date/sport filters; A-08 event detail with score/status and Overview/Stats/Lineups/Timeline/News tabs.
+- A-09 news list with filters/infinite scroll; A-10 article detail with source attribution and in-app browser “Read original” action for external content.
+- A-11 Discover with sports, competitions, teams and players; A-12 sport hub; A-13 competition detail; A-14 team detail; A-15 player profile.
+- A-16 communities list; A-17 community feed with rules/join/post composer; A-18 post and comments; A-19 create-post flow with community picker, validation and moderation feedback.
+- A-20 global search and typed result categories; A-21 notifications inbox; A-22 profile; A-23 saved items.
+- A-24 settings; A-25 notification preferences; A-26 privacy/data controls; A-27 report-content reason/details/confirmation flow; A-28 About/Contact/Terms/Privacy/Rules/Sources trust pages.
+- A-29 empty states (no follows/live/results/notifications); A-30 loading skeletons; A-31 offline/error with retry and cached-content note when available; A-32 notification-permission rationale before the OS prompt; A-33 share/deep-link landing; A-34 removed/locked content; A-35 disabled/deleted account.
+- Do not put admin operations in Android for the first design pass; admin is staff-only web.
 
 COMPONENTS TO INCLUDE IN DESIGN SYSTEM:
 Buttons, chips, tabs, nav bars, bottom nav, cards (news, match, team, player, community, poll), badges (LIVE/FT/Scheduled), tables (standings/stats), forms, toggles, avatars, skeletons, empty states, error banners, modals, search input, follow/bookmark/share/report actions.
