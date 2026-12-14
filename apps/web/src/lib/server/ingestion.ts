@@ -1,6 +1,7 @@
 import 'server-only';
 import { dbQuery, isDatabaseConfigured } from './db';
 import { getCurrentUser } from './auth';
+import { DEFAULT_RSS_FEEDS, fetchRssFeed, articleSlug } from './rss';
 
 type NormalizedEvent = {
   providerKey: string;
@@ -89,6 +90,57 @@ export async function isCurrentUserAdmin(): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+export async function runRssNewsIngestion() {
+  if (!isDatabaseConfigured()) throw new Error('Database not configured');
+
+  let inserted = 0;
+  let skipped = 0;
+  let failedFeeds = 0;
+  const feedResults: Array<{ name: string; fetched: number }> = [];
+
+  for (const feed of DEFAULT_RSS_FEEDS) {
+    try {
+      const items = await fetchRssFeed(feed);
+      feedResults.push({ name: feed.name, fetched: items.length });
+      for (const item of items) {
+        // Dedupe by source URL.
+        const existing = await dbQuery<{ id: string }>(
+          `select id from public.articles where source_url = $1 limit 1`,
+          [item.link],
+        );
+        if (existing[0]) { skipped++; continue; }
+
+        const slug = articleSlug(feed.name, item.title);
+        // Ensure slug uniqueness.
+        const slugExists = await dbQuery<{ id: string }>(`select id from public.articles where slug = $1 limit 1`, [slug]);
+        const finalSlug = slugExists[0] ? `${slug}-${Date.now().toString(36).slice(-4)}` : slug;
+
+        await dbQuery(
+          `insert into public.articles
+            (type, title, slug, summary, status, source_name, source_url, canonical_url, image_url, published_at)
+           values ('external', $1, $2, $3, 'published', $4, $5, $6, $7, $8::timestamptz)
+           on conflict (slug) do nothing`,
+          [item.title, finalSlug, item.summary, item.sourceName, item.link, item.link, item.imageUrl, item.publishedAt],
+        );
+        inserted++;
+      }
+    } catch {
+      failedFeeds++;
+      feedResults.push({ name: feed.name, fetched: 0 });
+    }
+  }
+
+  return {
+    provider: 'rss',
+    feeds: DEFAULT_RSS_FEEDS.length,
+    failedFeeds,
+    inserted,
+    skipped,
+    note: 'Headlines/summaries/links only. No full-article republishing.',
+    feedResults: feedResults.slice(0, 10),
+  };
 }
 
 export async function runMockIngestion() {

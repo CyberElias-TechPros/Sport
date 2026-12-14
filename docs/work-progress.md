@@ -212,3 +212,9 @@
 - **P8 (scale/i18n):** English-first; structure kept compatible for i18n expansion. No fake translations.
 - **Keys later:** email delivery, OAuth providers, push notifications, Sentry DSN, real sports/news provider credentials, and any paid services are env-config hooks only.
 - **Verified:** web typecheck/build ✅, API tests 15 pass.
+
+## RSS news ingestion (2026-12-14 UTC)
+- Added RSS ingestion (README-curated free feeds): headlines/summaries + source link only (no full-article republishing). Sources include BBC, Sky Sports, Yahoo, CBS, Guardian, ESPN league feeds.
+- Admin ingestion endpoint now supports `kind: "mock-sports" | "rss-news" | "all"`.
+- Added Vercel cron route `/api/cron/ingest-rss` (daily schedule in `apps/web/vercel.json`; requires `CRON_SECRET` in production).
+- Vercel project configured: `ADMIN_EMAILS` set; `sporteefied.name.ng` and `www.sporteefied.name.ng` added to project (DNS activation pending).

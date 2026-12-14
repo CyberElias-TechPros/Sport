@@ -16,6 +16,14 @@ export async function GET() {
         rightsVerified: MOCK_PROVIDER.rightsVerified,
         note: 'Demo data only. No external licensed feed. Real provider ingestion remains blocked until rights are verified.',
       },
+      {
+        key: 'rss-news',
+        name: 'RSS News Feeds (README curated)',
+        kind: 'rss',
+        enabled: true,
+        rightsVerified: true,
+        note: 'Headlines/summaries + link-back only. No full-article republishing. Sources from README free list.',
+      },
     ],
   });
 }
