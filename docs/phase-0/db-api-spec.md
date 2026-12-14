@@ -215,9 +215,13 @@ Base: `/api/v1` (REST, JSON). Auth: bearer/session token (Supabase Auth or equiv
 - CORS allowlist for known web origins.
 - Audit admin/moderation/provider actions.
 
+### Repository-side implementation note (P1)
+
+`packages/validation` now exports shared UUID/slug/event/sport schemas, a strict bearer-header parser, error-detail normalization, and a bounded candidate cursor-pagination schema. The API currently consumes the bearer parser; the public routes do not yet consume the pagination schema. The cursor-vs-offset choice remains open until an API-wide P1 decision is recorded. The current `/sports` route is explicitly labeled sample data; `/events` and `/news` remain empty until their later data/editorial phases.
+
 ## 8. Migration & versioning
 
-- Migrations in `database/migrations` (forward-only in prod; tested rollback where safe).
+- Migrations in `supabase/migrations` (forward-only in prod; tested rollback where safe).
 - API versioned (`/api/v1`); breaking changes require v2 or additive strategy.
 - Schema changes require: migration, type updates, contract tests, docs update.
 
@@ -232,7 +236,7 @@ Base: `/api/v1` (REST, JSON). Auth: bearer/session token (Supabase Auth or equiv
 
 ## 10. Open questions
 
-- Auth provider final choice (Supabase Auth default candidate) — OD-03/P0-10.
+- Supabase Auth is selected for the initial implementation; OD-03 methods are email/password, email OTP/magic link, and configurable OAuth. Hosted project/provider configuration remains unverified.
 - Search implementation detail (Postgres FTS first) — P1/P4.
 - Reactions/predictions tables enabled or deferred — OD-06.
 - Media storage provider (Supabase Storage vs S3-compatible) within $0 limits — P0-10.

@@ -30,13 +30,13 @@ This PRD defines the product scope, users, workflows, permissions, exclusions, a
 | Development status | New project |
 | Product category | Sports media and community platform |
 
-## 3. Open decisions (must remain unresolved until explicitly decided)
+## 3. Product decisions and remaining open items
 
 | ID | Decision | Why it matters | Default for Phase 0 planning (not a product decision) |
 |---|---|---|---|
 | OD-01 | Advertising permitted? | Ad tech, privacy disclosures, UX, policy | Plan no ad dependency; keep layout/policy extensible |
-| OD-02 | Registration required to read content? | Auth boundaries, SEO/indexing, growth | Proposed: guest browse public content; confirm before implementation |
-| OD-03 | Registration methods (email/password, OAuth, etc.) | Identity integration, security, cost | Unspecified; evaluate $0 options in P0-10/P1 |
+| OD-02 | Registration required to read content? | Auth boundaries, SEO/indexing, growth | **DECIDED (2026-12-13):** guest browse public content; optional account for protected features; local self-service signup enabled |
+| OD-03 | Registration methods (email/password, OAuth, etc.) | Identity integration, security, cost | **DECIDED (2026-12-13):** email/password, email OTP/magic link, and configurable Supabase OAuth providers; phone/SMS excluded until a $0-compliant delivery option is verified |
 | OD-04 | Can users publish independently or need approval? | Moderation load, legal risk, workflow | No independent publishing assumed; moderation-gated model to be defined |
 | OD-05 | Private messaging / live chat / group conversations? | Realtime, privacy, abuse, cost | Out of scope until decided |
 | OD-06 | Predictions: points/leaderboards/prizes? | Engagement design, legal/regulatory | Out of scope until decided |
@@ -56,7 +56,7 @@ This PRD defines the product scope, users, workflows, permissions, exclusions, a
 
 | Role | Description | Core capabilities (high level) | Restrictions |
 |---|---|---|---|
-| Visitor | Unauthenticated user | Browse publicly available content (subject to OD-02) | No private user data; no protected actions |
+| Visitor | Unauthenticated user | Browse publicly available content | No private user data; no protected actions |
 | Registered user | Authenticated fan | Manage profile, follow interests, participate where permitted | Can modify only own profile/content (subject to moderation) |
 | Contributor | Approved content submitter (if enabled) | Submit/publish content per policy | No platform/security settings |
 | Editor | Editorial staff | Create/edit/review/publish editorial content | No platform security settings by default |

@@ -1,0 +1,40 @@
+project_id = "sporteefied"
+
+[api]
+enabled = true
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[db.migrations]
+enabled = true
+schema_paths = []
+
+[db.seed]
+enabled = true
+sql_paths = ["./seeds/0001_sports_seed.sql"]
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3000"
+additional_redirect_urls = ["http://localhost:3000/**", "http://127.0.0.1:3000/**", "sporteefied://**"]
+# User decision: allow guest reading and optional self-service accounts for protected actions.
+enable_signup = true
+
+[auth.email]
+# Require address confirmation in local/hosted Auth when the project's email delivery is configured.
+enable_confirmations = true
+otp_length = 6
+
+[auth.sms]
+# SMS delivery can incur cost; phone registration stays disabled under the current $0 scope.
+enabled = false

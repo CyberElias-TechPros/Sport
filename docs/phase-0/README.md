@@ -1,6 +1,6 @@
 # Sporteefied — Phase 0 (Discovery & Verification)
 
-> Status: **Draft artifacts created (pending user review/approval)**  
+> Status: **User approved proceeding to P1; source-rights and open-decision gates remain outstanding**
 > Date: 2026-12-13  
 > Branch: `arena/827748f3-sport`  
 > Constraint: $0 production path, no paid required services/APIs, no secrets in clients, no coding before Phase 0 gates pass.
@@ -33,7 +33,7 @@ Remove uncertainty before committing to architecture and implementation. No crit
 
 ## Exit gate (Phase 0)
 
-Phase 0 is complete only when:
+The user approved a P1 go-ahead with undecided items left open; this is not a blanket sign-off of every P0 gate. In particular, no external provider may be enabled before rights verification. Phase 0 is complete only when:
 - [ ] PRD reviewed/approved by user.
 - [ ] Open decisions resolved or explicitly deferred with owners.
 - [ ] Provider/source rights verified at source (not just README findings).

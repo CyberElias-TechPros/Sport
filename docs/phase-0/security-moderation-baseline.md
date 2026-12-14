@@ -125,10 +125,10 @@ No public UGC until: rules published, report flow works, moderator queue/actions
 - [ ] Admin access review.
 - [ ] Moderation workflow E2E test.
 
-## 5. Open decisions affecting this baseline
+## 5. Product decisions affecting this baseline
 
-- Registration required for reading (OD-02).
-- Registration methods/MFA availability (OD-03).
+- OD-02 decided (2026-12-13): anonymous visitors may read public content; private data and protected actions remain authenticated/RLS-gated.
+- OD-03 decided (2026-12-13): email/password, email OTP/magic link, and configured Supabase OAuth; phone/SMS remains excluded pending a $0-compliant delivery option. Hosted Auth/email/provider configuration and integration tests remain outstanding.
 - UGC publishing/approval model (OD-04/OD-12).
 - Messaging/chat (OD-05) — major safety/privacy impact if added.
 - Predictions/prizes (OD-06) — regulatory impact possible.

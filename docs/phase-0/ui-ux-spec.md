@@ -95,7 +95,7 @@ Live/Scores -> Event card (status badge, teams/score/time) -> Event detail (time
 *States:* scheduled/live/final/postponed/cancelled/unavailable.
 
 ### Flow C — Onboarding/personalization (J-04/J-05)
-First launch -> onboarding interests -> sign in/up (or continue as guest if OD-02 allows) -> Home personalized feed -> follow/unfollow entities.
+First launch -> onboarding interests -> sign in/up or continue as guest (guest browsing is approved; account required for protected/personalized actions) -> Home feed -> follow/unfollow entities.
 
 ### Flow D — Community post + moderation (J-07/J-08/J-09)
 User creates post -> visible per moderation policy -> another user reports -> moderator queue -> action (dismiss/remove/warn/suspend/ban) -> audit log + user notice.

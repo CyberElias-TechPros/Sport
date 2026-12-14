@@ -1,6 +1,7 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "baseUrl": ".",
     "jsx": "preserve",
     "incremental": true,
     "plugins": [{ "name": "next" }],
@@ -10,6 +11,7 @@
       "@/*": ["./src/*"],
       "@sporteefied/types": ["../../packages/types/src/index.ts"],
       "@sporteefied/api-client": ["../../packages/api-client/src/index.ts"],
+      "@sporteefied/business-logic": ["../../packages/business-logic/src/index.ts"],
       "@sporteefied/design-tokens": ["../../packages/design-tokens/src/index.ts"]
     }
   },

@@ -6,15 +6,16 @@
   "main": "./src/index.ts",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "tsup src/index.ts --format esm --out-dir dist --clean",
+    "build": "tsup src/index.ts --format esm --out-dir dist --clean --config tsup.config.ts",
     "start": "node dist/index.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "lint": "node -e \"console.log('lint: no eslint config for api yet')\"",
+    "lint": "eslint src --ext .ts",
     "test": "node --import tsx --test src/app.test.ts"
   },
   "dependencies": {
     "@sporteefied/types": "0.1.0",
     "@sporteefied/validation": "0.1.0",
+    "@supabase/supabase-js": "^2.120.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.21.1"

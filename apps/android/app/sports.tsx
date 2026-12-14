@@ -1,69 +1,143 @@
-import { useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useEffect, useMemo, useState } from 'react';
+import {
+  ActivityIndicator,
+  FlatList,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+import { Link } from 'expo-router';
 import type { Sport } from '@sporteefied/types';
-
-const API_BASE = process.env.EXPO_PUBLIC_API_BASE_URL || 'http://localhost:4000';
+import { filterActiveSports } from '@sporteefied/business-logic';
+import { apiClient } from '../lib/api-client';
 
 const FALLBACK_SPORTS: Sport[] = [
   { id: 'sport-football', slug: 'football', name: 'Football', category: 'team', isActive: true },
-  { id: 'sport-basketball', slug: 'basketball', name: 'Basketball', category: 'team', isActive: true },
-  { id: 'sport-cricket', slug: 'cricket', name: 'Cricket', category: 'bat-and-ball', isActive: true },
+  {
+    id: 'sport-basketball',
+    slug: 'basketball',
+    name: 'Basketball',
+    category: 'team',
+    isActive: true,
+  },
+  {
+    id: 'sport-cricket',
+    slug: 'cricket',
+    name: 'Cricket',
+    category: 'bat-and-ball',
+    isActive: true,
+  },
   { id: 'sport-tennis', slug: 'tennis', name: 'Tennis', category: 'racket', isActive: true },
-  { id: 'sport-formula-1', slug: 'formula-1', name: 'Formula 1', category: 'motorsport', isActive: true },
-  { id: 'sport-athletics', slug: 'athletics', name: 'Athletics', category: 'athletics', isActive: true },
+  {
+    id: 'sport-formula-1',
+    slug: 'formula-1',
+    name: 'Formula 1',
+    category: 'motorsport',
+    isActive: true,
+  },
+  {
+    id: 'sport-athletics',
+    slug: 'athletics',
+    name: 'Athletics',
+    category: 'athletics',
+    isActive: true,
+  },
 ];
+
+const ICONS: Record<string, string> = {
+  football: '⚽',
+  basketball: '🏀',
+  cricket: '🏏',
+  tennis: '🎾',
+  'formula-1': '🏁',
+  athletics: '🏃',
+};
 
 export default function SportsScreen() {
   const [sports, setSports] = useState<Sport[]>([]);
   const [loading, setLoading] = useState(true);
-  const [source, setSource] = useState<'api' | 'fallback'>('fallback');
+  const [source, setSource] = useState<'api' | 'sample'>('sample');
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     let cancelled = false;
     async function load() {
       try {
-        const res = await fetch(`${API_BASE}/api/v1/sports`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const body = (await res.json()) as { data: Sport[] };
+        const body = await apiClient.get<{ data: Sport[]; source?: 'express-api' | 'sample' }>(
+          '/sports',
+        );
         if (!cancelled) {
-          setSports(body.data);
-          setSource('api');
+          setSports(body.data.filter((sport) => sport.isActive));
+          setSource(body.source === 'sample' ? 'sample' : 'api');
         }
       } catch {
         if (!cancelled) {
           setSports(FALLBACK_SPORTS);
-          setSource('fallback');
+          setSource('sample');
         }
       } finally {
         if (!cancelled) setLoading(false);
       }
     }
-    load();
+    void load();
     return () => {
       cancelled = true;
     };
   }, []);
 
+  const filteredSports = useMemo(() => filterActiveSports(sports, query), [query, sports]);
+
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe} edges={['top']}>
       <View style={styles.header}>
-        <Text style={styles.title}>Sports</Text>
+        <Text style={styles.eyebrow}>FIND YOUR GAME</Text>
+        <Text style={styles.title}>Discover sports</Text>
         <Text style={styles.subtitle}>
-          Extensible multi-sport catalogue. {source === 'api' ? 'Loaded from API.' : 'Showing fallback data (API not reachable).'}
+          Public content is browsable without an account. Scores and fixtures appear only when
+          verified.
         </Text>
+        <TextInput
+          accessibilityLabel="Search sports"
+          placeholder="Search sports…"
+          placeholderTextColor="#748298"
+          value={query}
+          onChangeText={setQuery}
+          style={styles.search}
+          returnKeyType="search"
+        />
+        {!loading && (
+          <Text style={styles.resultCount}>
+            {filteredSports.length} {filteredSports.length === 1 ? 'sport' : 'sports'}
+            {source === 'sample' ? ' · sample directory' : ' · connected directory'}
+          </Text>
+        )}
       </View>
       {loading ? (
         <ActivityIndicator color="#3DDC97" style={{ marginTop: 24 }} />
       ) : (
         <FlatList
-          data={sports}
+          data={filteredSports}
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.list}
+          ListEmptyComponent={
+            <Text style={styles.empty}>No sports found. Try another search.</Text>
+          }
           renderItem={({ item }) => (
-            <View style={styles.card}>
-              <Text style={styles.name}>{item.name}</Text>
-              <Text style={styles.meta}>{item.category} · {item.slug}</Text>
-            </View>
+            <Link href={{ pathname: '/sports/[slug]', params: { slug: item.slug } }} asChild>
+              <Pressable style={styles.card} accessibilityRole="button">
+                <View style={styles.icon}>
+                  <Text style={styles.iconText}>{ICONS[item.slug] ?? '◈'}</Text>
+                </View>
+                <View style={styles.cardCopy}>
+                  <Text style={styles.name}>{item.name}</Text>
+                  <Text style={styles.meta}>{item.category.replaceAll('-', ' ')}</Text>
+                </View>
+                <Text style={styles.arrow}>→</Text>
+              </Pressable>
+            </Link>
           )}
         />
       )}
@@ -73,11 +147,54 @@ export default function SportsScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#0B0F14' },
-  header: { padding: 24, paddingBottom: 8 },
-  title: { color: '#F5F7FA', fontSize: 28, fontWeight: '800' },
-  subtitle: { color: '#A7B3C2', marginTop: 6, lineHeight: 20 },
-  list: { padding: 24, paddingTop: 12, gap: 10 },
-  card: { backgroundColor: '#121923', borderColor: '#243041', borderWidth: 1, borderRadius: 12, padding: 14 },
-  name: { color: '#F5F7FA', fontSize: 16, fontWeight: '700' },
-  meta: { color: '#A7B3C2', marginTop: 4, fontSize: 13 },
+  header: { paddingHorizontal: 20, paddingTop: 17, paddingBottom: 8 },
+  eyebrow: {
+    color: '#3DDC97',
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.2,
+    marginBottom: 4,
+  },
+  title: { color: '#F5F7FA', fontSize: 27, fontWeight: '800' },
+  subtitle: { color: '#A7B3C2', marginTop: 6, lineHeight: 20, fontSize: 13 },
+  search: {
+    minHeight: 43,
+    marginTop: 15,
+    paddingHorizontal: 12,
+    borderWidth: 1,
+    borderColor: '#36465E',
+    borderRadius: 9,
+    color: '#F5F7FA',
+    backgroundColor: '#121923',
+    fontSize: 14,
+  },
+  resultCount: { color: '#748298', marginTop: 9, fontSize: 11, fontWeight: '700' },
+  list: { paddingHorizontal: 20, paddingTop: 7, paddingBottom: 18, gap: 9 },
+  card: {
+    minHeight: 76,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    padding: 13,
+    borderWidth: 1,
+    borderColor: '#243041',
+    borderRadius: 12,
+    backgroundColor: '#121923',
+  },
+  icon: {
+    width: 42,
+    height: 42,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#246347',
+    backgroundColor: '#103123',
+  },
+  iconText: { fontSize: 21 },
+  cardCopy: { flex: 1 },
+  name: { color: '#F5F7FA', fontSize: 15, fontWeight: '700' },
+  meta: { color: '#A7B3C2', marginTop: 4, fontSize: 12, textTransform: 'capitalize' },
+  arrow: { color: '#4EA1FF', fontSize: 20, fontWeight: '700' },
+  empty: { color: '#A7B3C2', textAlign: 'center', paddingVertical: 40 },
 });
