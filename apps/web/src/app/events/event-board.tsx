@@ -166,15 +166,19 @@ export function EventBoard({ mode }: { mode: EventView }) {
               const home = event.participants?.find((p) => p.side === 'home');
               const away = event.participants?.find((p) => p.side === 'away');
               return (
-                <Link key={event.id} href={`/events/${event.id}`} className="event-card page-panel" style={{ display: 'block', padding: 16, textDecoration: 'none', color: 'inherit' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+                <Link key={event.id} href={`/events/${event.id}`} className="content-card">
+                  <div className="content-card__meta">
                     <p className="eyebrow" style={{ margin: 0 }}>{event.sport.name}{event.competition ? ` · ${event.competition.name}` : ''}</p>
-                    <span className="status-pill">{labelForStatus(event.status)}</span>
+                    <span className={`status-pill ${event.status === 'live' ? 'status-pill--positive' : ''}`}>{labelForStatus(event.status)}</span>
                   </div>
-                  <h3 style={{ margin: '8px 0 4px' }}>
-                    {home?.name ?? 'TBD'} {home?.score != null ? ` ${home.score}` : ''} <span style={{ opacity: 0.7 }}>vs</span> {away?.score != null ? `${away.score} ` : ''}{away?.name ?? 'TBD'}
+                  <h3 className="content-card__title" style={{ fontSize: '1.1rem' }}>
+                    <span>{home?.name ?? 'TBD'}</span>
+                    {home?.score != null ? <span> {home.score}</span> : null}
+                    <span style={{ opacity: 0.6, fontWeight: 500 }}> vs </span>
+                    {away?.score != null ? <span>{away.score} </span> : null}
+                    <span>{away?.name ?? 'TBD'}</span>
                   </h3>
-                  <p style={{ margin: 0, opacity: 0.8 }}>
+                  <p className="content-card__summary">
                     {formatDate(event.startTimeUtc)}{event.venue ? ` · ${event.venue}` : ''}{event.round ? ` · ${event.round}` : ''}
                   </p>
                 </Link>

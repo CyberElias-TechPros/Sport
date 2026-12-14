@@ -18,7 +18,7 @@ async function loadHomeData() {
       dbQuery<Article>(
         `select title, slug, summary, source_name, published_at, created_at
          from public.articles where status = 'published'
-         order by coalesce(published_at, created_at) desc limit 4`,
+         order by coalesce(published_at, created_at) desc limit 5`,
       ).catch(() => []),
       dbQuery<EventRow>(
         `select e.id, e.start_time_utc, e.status, s.name as sport_name, c.name as competition_name,
@@ -111,33 +111,37 @@ export default async function HomePage() {
               <p className="eyebrow">SCORES &amp; SCHEDULE</p>
               <h2 id="home-live-heading">Live & upcoming</h2>
             </div>
-            <span className={`status-pill ${events.length > 0 ? 'status-pill--positive' : 'status-pill--warning'}`}>
+            <span className={`status-pill ${events.length > 0 ? 'status-pill--positive' : ''}`}>
               {events.length > 0 ? `${events.length} events` : 'Awaiting sync'}
             </span>
           </div>
 
           {events.length === 0 ? (
-            <div className="data-state" data-tone="warning">
-              <h3>No events synced yet</h3>
-              <p>Scores and fixtures appear here after the next free-source ingestion run.</p>
+            <div className="data-state data-state--warning" style={{ marginTop: 18, flex: 1 }}>
+              <span className="data-state__icon" aria-hidden="true">!</span>
+              <div>
+                <p className="data-state__eyebrow">DATA STATUS</p>
+                <h3>No events synced yet</h3>
+                <p>Scores and fixtures appear here after the next free-source ingestion run.</p>
+              </div>
             </div>
           ) : (
-            <div style={{ display: 'grid', gap: 10 }}>
+            <div className="feed-list" style={{ marginTop: 18 }}>
               {events.map((e) => (
-                <Link key={e.id} href={`/events/${e.id}`} style={{ display: 'block', padding: '10px 0', borderBottom: '1px solid rgba(255,255,255,0.08)', textDecoration: 'none', color: 'inherit' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 12, opacity: 0.8 }}>
+                <Link key={e.id} href={`/events/${e.id}`} className="feed-card">
+                  <div className="feed-card__meta">
                     <span>{e.sport_name}{e.competition_name ? ` · ${e.competition_name}` : ''}</span>
-                    <span className="status-pill">{e.status}</span>
+                    <span className={`status-pill ${e.status === 'live' ? 'status-pill--positive' : ''}`}>{e.status}</span>
                   </div>
-                  <div style={{ fontWeight: 600, marginTop: 4 }}>
-                    {e.home_name ?? 'TBD'} {e.home_score ?? ''} <span style={{ opacity: 0.7 }}>vs</span> {e.away_score ?? ''} {e.away_name ?? 'TBD'}
-                  </div>
-                  <div style={{ fontSize: 13, opacity: 0.8, marginTop: 2 }}>{fmtDate(e.start_time_utc)}</div>
+                  <p className="feed-card__title">
+                    {e.home_name ?? 'TBD'} {e.home_score ?? ''} <span style={{ opacity: 0.6 }}>vs</span> {e.away_score ?? ''} {e.away_name ?? 'TBD'}
+                  </p>
+                  <p className="feed-card__sub">{fmtDate(e.start_time_utc)}</p>
                 </Link>
               ))}
             </div>
           )}
-          <Link className="text-link" href="/live">Open live hub <span aria-hidden="true">→</span></Link>
+          <Link className="text-link" href="/live" style={{ marginTop: 14 }}>Open live hub <span aria-hidden="true">→</span></Link>
         </section>
       </div>
 
@@ -160,18 +164,22 @@ export default async function HomePage() {
           </nav>
 
           {articles.length === 0 ? (
-            <div className="data-state" data-tone="warning">
-              <h3>Stories will appear here</h3>
-              <p>Headlines from verified free sources appear after ingestion runs. External stories include attribution and a link to the original publisher.</p>
+            <div className="data-state data-state--warning" style={{ minHeight: 155, alignItems: 'center' }}>
+              <span className="data-state__icon" aria-hidden="true">!</span>
+              <div>
+                <p className="data-state__eyebrow">DATA STATUS</p>
+                <h3>Stories will appear here</h3>
+                <p>Headlines from verified free sources appear after ingestion runs. External stories include attribution and a link to the original publisher.</p>
+              </div>
             </div>
           ) : (
-            <div style={{ display: 'grid', gap: 14 }}>
+            <div className="story-grid">
               {articles.map((a) => (
-                <article key={a.slug} className="page-panel" style={{ padding: 16 }}>
-                  <p className="eyebrow" style={{ margin: 0 }}>{a.source_name || 'Sporteefied'}</p>
-                  <h3 style={{ margin: '8px 0' }}><Link href={`/news/${a.slug}`}>{a.title}</Link></h3>
-                  {a.summary && <p style={{ margin: 0, opacity: 0.85 }}>{a.summary}</p>}
-                </article>
+                <Link key={a.slug} href={`/news/${a.slug}`} className="story-card">
+                  <p className="story-card__source">{a.source_name || 'Sporteefied'}</p>
+                  <h3 className="story-card__title">{a.title}</h3>
+                  {a.summary && <p className="story-card__summary">{a.summary}</p>}
+                </Link>
               ))}
             </div>
           )}
@@ -186,8 +194,8 @@ export default async function HomePage() {
               </div>
               <span className="status-pill">{sportsCount > 0 ? `${sportsCount} sports` : 'Catalog'}</span>
             </div>
-            <p>Browse the multi-sport directory and follow the sports you care about.</p>
-            <Link className="text-link" href="/sports">Browse sports <span aria-hidden="true">→</span></Link>
+            <p style={{ color: 'var(--muted)', lineHeight: 1.6, marginTop: 12 }}>Browse the multi-sport directory and follow the sports you care about.</p>
+            <Link className="text-link" href="/sports" style={{ marginTop: 12 }}>Browse sports <span aria-hidden="true">→</span></Link>
           </section>
 
           <section className="surface-card">
@@ -197,8 +205,8 @@ export default async function HomePage() {
                 <h2>Join the conversation</h2>
               </div>
             </div>
-            <p>Create or join communities, post with fellow fans, and follow your favorite sports.</p>
-            <Link className="text-link" href="/communities">Explore communities <span aria-hidden="true">→</span></Link>
+            <p style={{ color: 'var(--muted)', lineHeight: 1.6, marginTop: 12 }}>Create or join communities, post with fellow fans, and follow your favorite sports.</p>
+            <Link className="text-link" href="/communities" style={{ marginTop: 12 }}>Explore communities <span aria-hidden="true">→</span></Link>
           </section>
         </aside>
       </div>

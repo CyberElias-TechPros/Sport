@@ -16,7 +16,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <Link href="/communities">Communities</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
-            <Link href="/auth">Account</Link>
+            <Link href="/account">Account</Link>
+            <Link href="/admin">Admin</Link>
           </nav>
         </div>
       </footer>

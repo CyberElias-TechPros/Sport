@@ -6,9 +6,7 @@ import { useEffect, useState } from 'react';
 type MeResponse = { data: { id: string; email: string; displayName: string | null } | null };
 
 export function AuthStatus() {
-  const [email, setEmail] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+  const [user, setUser] = useState<{ email: string; displayName: string | null } | null>(null);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
@@ -16,59 +14,30 @@ export function AuthStatus() {
     void fetch('/api/auth/me', { cache: 'no-store' })
       .then((r) => r.json() as Promise<MeResponse>)
       .then((body) => {
-        if (!cancelled) setEmail(body.data?.email ?? null);
+        if (!cancelled) setUser(body.data ? { email: body.data.email, displayName: body.data.displayName } : null);
       })
       .catch(() => {
-        if (!cancelled) setEmail(null);
+        if (!cancelled) setUser(null);
       })
       .finally(() => {
         if (!cancelled) setLoaded(true);
       });
-    return () => {
-      cancelled = true;
-    };
+    return () => { cancelled = true; };
   }, []);
 
-  async function signOut() {
-    setBusy(true);
-    setError('');
-    try {
-      const res = await fetch('/api/auth/logout', { method: 'POST' });
-      if (!res.ok) throw new Error('logout failed');
-      setEmail(null);
-      window.location.assign('/');
-    } catch {
-      setError('Sign-out did not complete. Try again.');
-    } finally {
-      setBusy(false);
-    }
-  }
-
   if (!loaded) {
-    return <span className="nav-auth" aria-hidden="true">…</span>;
+    return <span className="nav-auth nav-auth--ghost" aria-hidden="true">…</span>;
   }
 
-  if (!email) {
-    return (
-      <Link className="nav-auth" href="/auth">
-        Sign in
-      </Link>
-    );
+  if (!user) {
+    return <Link className="nav-auth" href="/auth">Sign in</Link>;
   }
 
+  const label = user.displayName?.trim() || user.email.split('@')[0] || 'Account';
   return (
-    <div className="nav-account">
-      <span className="nav-account-email" title={email}>
-        {email}
-      </span>
-      <button className="nav-auth" type="button" onClick={() => void signOut()} disabled={busy}>
-        {busy ? 'Signing out…' : 'Sign out'}
-      </button>
-      {error && (
-        <span className="nav-auth-error" role="alert">
-          {error}
-        </span>
-      )}
-    </div>
+    <Link className="nav-auth nav-auth--signed" href="/account" title={user.email}>
+      <span className="nav-auth__dot" aria-hidden="true" />
+      <span className="nav-auth__label">{label}</span>
+    </Link>
   );
 }

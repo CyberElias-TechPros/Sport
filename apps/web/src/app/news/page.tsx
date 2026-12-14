@@ -74,19 +74,19 @@ export default async function NewsPage({ searchParams }: { searchParams: { q?: s
         </div>
       </header>
 
-      <section className="news-filter-panel" aria-label="News filters" style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-        <form action="/news" method="get" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+      <section className="news-filter-panel" aria-label="News filters">
+        <form action="/news" method="get" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', flex: 1 }}>
           <label className="visually-hidden" htmlFor="news-q">Filter news</label>
-          <input id="news-q" name="q" type="search" defaultValue={q} placeholder="Filter news…" />
+          <input id="news-q" name="q" type="search" defaultValue={q} placeholder="Filter news…" style={{ maxWidth: 320 }} />
           <button type="submit" className="btn btn-secondary">Filter</button>
+          {q ? <Link className="text-link" href="/news">Clear</Link> : null}
         </form>
         <span className="status-pill">{articles.length > 0 ? `${articles.length} stories` : 'No stories yet'}</span>
-        {q ? <Link className="text-link" href="/news">Clear filter</Link> : null}
       </section>
 
-      <section className="news-empty" aria-label="News stories">
+      <section aria-label="News stories" style={{ marginTop: 18 }}>
         {articles.length === 0 && (
-          <>
+          <div className="page-panel">
             <DataState
               eyebrow="NEWSROOM"
               title={q ? `No stories matching "${q}"` : 'No published stories yet'}
@@ -94,21 +94,27 @@ export default async function NewsPage({ searchParams }: { searchParams: { q?: s
               tone={q ? 'neutral' : 'warning'}
             />
             <p className="provenance-line">Source: configured feeds · Updated by ingestion</p>
-          </>
+          </div>
         )}
         {articles.length > 0 && (
-          <div style={{ display: 'grid', gap: 16 }}>
+          <div className="story-grid">
             {articles.map((a) => (
-              <article key={a.id} className="page-panel" style={{ padding: 16 }}>
-                <p className="eyebrow" style={{ margin: 0 }}>{a.source_name ?? (a.type === 'editorial' ? 'Sporteefied editorial' : 'Source')}</p>
-                <h2 style={{ margin: '8px 0', fontSize: '1.25rem' }}>
-                  <Link href={`/news/${a.slug}`}>{a.title}</Link>
-                </h2>
-                {a.summary && <p style={{ margin: '0 0 8px', opacity: 0.85 }}>{a.summary}</p>}
-                <p className="provenance-line" style={{ margin: 0 }}>
-                  {formatDate(a.published_at ?? a.created_at)}
-                  {a.source_url ? <> · <a href={a.source_url} target="_blank" rel="noreferrer noopener">Original source ↗</a></> : null}
-                </p>
+              <article key={a.id} className="story-card" style={{ display: 'grid', gap: 14, gridTemplateColumns: a.image_url ? 'minmax(0, 180px) minmax(0, 1fr)' : 'minmax(0, 1fr)', alignItems: 'start' }}>
+                {a.image_url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={a.image_url} alt="" loading="lazy" style={{ width: '100%', height: 120, objectFit: 'cover', borderRadius: 10, background: '#0b0f14' }} />
+                ) : null}
+                <div style={{ minWidth: 0 }}>
+                  <p className="story-card__source">{a.source_name ?? (a.type === 'editorial' ? 'Sporteefied editorial' : 'Source')}</p>
+                  <h2 className="story-card__title">
+                    <Link href={`/news/${a.slug}`}>{a.title}</Link>
+                  </h2>
+                  {a.summary && <p className="story-card__summary">{a.summary}</p>}
+                  <p className="content-card__footer">
+                    <span>{formatDate(a.published_at ?? a.created_at)}</span>
+                    {a.source_url ? <a href={a.source_url} target="_blank" rel="noreferrer noopener">Original source ↗</a> : <span>Sporteefied</span>}
+                  </p>
+                </div>
               </article>
             ))}
           </div>

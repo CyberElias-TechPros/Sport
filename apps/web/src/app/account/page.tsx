@@ -13,6 +13,7 @@ export default function AccountPage() {
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
   const [loaded, setLoaded] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -53,13 +54,25 @@ export default function AccountPage() {
     setMsg('Preferences saved.');
   }
 
+  async function signOut() {
+    setSigningOut(true);
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } finally {
+      window.location.assign('/');
+    }
+  }
+
   if (!loaded) return <main className="page-container content-page"><p>Loading…</p></main>;
 
   if (!me) {
     return (
       <main className="page-container content-page">
-        <h1>Account</h1>
-        <p>Sign in to manage your account, follows, bookmarks, and notification preferences.</p>
+        <header className="page-intro">
+          <p className="eyebrow">ACCOUNT</p>
+          <h1>Sign in to Sporteefied</h1>
+          <p>Manage your follows, bookmarks, and notification preferences.</p>
+        </header>
         <Link className="btn btn-primary" href="/auth?next=/account">Sign in</Link>
       </main>
     );
@@ -67,10 +80,15 @@ export default function AccountPage() {
 
   return (
     <main className="page-container content-page">
-      <header className="page-intro">
-        <p className="eyebrow">ACCOUNT</p>
-        <h1>Your account</h1>
-        <p>{me.displayName ? `${me.displayName} · ` : ''}{me.email}</p>
+      <header className="page-intro page-intro--spread">
+        <div>
+          <p className="eyebrow">ACCOUNT</p>
+          <h1>Your account</h1>
+          <p>{me.displayName ? `${me.displayName} · ` : ''}{me.email}</p>
+        </div>
+        <button type="button" className="btn btn-secondary" onClick={() => void signOut()} disabled={signingOut}>
+          {signingOut ? 'Signing out…' : 'Sign out'}
+        </button>
       </header>
 
       <section className="page-panel" style={{ padding: 16, marginBottom: 16 }}>
