@@ -1,4 +1,4 @@
-# Sportified — Work Progress Log
+# Sporteefied — Work Progress Log
 
 > Last updated: 2026-12-13 (UTC)  
 > Branch: `arena/827748f3-sport` (from `main` @ `5c1dcfea3339912a2e50475c5b359ce47aacad05`)  
@@ -7,11 +7,11 @@
 ## What was saved in this session
 
 ### 1) Plan understanding (from README)
-- `docs/plan-understanding.md` — structured summary of the Sportified plan extracted from `README.md` (the only source artifact in the repo at the time).
+- `docs/plan-understanding.md` — structured summary of the Sporteefied plan extracted from `README.md` (the only source artifact in the repo at the time).
 - Captures: product identity/confirmed decisions, undecided items, pillars/scope, platform requirements (web + Android), proposed architecture, data model, integrations/legal/content rules, security/moderation/admin, roadmap (P0–P8), 0/106 baseline, risks, and recommended immediate next steps.
 
 ### 2) AI skills required (all professional angles)
-- `docs/ai-skills-required.md` — comprehensive map of AI-agent skills needed to implement Sportified from scratch to production.
+- `docs/ai-skills-required.md` — comprehensive map of AI-agent skills needed to implement Sporteefied from scratch to production.
 - Organized by professional domain (product/legal/sports-domain/editorial/UX/UI/web/mobile/backend/DB/ingestion/search/realtime/auth/security/privacy/trust-safety/DevOps/observability/QA/perf/a11y-i18n/SEO/analytics/docs/release/free-tier-stewardship/media/optional-ML).
 - Includes the non-negotiable **$0 / totally free** implementation constraint as a cross-cutting rule.
 
@@ -23,9 +23,9 @@
 ### 4) Imported skills (per-skill packs)
 - `skills/README.md` — index of all imported skills.
 - `skills/<slug>/SKILL.md` — **30 imported skill packs**, one per required skill area. Each contains:
-  - purpose and Sportified-specific application,
+  - purpose and Sporteefied-specific application,
   - $0/free-tier constraints,
-  - actionable checklist (mapped to Sportified README requirements),
+  - actionable checklist (mapped to Sporteefied README requirements),
   - top 10 reference repos (links),
   - usage notes for this project.
 - Skill slugs:
@@ -42,7 +42,7 @@
 - No application code has been implemented yet (roadmap baseline remains 0/106). This session focused on planning + skill capture.
 
 ## Suggested next actions (Phase 0, per README)
-1. Produce formal Sportified PRD (features/users/workflows/permissions/exclusions/acceptance).
+1. Produce formal Sporteefied PRD (features/users/workflows/permissions/exclusions/acceptance).
 2. Build provider evaluation + source-rights/licence register (verify production/legal use, rate limits, coverage).
 3. Write DB + API technical spec (entities, mappings, migrations, contracts).
 4. Create web + Android UI/UX spec (screen-by-screen flows/components/states).
@@ -85,18 +85,18 @@ User reviews Phase 0 drafts, resolves/defers open decisions, and confirms go/no-
 - [x] P1-02 Monorepo scaffolded (npm workspaces): `apps/web`, `apps/android`, `services/api|ingestion|notifications|moderation`, `packages/types|validation|api-client|business-logic|design-tokens|config`, `database/*`, `infrastructure/*`.
 - [x] P1-03 TypeScript strict base config (`tsconfig.base.json`) + per-workspace tsconfigs.
 - [x] P1-04 Prettier config + editorconfig; Next.js lint/typecheck passes in web build.
-- [x] P1-05 Test foundation (`node:test` + `tsx`): `@sportified/types` (1 test) and `@sportified/api` (4 tests) passing.
+- [x] P1-05 Test foundation (`node:test` + `tsx`): `@sporteefied/types` (1 test) and `@sporteefied/api` (4 tests) passing.
 - [x] P1-10 API foundation: Express API with `/health`, `/api/v1`, `/api/v1/sports` (seed), `/api/v1/news`, `/api/v1/events`, structured error handler (safe 404/500 JSON shape).
 - [x] P1-11 Basic structured logging/error handling in API (JSON logs, safe error responses).
 - [x] CI workflow added: `.github/workflows/ci.yml` (install, typecheck, test, build web, build api).
-- [x] Web app shell: Next.js 14 + React + TS, dark Sportified landing page, builds successfully.
+- [x] Web app shell: Next.js 14 + React + TS, dark Sporteefied landing page, builds successfully.
 - [x] Android app shell: Expo Router scaffold with home + sports screen (API fetch with fallback).
 - [x] Database starter: `database/migrations/0001_foundation.sql` + `database/seeds/0001_sports_seed.sql` + README.
 - [x] Dev docs: `docs/developing.md`.
 
 ### Verified locally
-- `npm run test --workspace @sportified/types` ✅ (1 pass)
-- `npm run test --workspace @sportified/api` ✅ (4 pass)
+- `npm run test --workspace @sporteefied/types` ✅ (1 pass)
+- `npm run test --workspace @sporteefied/api` ✅ (4 pass)
 - `npm run typecheck` ✅ (packages + api)
 - `npm run build:web` ✅ (Next.js production build)
 - `npm run build:api` ✅ (tsup bundle)
@@ -114,3 +114,15 @@ User reviews Phase 0 drafts, resolves/defers open decisions, and confirms go/no-
 - Android dependencies not installed in this pass (Expo install is heavy); scaffold is in place.
 - Existing npm audit warnings are from upstream deps (Next 14/eslint 8 ecosystem); schedule dependency/security review.
 - Next step: P1-06/P1-07 (Supabase project + migrations), then P1-08/P1-09 (auth/RBAC), then P1-12 (deploy).
+
+## Rename (project-wide)
+- **Date:** 2026-12-13 (UTC)
+- **Change:** Renamed project name from `Sportified`/`sportified`/`SPORTIFIED` to `Sporteefied`/`sporteefied`/`SPORTEEFIED` across source files, docs, skills, configs, and code.
+- **Scope:** README, docs/phase-0, docs, skills, apps/web, apps/android, services/api, packages/*, database, scripts, tsconfig, package manifests/lockfile.
+- **Excluded:** build artifacts (`.next/`, `dist/`, `node_modules/`) which were cleaned; regenerated lockfile.
+- **Verification:** `npm run test --workspace @sporteefied/types` ✅, `npm run test --workspace @sporteefied/api` ✅, `npm run typecheck` ✅, `npm run build:web` ✅, `npm run build:api` ✅.
+
+## Expanded UI inventory and Google Stitch prompt
+- **Date:** 2026-12-13 (UTC)
+- Added `docs/phase-0/ui-screens-and-stitch-prompt.md` with a shared design foundation, detailed web page inventory (public, account, admin, legal/system), Android screens, shared states/modals, design explanations, and full + short Google Stitch prompts.
+- Conditional/role-gated screens are labeled by purpose; actual production scope remains subject to unresolved Phase 0 decisions and available licensed data.

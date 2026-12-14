@@ -8,7 +8,7 @@
 ## Purpose
 CI/CD, deployment, env/secrets, DNS/HTTPS/CDN, backups/rollbacks, capacity within free tiers.
 
-## Sportified application
+## Sporteefied application
 $0 deploy: Vercel/Cloudflare Pages + Supabase/Neon + Workers/GitHub Actions cron + FCM + Expo EAS; staging/prod; migrations; rollback; quota awareness.
 
 ## Free-tier / $0 constraints
@@ -49,5 +49,5 @@ $0 deploy: Vercel/Cloudflare Pages + Supabase/Neon + Workers/GitHub Actions cron
 - Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.
 
 ## Source
-- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
+- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
 - Repo list snapshot generated from GitHub search on 2026-12-13.

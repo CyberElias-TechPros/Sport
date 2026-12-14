@@ -8,7 +8,7 @@
 ## Purpose
 Agentic planning, decomposition, tool use, debugging, verification, and safe autonomous execution for building software end-to-end.
 
-## Sportified application
+## Sporteefied application
 Drive Phase 0-8 execution: read README/specs, decompose 0/106 tasks, use git/shell/CI, make $0-constrained decisions, verify with evidence, never leak secrets.
 
 ## Free-tier / $0 constraints
@@ -50,5 +50,5 @@ Drive Phase 0-8 execution: read README/specs, decompose 0/106 tasks, use git/she
 - Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.
 
 ## Source
-- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
+- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
 - Repo list snapshot generated from GitHub search on 2026-12-13.

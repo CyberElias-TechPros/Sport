@@ -8,8 +8,8 @@
 ## Purpose
 Versioned APIs, validation, authz, rate limiting, idempotency, business-rule centralization, audit logging.
 
-## Sportified application
-Sportified backend owns business logic; clients never call providers directly; stable /api/v1 contracts for web+Android; RBAC + safe errors.
+## Sporteefied application
+Sporteefied backend owns business logic; clients never call providers directly; stable /api/v1 contracts for web+Android; RBAC + safe errors.
 
 ## Free-tier / $0 constraints
 - Prefer open-source, self-hostable, or free-tier tools with documented limits.
@@ -50,5 +50,5 @@ Sportified backend owns business logic; clients never call providers directly; s
 - Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.
 
 ## Source
-- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
+- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
 - Repo list snapshot generated from GitHub search on 2026-12-13.

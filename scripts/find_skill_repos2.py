@@ -1,7 +1,7 @@
 import json, os, time, urllib.request, urllib.parse, sys, subprocess
 
 TOKEN = subprocess.run(['gh','auth','token'], capture_output=True, text=True).stdout.strip()
-HEADERS = {'Authorization': f'token {TOKEN}', 'Accept': 'application/vnd.github+json', 'User-Agent': 'sportified-skill-finder'}
+HEADERS = {'Authorization': f'token {TOKEN}', 'Accept': 'application/vnd.github+json', 'User-Agent': 'sporteefied-skill-finder'}
 
 def search(query, per_page=10):
     url = 'https://api.github.com/search/repositories?' + urllib.parse.urlencode({
@@ -36,7 +36,7 @@ MISSING = [
         "slug": "accessibility-i18n",
         "name": "Accessibility & Internationalization",
         "description": "WCAG semantics/keyboard/contrast/screen-reader, localization-ready dates/numbers/timezones/RTL.",
-        "sportified_relevance": "Global audience; accessible sports data tables/scoreboards/nav; localization-ready even if launch language undecided.",
+        "sporteefied_relevance": "Global audience; accessible sports data tables/scoreboards/nav; localization-ready even if launch language undecided.",
         "queries": ["react accessibility a11y testing open source", "next-intl i18n localization library"],
     },
     {
@@ -44,7 +44,7 @@ MISSING = [
         "slug": "seo-discoverability",
         "name": "SEO & Web Discoverability",
         "description": "Technical SEO, metadata/structured data, sitemaps/canonicals, crawlable content, performance signals.",
-        "sportified_relevance": "Public article/event/team pages indexable; link-out attribution preserved; $0 organic discovery channel for free product.",
+        "sporteefied_relevance": "Public article/event/team pages indexable; link-out attribution preserved; $0 organic discovery channel for free product.",
         "queries": ["next-seo nextjs seo library", "seo tools open source site audit"],
     },
     {
@@ -52,7 +52,7 @@ MISSING = [
         "slug": "analytics-measurement",
         "name": "Analytics & Measurement (Privacy-Conscious, Free)",
         "description": "Event taxonomy, privacy-minimal product analytics, dashboards, experimentation basics.",
-        "sportified_relevance": "Track reads/follows/searches/alerts/engagement with minimal data; free/self-hosted analytics; no privacy/cost violations.",
+        "sporteefied_relevance": "Track reads/follows/searches/alerts/engagement with minimal data; free/self-hosted analytics; no privacy/cost violations.",
         "queries": ["plausible analytics self hosted privacy", "umami web analytics open source"],
     },
     {
@@ -60,7 +60,7 @@ MISSING = [
         "slug": "technical-writing-docs",
         "name": "Technical Writing & Documentation",
         "description": "PRDs/specs, architecture/API/schema docs, runbooks, policies, contributor docs, ADRs.",
-        "sportified_relevance": "Phase 0 PRD/provider matrix/DB-API spec/backlog; source rights register; terms/privacy/community rules/about-attribution; runbooks.",
+        "sporteefied_relevance": "Phase 0 PRD/provider matrix/DB-API spec/backlog; source rights register; terms/privacy/community rules/about-attribution; runbooks.",
         "queries": ["docusaurus documentation generator", "adr architecture decision records tool"],
     },
     {
@@ -68,7 +68,7 @@ MISSING = [
         "slug": "project-release-management",
         "name": "Project/Release Management & OSS Workflow",
         "description": "GitHub workflow, issue/milestone tracking, PR/CI discipline, release/versioning/changelog.",
-        "sportified_relevance": "Map P0-P8 to milestones/issues; branch/PR/CI; release web deploys and Android builds; keep risk/decision log explicit.",
+        "sporteefied_relevance": "Map P0-P8 to milestones/issues; branch/PR/CI; release web deploys and Android builds; keep risk/decision log explicit.",
         "queries": ["semantic release changelog automation", "linear alternative project management open source"],
     },
     {
@@ -76,7 +76,7 @@ MISSING = [
         "slug": "free-tier-cost-stewardship",
         "name": "Free-Tier / Cost Stewardship (FinOps for $0)",
         "description": "Map components to free plans/limits/fallbacks; quota budgeting; caching to minimize calls; graceful degradation.",
-        "sportified_relevance": "Non-negotiable for Sportified: $0 infra, license-compliant sources, stay within DB/egress/invocation/build/rate limits; fallbacks when limits hit.",
+        "sporteefied_relevance": "Non-negotiable for Sporteefied: $0 infra, license-compliant sources, stay within DB/egress/invocation/build/rate limits; fallbacks when limits hit.",
         "queries": ["awesome free for developers", "self hosted alternatives to SaaS open source"],
     },
     {
@@ -84,7 +84,7 @@ MISSING = [
         "slug": "media-asset-pipeline",
         "name": "Media/Asset Pipeline",
         "description": "Rights-safe image handling, optimization, responsive delivery, storage/CDN within free limits.",
-        "sportified_relevance": "Only use images/thumbnails when permitted; prefer source links; optimize/transform; respect storage/bandwidth limits; no unlicensed copying.",
+        "sporteefied_relevance": "Only use images/thumbnails when permitted; prefer source links; optimize/transform; respect storage/bandwidth limits; no unlicensed copying.",
         "queries": ["image optimization sharp open source", "imgproxy image processing open source"],
     },
     {
@@ -92,7 +92,7 @@ MISSING = [
         "slug": "ml-personalization-optional",
         "name": "ML/Personalization & Automation (Optional, Phase-later)",
         "description": "Rule-based/ML ranking, recommendations, spam/toxicity assist — only when justified and $0-viable.",
-        "sportified_relevance": "README: advanced personalization/expansion later; automated moderation assist with human review. Rule-based first; no paid ML dependency.",
+        "sporteefied_relevance": "README: advanced personalization/expansion later; automated moderation assist with human review. Rule-based first; no paid ML dependency.",
         "queries": ["recommendation system open source python lightweight", "perspective api toxicity text moderation open source model"],
     },
 ]

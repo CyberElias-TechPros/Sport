@@ -1,4 +1,4 @@
-# Sportified — Plan Understanding (from README)
+# Sporteefied — Plan Understanding (from README)
 
 > Source of truth: `README.md` (142 KB, repo root). This document summarizes the plan as written there.
 > Repo state at time of writing: only `README.md` + `.git` on branch `arena/827748f3-sport` (branched from `main` @ `5c1dcfea`). No application code yet.
@@ -7,21 +7,21 @@
 
 The README is a mix of:
 1. **Research / source material** — large lists of free/keyless sports APIs, free-tier APIs, RSS feeds (100+ potential sources), GitHub repos/tools, and legal/reposting caveats.
-2. **An early MVP blueprint** — "Sportified" as a Next.js PWA + Supabase/Postgres + Cloudflare Worker cron ingestion + Android TWA (Bubblewrap), with a shared-backend/cached-feed model.
-3. **The formal plan (baseline):** **“Sportified — Product Specification & Execution Roadmap”** (Phase 0 baseline, v1.0, 2026-12-13). This is the actual plan to execute against. The notes below follow it.
+2. **An early MVP blueprint** — "Sporteefied" as a Next.js PWA + Supabase/Postgres + Cloudflare Worker cron ingestion + Android TWA (Bubblewrap), with a shared-backend/cached-feed model.
+3. **The formal plan (baseline):** **“Sporteefied — Product Specification & Execution Roadmap”** (Phase 0 baseline, v1.0, 2026-12-13). This is the actual plan to execute against. The notes below follow it.
 
 The README also notes a Phase 0 baseline Word document was "created" in the conversation context and a companion Excel workbook was not created (data analysis unavailable) — **those artifacts are not present in this repository**; only the README is.
 
 ## 2. Product identity & confirmed decisions
 
-- **Name:** Sportified (preserved). 
+- **Name:** Sporteefied (preserved). 
 - **Tagline:** “Every Sport. Every Story. Every Fan.” (also: “Where sports fans belong.”)
 - **Proposition:** a global, multi-sport digital media + fan-community platform — not just a news site, live-score app, or social network, but one connected experience. *“A fan should be able to follow the sports they care about, discover what is happening across other sports, understand the stories behind events, and participate in communities with other fans.”*
 - **Category:** Sports media and community platform.
 
 | Decision | Confirmed direction |
 |---|---|
-| Product name | Sportified |
+| Product name | Sporteefied |
 | Tagline | Every Sport. Every Story. Every Fan. |
 | Audience | Global |
 | Sports coverage | All sports |
@@ -104,14 +104,14 @@ Visitor, Registered user, Contributor, Editor, Moderator, Administrator, System 
 ### 6.2 Core architectural decision
 **The backend must own the platform's business logic.** Web and Android must **never** communicate directly with sports-data providers using secret API credentials.
 
-Flow: `Sportified Web / Android -> Sportified Backend/API (auth, business rules, permissions, API contracts) -> PostgreSQL / Storage / Background workers / Realtime-Push -> External providers & content sources`. This keeps the platform independent of any one provider.
+Flow: `Sporteefied Web / Android -> Sporteefied Backend/API (auth, business rules, permissions, API contracts) -> PostgreSQL / Storage / Background workers / Realtime-Push -> External providers & content sources`. This keeps the platform independent of any one provider.
 
 ### 6.3 Principles
-Provider-independent data models; one authoritative Sportified DB; shared API contracts between web and Android; background processing for ingestion; explicit source attribution & licensing records; RBAC; auditable admin/moderation actions; versioned APIs & migration-safe DB changes; centralized error handling/observability; modular structure that can grow without rewrite.
+Provider-independent data models; one authoritative Sporteefied DB; shared API contracts between web and Android; background processing for ingestion; explicit source attribution & licensing records; RBAC; auditable admin/moderation actions; versioned APIs & migration-safe DB changes; centralized error handling/observability; modular structure that can grow without rewrite.
 
 ### 6.4 Suggested project structure
 ```text
-sportified/
+sporteefied/
 ├── apps/
 │   ├── web/
 │   └── android/
@@ -160,7 +160,7 @@ Shared packages = platform-neutral. Native Android UI and web-specific UI remain
 - **Operations:** providers, provider_credentials, provider_mappings, ingestion_jobs, ingestion_logs, audit_logs, notifications, device_tokens.
 
 ### 7.2 Key integrity rules
-- **External IDs are never primary IDs.** Every imported external entity maps to an internal Sportified entity (prevents duplicates across providers).
+- **External IDs are never primary IDs.** Every imported external entity maps to an internal Sporteefied entity (prevents duplicates across providers).
 - Unique constraints for provider mappings; FKs for core relationships; indexes for frequent queries.
 - Consistent timestamps; provider provenance; last-synced tracking.
 - Migrations for schema changes; no deleting historical/editorial records without explicit retention policy; change records for critical data.
@@ -174,13 +174,13 @@ Shared packages = platform-neutral. Native Android UI and web-specific UI remain
 
 ### 8.2 Content classes (must be distinguished)
 1. **External content** — permitted headlines, metadata, limited excerpts where allowed, attribution, and links to original publishers.
-2. **Sportified editorial content** — original articles written or commissioned for the platform.
+2. **Sporteefied editorial content** — original articles written or commissioned for the platform.
 3. **User-generated content** — community posts, comments, polls, other permitted contributions.
 
 A news API returning an article does **not** automatically grant permission to reproduce the article, its images, or its full text.
 
 ### 8.3 Provider adapter pattern
-Common internal interface (e.g., `getSports/getCompetitions/getEvents/getEventDetails`) -> provider adapter translates to Sportified model -> ingestion service fetches/validates/maps external IDs/normalizes/dedupes/updates/stores provenance+sync time/logs failures+retries. Enables provider replacement without rebuilding UI.
+Common internal interface (e.g., `getSports/getCompetitions/getEvents/getEventDetails`) -> provider adapter translates to Sporteefied model -> ingestion service fetches/validates/maps external IDs/normalizes/dedupes/updates/stores provenance+sync time/logs failures+retries. Enables provider replacement without rebuilding UI.
 
 ### 8.4 Important provider findings (from README)
 - TheSportsDB free access is for development/testing; publishing an app requires an appropriate paid plan.
@@ -242,11 +242,11 @@ Implementation exists; acceptance criteria pass; relevant automated tests pass; 
 | Unclear free-service economics | Budget and provider cost review before launch |
 
 ### Recommended immediate execution order (Phase 0, before building screens)
-1. **Sportified Product Requirements Document** — formal features/users/workflows/permissions/exclusions/acceptance criteria.
+1. **Sporteefied Product Requirements Document** — formal features/users/workflows/permissions/exclusions/acceptance criteria.
 2. **Sports & content provider evaluation matrix** — verified sources/endpoints/coverage/rate limits/costs/licensing restrictions.
 3. **Database & API technical specification** — entities/relationships/migrations/API contracts/provider-mapping strategy.
 4. **Web & Android UI/UX specification** — screen-by-screen layouts/flows/components/responsive behaviour.
 5. **Implementation-ready engineering backlog** — granular tasks, dependencies, acceptance tests, integration requirements, status tracking.
 
 ### Final direction
-Build Sportified as a global, multi-sport media & community platform with its own content/identity/data/community infrastructure. Keep it **independent of any one provider/publisher**. Make sports and communities **extensible from the beginning**. **Build and verify foundations before broad coverage.** Next concrete step: Phase 0 — turn the spec into an implementation-ready PRD, provider verification matrix, database blueprint, and engineering backlog (without pretending unverified integrations or unfinished features already exist).
+Build Sporteefied as a global, multi-sport media & community platform with its own content/identity/data/community infrastructure. Keep it **independent of any one provider/publisher**. Make sports and communities **extensible from the beginning**. **Build and verify foundations before broad coverage.** Next concrete step: Phase 0 — turn the spec into an implementation-ready PRD, provider verification matrix, database blueprint, and engineering backlog (without pretending unverified integrations or unfinished features already exist).

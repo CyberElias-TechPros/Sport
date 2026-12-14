@@ -8,7 +8,7 @@
 ## Purpose
 PRDs/specs, architecture/API/schema docs, runbooks, policies, contributor docs, ADRs.
 
-## Sportified application
+## Sporteefied application
 Phase 0 PRD/provider matrix/DB-API spec/backlog; source rights register; terms/privacy/community rules/about-attribution; runbooks.
 
 ## Free-tier / $0 constraints
@@ -50,5 +50,5 @@ Phase 0 PRD/provider matrix/DB-API spec/backlog; source rights register; terms/p
 - Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.
 
 ## Source
-- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
+- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
 - Repo list snapshot generated from GitHub search on 2026-12-13.

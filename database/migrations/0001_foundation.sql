@@ -1,4 +1,4 @@
--- Sportified foundation migration (P1-07 starter / P2-ready)
+-- Sporteefied foundation migration (P1-07 starter / P2-ready)
 -- PostgreSQL / Supabase compatible. Review before applying.
 
 create extension if not exists "pgcrypto";

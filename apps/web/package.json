@@ -1,5 +1,5 @@
 {
-  "name": "@sportified/web",
+  "name": "@sporteefied/web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -12,9 +12,9 @@
     "test": "node -e \"console.log('no web tests yet')\""
   },
   "dependencies": {
-    "@sportified/api-client": "0.1.0",
-    "@sportified/design-tokens": "0.1.0",
-    "@sportified/types": "0.1.0",
+    "@sporteefied/api-client": "0.1.0",
+    "@sporteefied/design-tokens": "0.1.0",
+    "@sporteefied/types": "0.1.0",
     "next": "^14.2.15",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

@@ -5,7 +5,7 @@ export const healthRouter = Router();
 healthRouter.get('/health', (_req, res) => {
   res.json({
     status: 'ok',
-    service: 'sportified-api',
+    service: 'sporteefied-api',
     version: '0.1.0',
     timestamp: new Date().toISOString(),
   });

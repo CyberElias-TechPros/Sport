@@ -234,7 +234,7 @@ Before you build, keep this in mind: "Free API" does not mean "free to republish
 
 Bottom line: You have well over 100 sources here. Start with a handful of reliable RSS feeds for news (BBC, Guardian, Yahoo, The Athletic) and a keyless API for live scores (ESPN or TheSportsDB). As you grow, add more league-specific feeds and free-tier APIs for deeper coverage.
 
-Great — Sportified can be built as a single web codebase + Android wrapper for MVP, then native later if needed. The fastest path is:
+Great — Sporteefied can be built as a single web codebase + Android wrapper for MVP, then native later if needed. The fastest path is:
 
 Next.js PWA (web) + Supabase/Postgres + Cloudflare Worker cron ingestion + Android TWA via Bubblewrap
 
@@ -271,7 +271,7 @@ Why this stack:
 · Bubblewrap wraps your PWA as a Trusted Web Activity for Play Store.
 · You can later add Expo/React Native or Flutter if you need deeper native features.
 
-2. MVP features for Sportified
+2. MVP features for Sporteefied
 
 Start small and legal:
 
@@ -390,7 +390,7 @@ Ingestion worker pseudocode:
 for (const source of dueSources) {
   const res = await fetch(source.url, {
     headers: {
-      "User-Agent": "SportifiedBot/1.0 (+https://sportified.app/about)",
+      "User-Agent": "SporteefiedBot/1.0 (+https://sporteefied.app/about)",
       "If-None-Match": source.etag ?? "",
       "If-Modified-Since": source.last_modified ?? ""
     }
@@ -425,7 +425,7 @@ for (const source of dueSources) {
 
 Do not store full article bodies. Do not scrape article pages. Link out.
 
-5. API endpoints for Sportified
+5. API endpoints for Sporteefied
 
 ```text
 GET /api/news?sport=football&league=premier-league&q=&cursor=
@@ -451,7 +451,7 @@ Android: Use Bubblewrap to generate a TWA:
 
 ```bash
 npm i -g @bubblewrap/cli
-bubblewrap init --manifest https://sportified.app/manifest.json
+bubblewrap init --manifest https://sporteefied.app/manifest.json
 bubblewrap build
 ```
 
@@ -482,7 +482,7 @@ For a free sports news app, this is non-negotiable:
 8. Repo structure
 
 ```text
-sportified/
+sporteefied/
   apps/web/                 # Next.js PWA
   workers/ingest/           # Cloudflare Worker cron
   packages/shared/          # types, source registry, normalizers
@@ -508,7 +508,7 @@ Enable these first, then expand:
 · MLB Stats API, NHL API for baseball/hockey
 · API-Football / football-data.org free tiers later
 
-Name check: before you commit, search trademarks, sportified.com/.app, Play Store, and package name. Use something like app.sportified or com.sportified.app.
+Name check: before you commit, search trademarks, sporteefied.com/.app, Play Store, and package name. Use something like app.sporteefied or com.sporteefied.app.
 
 If you want, next I can draft the actual sources.json starter with 100+ entries, the Supabase schema, and the Cloudflare ingestion worker skeleton.
 
@@ -898,15 +898,15 @@ Android and web app
 Submit and build my integration directory
 
 My goal would be to help you build a sports platform with as much coverage as possible without accumulating unnecessary API costs or building the entire app on sources that could suddenly stop working.
-### Sportified — The home of sports, fans and conversations.
+### Sporteefied — The home of sports, fans and conversations.
 
-I like Sportified for this direction. It communicates a broad sports experience rather than limiting the product to football or news.
+I like Sporteefied for this direction. It communicates a broad sports experience rather than limiting the product to football or news.
 
-Let's establish Sportified as the product identity and use it consistently throughout the product brief, architecture, UI/UX, database, API integrations and development roadmap.
+Let's establish Sporteefied as the product identity and use it consistently throughout the product brief, architecture, UI/UX, database, API integrations and development roadmap.
 
-### 1\. Sportified — Product identity
+### 1\. Sporteefied — Product identity
 
-### Sportified
+### Sporteefied
 
 ### Every game. Every fan. Every conversation.
 
@@ -920,7 +920,7 @@ A global sports media and fan community platform connecting sports news, live ac
 
 Suggested tagline:
 
-Sportified — Where sports fans belong.
+Sporteefied — Where sports fans belong.
 
 Other possible taglines:
 
@@ -928,13 +928,13 @@ Other possible taglines:
 
 * More Than Sports. It's a Community.
 
-* Your Game. Your People. Your Sportified.
+* Your Game. Your People. Your Sporteefied.
 
-### 2\. What Sportified will contain
+### 2\. What Sporteefied will contain
 
 I recommend these primary navigation destinations.
 
-### Sportified application structure
+### Sporteefied application structure
 
 ![Sports App Design by Sahin Mia for Pixelean on Dribbble](https://images.openai.com/static-rsc-4/PwP3lR1eowp-5Jt6Kai94ij63IOMHl6x7EwLb8oNeYr_2bKSHS3Ivak-I_z2uvDU4VqMERZEmpz9O1I1hpS2OVILpbbACYeJqipgG1j3oXctmVC1FDUbmxzpGkw1oN5mM0X66aX6O10imO1HruBRMUFN4LjB5SS1HUmJS62Cz4CxfDnxc2vvQjQd8_xloXvu?purpose=fullsize)
 
@@ -994,9 +994,9 @@ I recommend a shared web and Android application architecture.
 
 The web and Android apps should share TypeScript types, API contracts, validation schemas and business logic. They should have platform-appropriate interfaces rather than forcing the exact same UI onto both platforms.
 
-### 4\. Sportified's main technical architecture
+### 4\. Sporteefied's main technical architecture
 
-SPORTIFIED CLIENTS
+SPORTEEFIED CLIENTS
 
 Web application · Android application
 
@@ -1020,7 +1020,7 @@ Engagement engine
 
 Polls, predictions, notifications
 
-SPORTIFIED DATA PLATFORM
+SPORTEEFIED DATA PLATFORM
 
 PostgreSQL · Media storage · Cache · Search · Analytics
 
@@ -1049,11 +1049,11 @@ I would organize implementation into these stages:
 
 One important rule: we should not start coding blindly. First establish the existing development environment, deployment preference, any existing repositories and the actual free API permissions.
 
-### 6\. Let's establish Sportified's product requirements
+### 6\. Let's establish Sporteefied's product requirements
 
 There are four decisions that will materially affect the architecture.
 
-1\. Who is Sportified for?
+1\. Who is Sporteefied for?
 
 Global audience from day one
 
@@ -1091,14 +1091,14 @@ Where sports fans belong.
 
 Every Sport. Every Story. Every Fan.
 
-Your Game. Your People. Your Sportified.
+Your Game. Your People. Your Sporteefied.
 
-Confirm Sportified's direction
+Confirm Sporteefied's direction
 
-Once these are established, we can create Sportified's master product specification and a granular, implementation-ready roadmap that a coding agent can execute phase by phase.
-Establish the Sportified product specification and execution roadmap using these confirmed decisions: Audience: global. Sports: all. Monetization: free. Development status: new. Tagline: Every Sport. Every Story. Every Fan.. Preserve the Sportified name. Produce detailed web and Android requirements, architecture, database design, integrations, UI/UX plan, security, moderation, and phased implementation tasks. Do not invent requirements.### Sportified — Product Specification & Execution Roadmap
+Once these are established, we can create Sporteefied's master product specification and a granular, implementation-ready roadmap that a coding agent can execute phase by phase.
+Establish the Sporteefied product specification and execution roadmap using these confirmed decisions: Audience: global. Sports: all. Monetization: free. Development status: new. Tagline: Every Sport. Every Story. Every Fan.. Preserve the Sporteefied name. Produce detailed web and Android requirements, architecture, database design, integrations, UI/UX plan, security, moderation, and phased implementation tasks. Do not invent requirements.### Sporteefied — Product Specification & Execution Roadmap
 
-### SPORTIFIED
+### SPORTEEFIED
 
 ### Every Sport. Every Story. Every Fan.
 
@@ -1110,7 +1110,7 @@ Product foundation · Version 1.0 · 13 December 2026
 
 ### 1\. Executive product definition
 
-Sportified is a global, multi-sport digital media and fan-community platform. It brings sports information, live coverage, statistics, editorial content and fan interaction into one connected experience.
+Sporteefied is a global, multi-sport digital media and fan-community platform. It brings sports information, live coverage, statistics, editorial content and fan interaction into one connected experience.
 
 It is not simply a sports-news website, live-score application or social network. Its intended product direction combines these capabilities into a single platform.
 
@@ -1122,7 +1122,7 @@ A fan should be able to follow the sports they care about, discover what is happ
 
 | Decision           | Confirmed direction                  |
 | ------------------ | ------------------------------------ |
-| Product name       | Sportified                           |
+| Product name       | Sporteefied                           |
 | Tagline            | Every Sport. Every Story. Every Fan. |
 | Audience           | Global                               |
 | Sports coverage    | All sports                           |
@@ -1240,7 +1240,7 @@ Important implementation rule: A sport must be able to exist in the system even 
 | Polls          | Community voting                                                        |
 | Predictions    | Optional engagement feature requiring further definition                |
 | Video          | Display permitted video content or links                                |
-| Search         | Search across supported Sportified content                              |
+| Search         | Search across supported Sporteefied content                              |
 | Notifications  | Deliver relevant updates                                                |
 | Administration | Manage content, users, integrations and moderation                      |
 
@@ -1435,7 +1435,7 @@ The bottom navigation should remain consistent across primary app screens. Secon
 
 | Screen              | Requirements                                      |
 | ------------------- | ------------------------------------------------- |
-| Splash              | Sportified identity and app initialization        |
+| Splash              | Sporteefied identity and app initialization        |
 | Onboarding          | Explain the product and allow interest selection  |
 | Sign-in             | Secure account access                             |
 | Registration        | Account creation                                  |
@@ -1514,15 +1514,15 @@ The web and Android applications should not communicate directly with sports-dat
 
 Instead:
 
-Sportified Web Application
+Sporteefied Web Application
 
 Next.js · React · TypeScript
 
-Sportified Android Application
+Sporteefied Android Application
 
 React Native · Expo · TypeScript
 
-Sportified Backend / API Layer
+Sporteefied Backend / API Layer
 
 Authentication · Business rules · Permissions · API contracts
 
@@ -1552,7 +1552,7 @@ This separation prevents an individual provider from becoming the foundation of 
 
 * Provider-independent data models.
 
-* One authoritative Sportified database.
+* One authoritative Sporteefied database.
 
 * Shared API contracts between web and Android.
 
@@ -1573,7 +1573,7 @@ This separation prevents an individual provider from becoming the foundation of 
 ### Suggested project structure
 
 ```text
-sportified/
+sporteefied/
 ├── apps/
 │   ├── web/
 │   └── android/
@@ -1843,7 +1843,7 @@ Statistics should support:
 
 Provider mappings
 
-Every imported external entity should be mapped to an internal Sportified entity. External IDs should never be used as Sportified's primary IDs.
+Every imported external entity should be mapped to an internal Sporteefied entity. External IDs should never be used as Sporteefied's primary IDs.
 
 This prevents duplicate teams, competitions and events when multiple data providers are introduced.
 
@@ -1869,7 +1869,7 @@ This prevents duplicate teams, competitions and events when multiple data provid
 
 ### 8\. Integrations and external resources
 
-Sportified will need several categories of integrations. The key is not to connect the largest possible number of APIs. It is to select sources that legally and reliably satisfy actual product requirements.
+Sporteefied will need several categories of integrations. The key is not to connect the largest possible number of APIs. It is to select sources that legally and reliably satisfy actual product requirements.
 
 ### 8.1 Integration categories
 
@@ -1877,7 +1877,7 @@ Sportified will need several categories of integrations. The key is not to conne
 | ------------------ | ---------------------------- | --------------------------------------------------------- |
 | Sports data APIs   | Scores, fixtures, statistics | Coverage, accuracy, rate limits and redistribution rights |
 | News feeds         | Discover news                | Publisher permissions and attribution requirements        |
-| Editorial CMS      | Manage Sportified content    | Drafts, approval and publishing workflows                 |
+| Editorial CMS      | Manage Sporteefied content    | Drafts, approval and publishing workflows                 |
 | Authentication     | Accounts and sessions        | Security and account lifecycle support                    |
 | File storage       | Images and uploads           | Access control and file safety                            |
 | Push notifications | Android notifications        | Delivery and user preferences                             |
@@ -1953,11 +1953,11 @@ Potential sources to investigate:
 
 A news API returning an article does not automatically grant permission to reproduce the article, its images or its full text.
 
-Sportified should distinguish three content classes:
+Sporteefied should distinguish three content classes:
 
 * External content: permitted headlines, metadata, limited excerpts where allowed, attribution and links to original publishers.
 
-* Sportified editorial content: original articles written or commissioned for the platform.
+* Sporteefied editorial content: original articles written or commissioned for the platform.
 
 * User-generated content: community posts, comments, polls and other permitted contributions.
 
@@ -2014,7 +2014,7 @@ interface SportsDataProvider {
 }
 ```
 
-A provider adapter translates the provider's response into Sportified's internal data model.
+A provider adapter translates the provider's response into Sporteefied's internal data model.
 
 The ingestion service then:
 
@@ -2022,7 +2022,7 @@ The ingestion service then:
 
 * Validates the response.
 
-* Maps external IDs to Sportified IDs.
+* Maps external IDs to Sporteefied IDs.
 
 * Normalizes the data.
 
@@ -2539,7 +2539,7 @@ Completion criteria: At least one legally approved sports-data source works end 
 
 ### Phase 3 — Media and editorial
 
-Objective: Build Sportified's content publishing and discovery system.
+Objective: Build Sporteefied's content publishing and discovery system.
 
 | ID    | Task                                      | Acceptance                                |
 | ----- | ----------------------------------------- | ----------------------------------------- |
@@ -2592,7 +2592,7 @@ Objective: Deliver the primary web and Android experiences.
 | A4-11 | Implement deep links                | Shared links open the correct screen |
 | A4-12 | Test Android device compatibility   | Supported devices work               |
 
-Completion criteria: Users can browse the same core Sportified content from web and Android.
+Completion criteria: Users can browse the same core Sporteefied content from web and Android.
 
 ### Phase 5 — Fan communities
 
@@ -2689,7 +2689,7 @@ Testing should be integrated into every phase.
 
 ### Critical end-to-end journeys
 
-* Visitor opens Sportified and reads a sports story.
+* Visitor opens Sporteefied and reads a sports story.
 
 * User registers and selects sports interests.
 
@@ -3035,7 +3035,7 @@ I recommend beginning with these five deliverables:
 
 1
 
-Sportified Product Requirements Document
+Sporteefied Product Requirements Document
 
 A formal specification of features, users, workflows, permissions, exclusions and acceptance criteria.
 
@@ -3065,24 +3065,24 @@ Granular tasks, dependencies, acceptance tests, integration requirements and sta
 
 ### Final product direction
 
-Sportified should be engineered as a global, multi-sport media and community platform with its own content, identity, data and community infrastructure.
+Sporteefied should be engineered as a global, multi-sport media and community platform with its own content, identity, data and community infrastructure.
 
 Its most important architectural decision is to keep the platform independent of any one sports-data provider or publisher. Its most important product decision is to make sports and communities extensible from the beginning. Its most important delivery decision is to build and verify the foundations before attempting broad coverage.
 
 The next concrete step should be Phase 0: turn this specification into an implementation-ready PRD, provider verification matrix, database blueprint and engineering backlog. That creates a reliable starting point for a coding agent or development team without pretending that unverified integrations or unfinished features already exist.
-I’ll proceed with Sportified Phase 0 and turn the product direction into an implementation package: a formal PRD, provider evaluation and licensing register, database and API blueprint, UI/UX requirements, and a dependency-ordered engineering backlog.
+I’ll proceed with Sporteefied Phase 0 and turn the product direction into an implementation package: a formal PRD, provider evaluation and licensing register, database and API blueprint, UI/UX requirements, and a dependency-ordered engineering backlog.
 
-I’ll preserve the confirmed decisions: global audience, all sports, free access, new development, web and Android, and the exact Sportified name and tagline. Anything not yet decided will be labelled as an open decision rather than treated as a requirement.
+I’ll preserve the confirmed decisions: global audience, all sports, free access, new development, web and Android, and the exact Sporteefied name and tagline. Anything not yet decided will be labelled as an open decision rather than treated as a requirement.
 
-The Sportified Phase 0 baseline document has been created successfully.
+The Sporteefied Phase 0 baseline document has been created successfully.
 
-Sportified — Phase 0 Product & Engineering Baseline
+Sporteefied — Phase 0 Product & Engineering Baseline
 
 Word document · Version 0.1
 
 Created
 
-Download the Sportified Phase 0 specification
+Download the Sporteefied Phase 0 specification
 
 ### What's included
 
@@ -3110,7 +3110,7 @@ Download the Sportified Phase 0 specification
 
 ### Important provider findings
 
-The initial research identified restrictions that materially affect Sportified's free-access objective:
+The initial research identified restrictions that materially affect Sporteefied's free-access objective:
 
 * TheSportsDB's free access is for development and testing; publishing an app requires an appropriate paid plan. TheSportsDB.com +1
 
@@ -3129,18 +3129,18 @@ The companion Excel workbook containing the filterable provider register, requir
 Data analysis is temporarily unavailable. It is estimated to become available again in approximately 24 hours, although that is not guaranteed.
 
 My recommendation: Treat Phase 0 as the current project baseline. The first implementation milestone should be the approved technical foundation—not prematurely building the entire application before provider rights, database design and deployment decisions are settled.
-Awesome name—Sportified is catchy, clean, and works great for both web and mobile.
+Awesome name—Sporteefied is catchy, clean, and works great for both web and mobile.
 Since you want to build both a Web app and an Android app powered by 100+ free sports news feeds and open data sources, the smartest move is to use a Shared Backend Architecture. Instead of making your web app and Android app fetch 100 RSS feeds separately (which would slow down users' phones and get blocked), you build one central backend that collects, cleans, and caches the news, and serves it to both apps via a single fast API.
-Here is the complete, 100% free blueprint to build Sportified from scratch.
-1. The Free Tech Stack for "Sportified"
-| Layer | Best Free Tech Choice | Why It Works for Sportified |
+Here is the complete, 100% free blueprint to build Sporteefied from scratch.
+1. The Free Tech Stack for "Sporteefied"
+| Layer | Best Free Tech Choice | Why It Works for Sporteefied |
 |---|---|---|
 | Web App | Next.js (React) + Tailwind CSS | Fast, SEO-friendly (great if you want Google traffic to your news snippets), and deploys free on Vercel. |
 | Android App | React Native (Expo) or Flutter | If you pick Expo (React Native), you can reuse almost all of your JavaScript/TypeScript logic, types, and API hooks between your Web app and Android app. |
 | Central Database | Supabase (PostgreSQL) | Generous free tier (500MB database, 50,000 monthly active users), built-in user auth (for saving favorite teams), and instant REST/GraphQL APIs. |
 | News Aggregator (Cron) | Node.js + rss-parser on GitHub Actions | 100% free compute. You can schedule a GitHub Action to run every 15 minutes, fetch 100+ sports RSS/ESPN JSON feeds, deduplicate them, and insert new stories into Supabase. |
 2. Core Features to Build for V1 (MVP)
-Don't try to build every sport at once. Launch Sportified V1 with a tight, fast experience:
+Don't try to build every sport at once. Launch Sporteefied V1 with a tight, fast experience:
  * Unified "For You" & "Latest" Feed: Pulls from your 100+ RSS/JSON sources, sorted chronologically with clean source badges (e.g., ESPN, BBC Sport, Sky Sports, Goal) and category tags (Football, Basketball, F1, Combat Sports).
  * League & Team Filters: Let users filter news by league (Premier League, Champions League, NBA, NFL, F1, Afcon/NPFL) or search by club name.
  * Live Score Ticker at the Top: Powered by the keyless ESPN /scoreboard JSON endpoints so users see live match scores right above the breaking news.
@@ -3148,7 +3148,7 @@ Don't try to build every sport at once. Launch Sportified V1 with a tight, fast 
  * Bookmarks / Saved Articles: Stored locally on the device (or synced via Supabase if logged in).
 3. Folder Structure (Monorepo Setup)
 If you use Next.js + Expo, you can keep your entire project in one GitHub repository:
-sportified/
+sporteefied/
 ├── apps/
 │   ├── web/                 # Next.js web application
 │   └── mobile/              # Expo (React Native) Android app
@@ -3161,13 +3161,13 @@ sportified/
 4. Important Google Play Store Rule for News Apps
 Since you are publishing on Android (Google Play), Google has a strict News Policy you must follow so your app doesn't get rejected during review:
  * Declare as a News App in the Google Play Console.
- * Include a "Contact / Publisher Info" page inside the app (e.g., an About Sportified screen with an email address and clear statement that Sportified is a news aggregator linking to original publishers).
+ * Include a "Contact / Publisher Info" page inside the app (e.g., an About Sporteefied screen with an email address and clear statement that Sporteefied is a news aggregator linking to original publishers).
  * Always credit the original source clearly on every article card and link directly to the original article URL.
 Where would you like to start building?
 Tell me what you want to tackle first, and I'll generate the exact code for you:
  * The News Aggregator Engine (sources.json + fetch-news.js): A ready-to-run Node.js script with 50–100+ categorized sports RSS/JSON feeds that deduplicates articles and saves them to Supabase or a JSON API.
  * The Database Schema & API Setup: Exact SQL tables for Supabase (articles, categories, bookmarks) + auto-cleanup so your free database never fills up.
- * The Frontend UI Prototype: A sleek, dark-mode Sportified web dashboard (Next.js/HTML) with live score tickers, league tabs, and news cards so you can see and test your app immediately.
+ * The Frontend UI Prototype: A sleek, dark-mode Sporteefied web dashboard (Next.js/HTML) with live score tickers, league tabs, and news cards so you can see and test your app immediately.
 To pull 100+ sports news sources, live endpoints, and datasets into a free sports app without hitting paid API paywalls, combine curated GitHub meta-repos, keyless public JSON endpoints, open-source scraper/aggregator repos, and unlimited Google News/publisher RSS feeds.
 1. Mega-Directory GitHub Repos (100+ APIs & Datasets in One Place)
 Instead of hunting one by one, clone or browse these repositories that catalog hundreds of free sports endpoints and open datasets:

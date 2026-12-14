@@ -1,4 +1,4 @@
-# Sportified — Phase 0 Sports Coverage Matrix
+# Sporteefied — Phase 0 Sports Coverage Matrix
 
 > Status: **Draft (Phase 0)**  
 > Date: 2026-12-13  
@@ -10,8 +10,8 @@ For every sport, capabilities are tracked independently:
 
 | Capability | Meaning | Day-1 dependency |
 |---|---|---|
-| Taxonomy | Sport/competition/team/player entities can exist in Sportified | None (internal model) |
-| Editorial/news | Sportified/external-link news can exist | Rights-cleared sources/editorial workflow |
+| Taxonomy | Sport/competition/team/player entities can exist in Sporteefied | None (internal model) |
+| Editorial/news | Sporteefied/external-link news can exist | Rights-cleared sources/editorial workflow |
 | Community | Communities/posts/comments/polls can exist | Moderation + auth |
 | Fixtures | Upcoming events shown | Verified provider/feed |
 | Live scores | In-progress scores/status shown | Verified live-capable provider |

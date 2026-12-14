@@ -1,4 +1,4 @@
-# Sportified — Phase 0 Deployment & Workflow Decision Record
+# Sporteefied — Phase 0 Deployment & Workflow Decision Record
 
 > Status: **Draft (proposed, not final)**  
 > Date: 2026-12-13  
@@ -7,7 +7,7 @@
 
 ## 1. Context
 
-Sportified is a new global web+Android product with backend, ingestion workers, DB/auth/storage, and push notifications. README requires $0-compatible choices, no provider secrets in clients, and no premature coding before Phase 0.
+Sporteefied is a new global web+Android product with backend, ingestion workers, DB/auth/storage, and push notifications. README requires $0-compatible choices, no provider secrets in clients, and no premature coding before Phase 0.
 
 ## 2. Options considered (free-tier oriented)
 

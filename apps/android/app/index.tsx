@@ -13,7 +13,7 @@ export default function HomeScreen() {
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.container}>
         <Text style={styles.eyebrow}>GLOBAL SPORTS MEDIA & FAN COMMUNITY</Text>
-        <Text style={styles.title}>Sporti<Text style={styles.accent}>fied</Text></Text>
+        <Text style={styles.title}>Sportee<Text style={styles.accent}>fied</Text></Text>
         <Text style={styles.tagline}>Every Sport. Every Story. Every Fan.</Text>
         <Text style={styles.body}>
           Follow the sports you care about, discover what&apos;s happening everywhere else, and join

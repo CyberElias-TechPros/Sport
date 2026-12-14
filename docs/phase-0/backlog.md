@@ -1,4 +1,4 @@
-# Sportified — Phase 0 Implementation-Ready Backlog
+# Sporteefied — Phase 0 Implementation-Ready Backlog
 
 > Status: **Draft (Phase 0)**  
 > Date: 2026-12-13  

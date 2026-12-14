@@ -35,7 +35,7 @@ export default function HomePage() {
       <header className="nav">
         <div className="brand">
           <div className="brand-mark">
-            Sporti<span>fied</span>
+            Sportee<span>fied</span>
           </div>
           <div className="tagline">Every Sport. Every Story. Every Fan.</div>
         </div>
@@ -53,13 +53,13 @@ export default function HomePage() {
           <div className="eyebrow">Global sports media & fan community</div>
           <h1>Every game. Every fan. Every conversation.</h1>
           <p>
-            Sportified brings sports news, live action, statistics, and fan communities into one
+            Sporteefied brings sports news, live action, statistics, and fan communities into one
             place. Follow the sports you care about, discover what&apos;s happening everywhere else,
             and join the conversation.
           </p>
           <div className="cta-row">
             <a className="btn btn-primary" href="#news">
-              Explore Sportified
+              Explore Sporteefied
             </a>
             <a className="btn btn-secondary" href="https://github.com/CyberElias-TechPros/Sport">
               Project repository
@@ -87,7 +87,7 @@ export default function HomePage() {
 
       <footer className="footer">
         <div className="footer-inner">
-          <div>© 2026 Sportified. All rights reserved.</div>
+          <div>© 2026 Sporteefied. All rights reserved.</div>
           <div>Built for fans. Source attribution &amp; original links for external content.</div>
         </div>
       </footer>

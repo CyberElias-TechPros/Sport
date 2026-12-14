@@ -73,7 +73,7 @@ CHECKLISTS = {
     ],
     "legal-licensing-compliance": [
         "Create source rights/licence register per provider/feed (ToS URL, license, commercial-use, redistribution, images, attribution, rate limits, free-tier production limits, review date).",
-        "Classify every content item: external (snippet+link) / Sportified editorial / UGC.",
+        "Classify every content item: external (snippet+link) / Sporteefied editorial / UGC.",
         "Enforce snippet+link-only for external news; never store/reproduce full article bodies or unlicensed images.",
         "Verify production-use rights before enabling any provider (block TheSportsDB-as-free-publishing, NewsAPI/GNews free-prod restrictions unless licensed).",
         "Draft/publish Terms, Privacy Policy, Community Rules, About/Publisher contact, attribution page before public launch.",
@@ -118,7 +118,7 @@ CHECKLISTS = {
         "Set accessible contrast and focus-visible standards (WCAG AA baseline).",
         "Build reusable components: news/featured/live-score cards, status badges, tables/standings, team/player cards, stat panels, post/comment/poll, notifications, search/filters, skeletons, empty/error states.",
         "Design data-dense scoreboards readable on small screens (no horizontal trap).",
-        "Create Sportified brand assets (wordmark/logo/icon) with free/open tools; document usage.",
+        "Create Sporteefied brand assets (wordmark/logo/icon) with free/open tools; document usage.",
         "Document component usage/props/states in Storybook or equivalent.",
         "Ensure no misleading 'LIVE' indicators or fabricated stats placeholders.",
         "Verify responsive breakpoints (mobile/tablet/desktop) and Android-native feel.",
@@ -332,7 +332,7 @@ CHECKLISTS = {
     ],
     "media-asset-pipeline": [
         "Define media rights policy: only licensed/owned/permitted assets; prefer source links/thumbnails when allowed.",
-        "Never copy unlicensed publisher images/article bodies into Sportified storage.",
+        "Never copy unlicensed publisher images/article bodies into Sporteefied storage.",
         "Optimize images (size/format/responsive) within free-tier bandwidth/storage.",
         "Use safe upload validation (type/size/malware scan where possible) for UGC/editorial uploads.",
         "Store media in S3-compatible/Supabase storage with access controls.",
@@ -357,10 +357,10 @@ os.makedirs('/home/user/Sport/docs', exist_ok=True)
 
 # master catalog md
 lines = []
-lines.append("# Sportified — Skills Catalog (Top 10 GitHub Repos per Skill)")
+lines.append("# Sporteefied — Skills Catalog (Top 10 GitHub Repos per Skill)")
 lines.append("")
 lines.append(f"> Generated: {date.today().isoformat()}  ")
-lines.append("> Purpose: top GitHub repositories/resources for each AI/agent skill needed to build Sportified from scratch to production on a $0 budget.  ")
+lines.append("> Purpose: top GitHub repositories/resources for each AI/agent skill needed to build Sporteefied from scratch to production on a $0 budget.  ")
 lines.append("> Note: stars/descriptions are a snapshot from GitHub search at generation time; verify license/fitness before use.")
 lines.append("")
 lines.append("## Index")
@@ -378,7 +378,7 @@ for slug in ORDER:
     lines.append(f"**Name:** {s['name']}  ")
     lines.append(f"**Phase:** {phase}  ")
     lines.append(f"**Description:** {s['description']}  ")
-    lines.append(f"**Sportified relevance:** {s['sportified_relevance']}")
+    lines.append(f"**Sporteefied relevance:** {s['sporteefied_relevance']}")
     lines.append("")
     lines.append("| # | Repo | Stars | Lang | License | Updated | Why relevant |")
     lines.append("|---:|---|---:|---|---|---|---|")
@@ -393,12 +393,12 @@ for slug in ORDER:
 open('/home/user/Sport/docs/skills-catalog.md','w').write('\n'.join(lines))
 
 # machine-readable catalog
-catalog = {"generated": str(date.today()), "project": "Sportified", "constraint": "totally free to implement ($0) where possible", "skills": []}
+catalog = {"generated": str(date.today()), "project": "Sporteefied", "constraint": "totally free to implement ($0) where possible", "skills": []}
 for slug in ORDER:
     s = data[slug]
     catalog['skills'].append({
         "id": s['id'], "slug": slug, "name": s['name'], "phase": PHASES.get(slug,''),
-        "description": s['description'], "sportified_relevance": s['sportified_relevance'],
+        "description": s['description'], "sporteefied_relevance": s['sporteefied_relevance'],
         "repos": s['repos'],
     })
 open('/home/user/Sport/skills/catalog.json','w').write(json.dumps(catalog, indent=2))
@@ -419,8 +419,8 @@ for slug in ORDER:
     d.append("## Purpose")
     d.append(s['description'])
     d.append("")
-    d.append("## Sportified application")
-    d.append(s['sportified_relevance'])
+    d.append("## Sporteefied application")
+    d.append(s['sporteefied_relevance'])
     d.append("")
     d.append("## Free-tier / $0 constraints")
     d.append("- Prefer open-source, self-hostable, or free-tier tools with documented limits.")
@@ -449,16 +449,16 @@ for slug in ORDER:
     d.append("- Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.")
     d.append("")
     d.append("## Source")
-    d.append("- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).")
+    d.append("- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).")
     d.append("- Repo list snapshot generated from GitHub search on " + str(date.today()) + ".")
     os.makedirs(f'/home/user/Sport/skills/{slug}', exist_ok=True)
     open(f'/home/user/Sport/skills/{slug}/SKILL.md','w').write('\n'.join(d))
 
 # index
 idx = []
-idx.append("# Sportified — Imported Skills Index")
+idx.append("# Sporteefied — Imported Skills Index")
 idx.append("")
-idx.append("This folder contains the AI-agent skills needed to implement Sportified from scratch to production on a **$0** budget.")
+idx.append("This folder contains the AI-agent skills needed to implement Sporteefied from scratch to production on a **$0** budget.")
 idx.append("")
 idx.append("## How to use")
 idx.append("- Start with `docs/plan-understanding.md` and `docs/ai-skills-required.md`.")

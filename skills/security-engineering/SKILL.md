@@ -8,7 +8,7 @@
 ## Purpose
 Threat modeling, secure defaults, AppSec testing, secrets/dependency hygiene, audit logging.
 
-## Sportified application
+## Sporteefied application
 Protect auth/UGC/admin/provider secrets; prevent IDOR/XSS/CSRF/SSRF/injection/upload abuse; RLS/policy tests; rate limits; no secrets in frontend/logs.
 
 ## Free-tier / $0 constraints
@@ -50,5 +50,5 @@ Protect auth/UGC/admin/provider secrets; prevent IDOR/XSS/CSRF/SSRF/injection/up
 - Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.
 
 ## Source
-- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
+- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
 - Repo list snapshot generated from GitHub search on 2026-12-13.

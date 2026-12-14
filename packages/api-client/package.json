@@ -1,5 +1,5 @@
 {
-  "name": "@sportified/api-client",
+  "name": "@sporteefied/api-client",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "tsc -p tsconfig.json",
-    "test": "node -e \"console.log('no tests yet: @sportified/api-client')\""
+    "test": "node -e \"console.log('no tests yet: @sporteefied/api-client')\""
   },
   "devDependencies": {
     "typescript": "^5.6.3"

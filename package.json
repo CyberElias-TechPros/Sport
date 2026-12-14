@@ -1,19 +1,19 @@
 {
-  "name": "sportified",
+  "name": "sporteefied",
   "version": "0.1.0",
   "private": true,
-  "description": "Sportified - Every Sport. Every Story. Every Fan.",
+  "description": "Sporteefied - Every Sport. Every Story. Every Fan.",
   "workspaces": [
     "apps/*",
     "services/*",
     "packages/*"
   ],
   "scripts": {
-    "dev:web": "npm run dev --workspace @sportified/web",
-    "dev:api": "npm run dev --workspace @sportified/api",
+    "dev:web": "npm run dev --workspace @sporteefied/web",
+    "dev:api": "npm run dev --workspace @sporteefied/api",
     "build": "npm run build --workspaces --if-present",
-    "build:web": "npm run build --workspace @sportified/web",
-    "build:api": "npm run build --workspace @sportified/api",
+    "build:web": "npm run build --workspace @sporteefied/web",
+    "build:api": "npm run build --workspace @sporteefied/api",
     "lint": "npm run lint --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",

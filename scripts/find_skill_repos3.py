@@ -1,6 +1,6 @@
 import json, os, time, urllib.request, urllib.parse, sys, subprocess
 TOKEN = subprocess.run(['gh','auth','token'], capture_output=True, text=True).stdout.strip()
-HEADERS = {'Authorization': f'token {TOKEN}', 'Accept': 'application/vnd.github+json', 'User-Agent': 'sportified-skill-finder'}
+HEADERS = {'Authorization': f'token {TOKEN}', 'Accept': 'application/vnd.github+json', 'User-Agent': 'sporteefied-skill-finder'}
 def search(query, per_page=10):
     url = 'https://api.github.com/search/repositories?' + urllib.parse.urlencode({
         'q': query, 'sort': 'stars', 'order': 'desc', 'per_page': per_page,

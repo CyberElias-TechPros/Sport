@@ -1,4 +1,4 @@
-# Sportified — Phase 0 Source Rights & Provider Evaluation Register
+# Sporteefied — Phase 0 Source Rights & Provider Evaluation Register
 
 > Status: **Draft (Phase 0 working register — NOT legal approval)**  
 > Date: 2026-12-13  
@@ -36,7 +36,7 @@ This register is the Phase 0 gate for P0-03/P0-05/P0-06. It prevents the project
 ## 3. Content rights policy (applies to all news/content sources)
 
 - **External content (default for third-party news):** headline + metadata + limited excerpt only where terms permit + source name + author/date when available + **link to original publisher**. No full-text republication. No unlicensed image copying.
-- **Sportified editorial:** original content created/commissioned by Sportified; rights owned/cleared.
+- **Sporteefied editorial:** original content created/commissioned by Sporteefied; rights owned/cleared.
 - **UGC:** user posts/comments/polls subject to moderation, reporting, takedown.
 - **Rule:** News API/RSS availability != right to reproduce article body/images. Check ToS before enabling.
 - **Technical rule:** cache/store only permitted fields; keep attribution and canonical source URL.

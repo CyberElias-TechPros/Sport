@@ -8,8 +8,8 @@
 ## Purpose
 Design tokens, theming, accessible component systems, data-dense sports UI patterns.
 
-## Sportified application
-Dark-first/light theme Sportified brand; reusable score/news/table/stat/community components; readable data-dense mobile scoreboards; accessible contrast.
+## Sporteefied application
+Dark-first/light theme Sporteefied brand; reusable score/news/table/stat/community components; readable data-dense mobile scoreboards; accessible contrast.
 
 ## Free-tier / $0 constraints
 - Prefer open-source, self-hostable, or free-tier tools with documented limits.
@@ -23,7 +23,7 @@ Dark-first/light theme Sportified brand; reusable score/news/table/stat/communit
 - [ ] Set accessible contrast and focus-visible standards (WCAG AA baseline).
 - [ ] Build reusable components: news/featured/live-score cards, status badges, tables/standings, team/player cards, stat panels, post/comment/poll, notifications, search/filters, skeletons, empty/error states.
 - [ ] Design data-dense scoreboards readable on small screens (no horizontal trap).
-- [ ] Create Sportified brand assets (wordmark/logo/icon) with free/open tools; document usage.
+- [ ] Create Sporteefied brand assets (wordmark/logo/icon) with free/open tools; document usage.
 - [ ] Document component usage/props/states in Storybook or equivalent.
 - [ ] Ensure no misleading 'LIVE' indicators or fabricated stats placeholders.
 - [ ] Verify responsive breakpoints (mobile/tablet/desktop) and Android-native feel.
@@ -50,5 +50,5 @@ Dark-first/light theme Sportified brand; reusable score/news/table/stat/communit
 - Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.
 
 ## Source
-- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
+- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
 - Repo list snapshot generated from GitHub search on 2026-12-13.

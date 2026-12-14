@@ -1,4 +1,4 @@
-# Sportified — Phase 0 UI/UX Specification (Web + Android)
+# Sporteefied — Phase 0 UI/UX Specification (Web + Android)
 
 > Status: **Draft (Phase 0)**  
 > Date: 2026-12-13  
@@ -6,7 +6,7 @@
 
 ## 1. Design direction
 
-- **Brand:** Sportified — "Every Sport. Every Story. Every Fan."
+- **Brand:** Sporteefied — "Every Sport. Every Story. Every Fan."
 - **Visual direction (proposed):** dark-first with optional light theme (final colors/logo/type need approval).
 - **Tone:** premium sports editorial + data clarity + community energy.
 - **Principles:** clarity over clutter; data trust over hype; mobile-readable density; accessible by default.
@@ -119,7 +119,7 @@ Editor creates draft -> review -> publish -> appears in web+Android feeds/articl
 - "LIVE" badge only for verified live status.
 - Show "Last updated" / data source freshness where relevant.
 - Show "Unavailable" for missing stats/standings.
-- Clear distinction between Sportified editorial and external source content.
+- Clear distinction between Sporteefied editorial and external source content.
 - Report action available on UGC surfaces.
 
 ## 10. Deliverables for next design phase

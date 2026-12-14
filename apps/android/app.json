@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "Sportified",
-    "slug": "sportified",
+    "name": "Sporteefied",
+    "slug": "sporteefied",
     "version": "0.1.0",
     "orientation": "portrait",
-    "scheme": "sportified",
+    "scheme": "sporteefied",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -14,7 +14,7 @@
       "adaptiveIcon": {
         "backgroundColor": "#0B0F14"
       },
-      "package": "com.sportified.app"
+      "package": "com.sporteefied.app"
     },
     "web": {
       "bundler": "metro"

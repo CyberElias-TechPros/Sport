@@ -1,4 +1,4 @@
--- Sportified initial sports taxonomy seed (extensible; no live-data guarantee per sport)
+-- Sporteefied initial sports taxonomy seed (extensible; no live-data guarantee per sport)
 insert into sports (slug, name, category) values
   ('football', 'Football', 'team'),
   ('basketball', 'Basketball', 'team'),

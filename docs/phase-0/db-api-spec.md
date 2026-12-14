@@ -1,4 +1,4 @@
-# Sportified — Phase 0 Database & API Technical Specification
+# Sporteefied — Phase 0 Database & API Technical Specification
 
 > Status: **Draft (Phase 0 blueprint)**  
 > Date: 2026-12-13  
@@ -7,7 +7,7 @@
 ## 1. Design goals
 
 - Support multi-sport taxonomy and sport-specific scoring/stats without schema redesign.
-- One authoritative Sportified PostgreSQL database.
+- One authoritative Sporteefied PostgreSQL database.
 - Shared, versioned API contracts for web + Android.
 - Provider-agnostic ingestion with provenance and dedup.
 - Security by default (RLS/least privilege, server-side authz, audit logs).
@@ -137,7 +137,7 @@
 source (RSS/API/dataset)
   -> fetch (scheduled worker; conditional GET/ETag; rate limit)
   -> validate (schema/required fields)
-  -> normalize (Sportified model)
+  -> normalize (Sporteefied model)
   -> map external IDs (provider_mappings)
   -> dedupe (canonical URL/hash/entity key)
   -> upsert DB + provenance/last_synced_at

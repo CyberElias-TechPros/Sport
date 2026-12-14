@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import type { ApiErrorResponse } from '@sportified/types';
+import type { ApiErrorResponse } from '@sporteefied/types';
 
 export class HttpError extends Error {
   status: number;

@@ -1,4 +1,4 @@
-# Sportified — Phase 0 Security, Privacy & Moderation Baseline
+# Sporteefied — Phase 0 Security, Privacy & Moderation Baseline
 
 > Status: **Draft (Phase 0)**  
 > Date: 2026-12-13  

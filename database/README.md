@@ -1,6 +1,6 @@
 # Database (PostgreSQL / Supabase)
 
-This folder holds SQL migrations, seeds, and RLS policies for Sportified.
+This folder holds SQL migrations, seeds, and RLS policies for Sporteefied.
 
 ## Principles
 - PostgreSQL is the authoritative data store.

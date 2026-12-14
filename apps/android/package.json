@@ -1,5 +1,5 @@
 {
-  "name": "@sportified/android",
+  "name": "@sporteefied/android",
   "version": "0.1.0",
   "private": true,
   "main": "expo-router/entry",
@@ -13,8 +13,8 @@
     "lint": "node -e \"console.log('no android lint configured yet')\""
   },
   "dependencies": {
-    "@sportified/api-client": "0.1.0",
-    "@sportified/types": "0.1.0",
+    "@sporteefied/api-client": "0.1.0",
+    "@sporteefied/types": "0.1.0",
     "expo": "~52.0.0",
     "expo-constants": "~17.0.0",
     "expo-linking": "~7.0.0",

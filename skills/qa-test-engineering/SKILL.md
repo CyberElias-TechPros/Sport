@@ -8,7 +8,7 @@
 ## Purpose
 Test strategy/automation across unit-integration-contract-E2E-security-UI-device-performance-resilience.
 
-## Sportified application
+## Sporteefied application
 Phase-gated acceptance; provider mocks/fixtures; E2E journeys (read/follow/live/search/post/report/moderate/publish); Android/web responsive tests.
 
 ## Free-tier / $0 constraints
@@ -50,5 +50,5 @@ Phase-gated acceptance; provider mocks/fixtures; E2E journeys (read/follow/live/
 - Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.
 
 ## Source
-- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
+- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
 - Repo list snapshot generated from GitHub search on 2026-12-13.

@@ -8,7 +8,7 @@
 ## Purpose
 RSS/API adapters, normalization, dedupe, scheduling, retries/backoff, provenance, rate-limit compliance.
 
-## Sportified application
+## Sporteefied application
 Ingest 100+ RSS/APIs via adapters -> validate/map/dedupe/upsert/provenance; cron on free infra; provider outages isolated; respect quotas/ToS.
 
 ## Free-tier / $0 constraints
@@ -50,5 +50,5 @@ Ingest 100+ RSS/APIs via adapters -> validate/map/dedupe/upsert/provenance; cron
 - Record decisions in `docs/` (ADR/spec/update) when this skill drives an architectural choice.
 
 ## Source
-- Sportified README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
+- Sporteefied README plan + AI-skills-required map (`docs/plan-understanding.md`, `docs/ai-skills-required.md`).
 - Repo list snapshot generated from GitHub search on 2026-12-13.
