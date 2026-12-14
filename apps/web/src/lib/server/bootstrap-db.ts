@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { FOUNDATION_SQL, AUTH_RLS_SQL, SPORTS_SEED_SQL } from './schema-sql';
+import { FOUNDATION_SQL, AUTH_RLS_SQL, APP_AUTH_SQL, SPORTS_SEED_SQL } from './schema-sql';
 
 type PgClient = {
   query: (sql: string) => Promise<unknown>;
@@ -87,7 +87,15 @@ export async function bootstrapSporteefiedDatabase(): Promise<BootstrapResult> {
 
     // Idempotent SQL (IF NOT EXISTS / ON CONFLICT DO NOTHING / DROP POLICY IF EXISTS).
     await client.query(FOUNDATION_SQL);
-    await client.query(AUTH_RLS_SQL);
+    // Supabase-specific RLS/auth SQL (references auth.users/auth.uid()). Skip gracefully on plain Postgres.
+    try {
+      await client.query(AUTH_RLS_SQL);
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      console.warn(JSON.stringify({ level: 'warn', event: 'db_bootstrap_auth_rls_skipped', message: msg.slice(0, 200) }));
+    }
+    // App-native auth tables (no Supabase dependency).
+    await client.query(APP_AUTH_SQL);
     await client.query(SPORTS_SEED_SQL);
 
     const countResult = (await client.query(

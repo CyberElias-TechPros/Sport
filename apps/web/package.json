@@ -16,8 +16,6 @@
     "@sporteefied/business-logic": "0.1.0",
     "@sporteefied/design-tokens": "0.1.0",
     "@sporteefied/types": "0.1.0",
-    "@supabase/ssr": "^0.12.7",
-    "@supabase/supabase-js": "^2.120.0",
     "next": "^14.2.15",
     "pg": "^8.23.1",
     "react": "^18.3.1",

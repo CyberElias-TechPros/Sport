@@ -1,5 +1,3 @@
-import type { Provider } from '@supabase/supabase-js';
-
 export const SUPPORTED_OAUTH_PROVIDERS = [
   'apple',
   'azure',
@@ -19,7 +17,7 @@ export const SUPPORTED_OAUTH_PROVIDERS = [
   'slack_oidc',
   'spotify',
   'twitch',
-] as const satisfies readonly Provider[];
+] as const;
 
 export type OAuthProvider = (typeof SUPPORTED_OAUTH_PROVIDERS)[number];
 

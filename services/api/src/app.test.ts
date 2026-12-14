@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
 import express from 'express';
-import type { AuthService } from './auth/supabase-auth';
+import type { AuthService } from './auth/auth-service';
 import { createRequireAuth, createRequireRole } from './middleware/require-auth';
 import { errorHandler } from './middleware/error-handler';
 import { createApp } from './app';
@@ -81,7 +81,7 @@ test('GET /api/v1/me rejects missing and malformed bearer tokens', async () => {
   });
 });
 
-test('GET /api/v1/me returns the verified user from Supabase Auth', async () => {
+test('GET /api/v1/me returns the verified user from the auth service', async () => {
   await withServer(
     async (baseUrl) => {
       const res = await fetch(`${baseUrl}/api/v1/me`, {

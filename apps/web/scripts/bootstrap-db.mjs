@@ -496,6 +496,38 @@ using (exists (
 ));
 `;
 
+const APP_AUTH_SQL = `
+-- App-native auth (no Supabase Auth dependency). Additive/idempotent.
+create table if not exists public.app_users (
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique,
+  password_hash text not null,
+  display_name text,
+  is_active boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.app_sessions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.app_users(id) on delete cascade,
+  token_hash text not null unique,
+  expires_at timestamptz not null,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.app_user_roles (
+  user_id uuid not null references public.app_users(id) on delete cascade,
+  role_name text not null,
+  granted_at timestamptz not null default now(),
+  primary key (user_id, role_name)
+);
+
+create index if not exists idx_app_sessions_token_hash on public.app_sessions(token_hash);
+create index if not exists idx_app_sessions_user_id on public.app_sessions(user_id);
+create index if not exists idx_app_sessions_expires_at on public.app_sessions(expires_at);
+`;
+
 const SPORTS_SEED_SQL = `-- Sporteefied initial sports taxonomy seed (extensible; no live-data guarantee per sport)
 insert into sports (slug, name, category) values
   ('football', 'Football', 'team'),
@@ -550,7 +582,12 @@ async function main() {
     await client.connect();
     console.log('[bootstrap-db] Connected. Applying Sporteefied schema/seed...');
     await client.query(FOUNDATION_SQL);
-    await client.query(AUTH_RLS_SQL);
+    try {
+      await client.query(AUTH_RLS_SQL);
+    } catch (e) {
+      console.warn(`[bootstrap-db] Auth/RLS SQL skipped (non-Supabase DB or already applied): ${e.message?.slice(0, 200)}`);
+    }
+    await client.query(APP_AUTH_SQL);
     await client.query(SPORTS_SEED_SQL);
     const res = await client.query(
       'select count(*)::int as count from public.sports where is_active = true',

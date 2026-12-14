@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import cors from 'cors';
 import express from 'express';
-import { createSupabaseAuthService, type AuthService } from './auth/supabase-auth';
+import { createSupabaseAuthService, type AuthService } from './auth/auth-service';
 import { errorHandler, HttpError, notFoundHandler } from './middleware/error-handler';
 import { healthRouter } from './routes/health';
 import { createV1Router } from './routes/v1';

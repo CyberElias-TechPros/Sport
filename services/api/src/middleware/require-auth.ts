@@ -4,7 +4,7 @@ import {
   AuthConfigurationError,
   type AuthService,
   type AuthenticatedUser,
-} from '../auth/supabase-auth';
+} from '../auth/auth-service';
 import { HttpError } from './error-handler';
 
 function requireBearerToken(req: Request): string {

@@ -2,40 +2,50 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { isSupabaseConfigured } from '@/lib/supabase/env';
-import { createSupabaseBrowserClient } from '@/lib/supabase/browser';
+
+type MeResponse = { data: { id: string; email: string; displayName: string | null } | null };
 
 export function AuthStatus() {
-  const configured = isSupabaseConfigured();
   const [email, setEmail] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    if (!configured) return;
-
-    const supabase = createSupabaseBrowserClient();
-    void supabase.auth.getUser().then(({ data }) => setEmail(data.user?.email ?? null));
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      setEmail(session?.user.email ?? null);
-    });
-
-    return () => data.subscription.unsubscribe();
-  }, [configured]);
+    let cancelled = false;
+    void fetch('/api/auth/me', { cache: 'no-store' })
+      .then((r) => r.json() as Promise<MeResponse>)
+      .then((body) => {
+        if (!cancelled) setEmail(body.data?.email ?? null);
+      })
+      .catch(() => {
+        if (!cancelled) setEmail(null);
+      })
+      .finally(() => {
+        if (!cancelled) setLoaded(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   async function signOut() {
-    if (!configured) return;
     setBusy(true);
     setError('');
     try {
-      const { error: signOutError } = await createSupabaseBrowserClient().auth.signOut();
-      if (signOutError) throw signOutError;
+      const res = await fetch('/api/auth/logout', { method: 'POST' });
+      if (!res.ok) throw new Error('logout failed');
       setEmail(null);
+      window.location.assign('/');
     } catch {
       setError('Sign-out did not complete. Try again.');
     } finally {
       setBusy(false);
     }
+  }
+
+  if (!loaded) {
+    return <span className="nav-auth" aria-hidden="true">…</span>;
   }
 
   if (!email) {

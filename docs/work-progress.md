@@ -185,3 +185,10 @@
   4. **Hosted RLS/Auth E2E:** pgTAP/RLS SQL is applied and CI-covered locally; live Auth/RLS behavior against the hosted project still needs a real sign-in/session test after Auth URL config.
   5. **Source-rights gate (P0-05/P0-06):** still blocks provider/news ingestion (P2+ data work) — not a code blocker for P1 scaffold closure.
 - **P2 readiness:** sports catalog is DB-backed on production. Next code work can proceed to P2 domain features (taxonomy/admin, events/fixtures read models, ingestion adapter interface) behind the existing source-rights gate for external providers.
+
+## Supabase removed (2026-12-14 UTC) — user-directed pivot
+- **Direction:** user instructed to abandon Supabase ASAP. Runtime Supabase SDK/Auth dependency removed.
+- **What changed:** web + API sports reads now use direct Postgres (`pg`) via `POSTGRES_URL_NON_POOLING`/`POSTGRES_URL`/`DATABASE_URL` (keeps existing Vercel Postgres envs working). `@supabase/supabase-js` and `@supabase/ssr` removed from app deps. Supabase browser/server client code deleted.
+- **Auth replacement (minimal, self-contained):** DB-backed `app_users`/`app_sessions`/`app_user_roles` tables (bootstrapped idempotently) + signed session cookie (`sporteefied_session`) + web auth API routes (`/api/auth/register|login|logout|me`). Email link/OAuth/password-recovery flows are disabled in UI until an external email/OAuth provider is wired to the new auth backend.
+- **Compatibility:** build/runtime bootstrap keeps Supabase-specific RLS SQL guarded (try/catch) for existing Supabase Postgres; adds app-native auth tables on any Postgres.
+- **Verified:** `npm run typecheck` ✅, `npm run test` ✅ (33 pass / 0 fail across workspaces), `npm run build --workspace @sporteefied/web` ✅, `npm run build --workspace @sporteefied/api` ✅.
