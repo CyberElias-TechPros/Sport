@@ -2,11 +2,49 @@ name: CI
 
 on:
   push:
-    branches: [main, "arena/**"]
+    branches: [main, 'arena/**']
   pull_request:
     branches: [main]
 
 jobs:
+  database-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Disable CLI telemetry in CI
+        run: npm exec -- supabase telemetry disable
+
+      - name: Validate Supabase config
+        run: npm exec -- supabase config validate
+
+      - name: Start isolated local Supabase database and Auth
+        run: >-
+          npm exec -- supabase start
+          --exclude realtime,storage-api,imgproxy,kong,mailpit,postgrest,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
+
+      - name: Apply migrations and seed a clean local database
+        run: npm run db:reset
+
+      - name: Run database authorization tests
+        run: npm exec -- supabase test db
+
+      - name: Stop local Supabase stack
+        if: always()
+        run: npm run db:stop
+
   build-test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -24,6 +62,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Disable CLI telemetry in CI
+        run: npm exec -- supabase telemetry disable
+
+      - name: Validate Supabase config
+        run: npm exec -- supabase config validate
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
       - name: Typecheck
         run: npm run typecheck
 
@@ -35,3 +85,8 @@ jobs:
 
       - name: Build API
         run: npm run build:api
+
+      - name: Build Android bundle
+        run: npm run build:android
+        env:
+          EXPO_OFFLINE: '1'

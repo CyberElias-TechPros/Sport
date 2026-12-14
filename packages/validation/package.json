@@ -11,9 +11,14 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "tsc -p tsconfig.json",
-    "test": "node -e \"console.log('no tests yet: @sporteefied/validation')\""
+    "lint": "eslint src --ext .ts",
+    "test": "node --import tsx --test src/index.test.ts"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
   },
   "devDependencies": {
+    "tsx": "^4.23.16",
     "typescript": "^5.6.3"
   }
 }

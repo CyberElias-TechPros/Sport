@@ -56,7 +56,7 @@
 
 ### Phase 0 artifacts created (drafts, pending review)
 - `docs/phase-0/README.md` — Phase 0 index, defaults, exit gate.
-- `docs/phase-0/prd.md` — PRD (P0-01/P0-02): confirmed decisions, 15 open decisions, roles/permissions, journeys J-01..J-12, web+Android requirements, content/data rules, NFRs, acceptance criteria.
+- `docs/phase-0/prd.md` — PRD (P0-01/P0-02): confirmed decisions, 15 decision items (OD-02/OD-03 later resolved; 13 remain open), roles/permissions, journeys J-01..J-12, web+Android requirements, content/data rules, NFRs, acceptance criteria.
 - `docs/phase-0/source-rights-register.md` — source rights/licence register + provider evaluation matrix (P0-03/P0-05/P0-06). Includes README-known findings (TheSportsDB dev/test-only for publishing; NewsAPI/GNews free-tier production restrictions; OpenLigaDB ODbL candidate; Cricsheet historical). No source approved for production.
 - `docs/phase-0/sports-coverage-matrix.md` — per-sport capability matrix (P0-04) with taxonomy-vs-live-data reality and pilot recommendation.
 - `docs/phase-0/db-api-spec.md` — DB domains/tables/relationships/constraints/RLS + provider mapping/ingestion flow + v1 API contract (P0-07).
@@ -65,15 +65,12 @@
 - `docs/phase-0/deployment-workflow-decision.md` — $0 deployment/workflow decision record (P0-10, proposed default; not production-final).
 - `docs/phase-0/backlog.md` — implementation-ready backlog mapping P0-P8 (0/106) with deps/owners/acceptance/evidence.
 
-### Status
+### Status (current correction)
 - Phase 0 docs drafted: **yes**.
-- Phase 0 approved: **no** (user review pending).
-- Code/scaffolding started: **no** (intentionally blocked by Phase 0 gate).
-- Provider rights verified at source: **no** (register is seeded; verification required).
-- Open decisions resolved: **no**.
-
-### Immediate next action
-User reviews Phase 0 drafts, resolves/defers open decisions, and confirms go/no-go for P1 engineering foundation.
+- P0 approved to proceed to P1: **yes**. The user later resolved OD-02 (guest browse) and OD-03 (email/password, email OTP/magic link, configurable Supabase OAuth); 13 other decisions remain open.
+- Strict source/provider rights gate: **not complete**; no source is production-approved.
+- P1 foundation: **started and locally verified**, with P1 follow-up still in progress below.
+- Open decisions resolved: **OD-02 and OD-03 only**; other product decisions remain intentionally open.
 
 ## P1 Engineering foundation (in progress)
 
@@ -84,36 +81,36 @@ User reviews Phase 0 drafts, resolves/defers open decisions, and confirms go/no-
 - [x] P1-01 Repo exists (GitHub) + working branch confirmed.
 - [x] P1-02 Monorepo scaffolded (npm workspaces): `apps/web`, `apps/android`, `services/api|ingestion|notifications|moderation`, `packages/types|validation|api-client|business-logic|design-tokens|config`, `database/*`, `infrastructure/*`.
 - [x] P1-03 TypeScript strict base config (`tsconfig.base.json`) + per-workspace tsconfigs.
-- [x] P1-04 Prettier config + editorconfig; Next.js lint/typecheck passes in web build.
-- [x] P1-05 Test foundation (`node:test` + `tsx`): `@sporteefied/types` (1 test) and `@sporteefied/api` (4 tests) passing.
+- [x] P1-04 Prettier config + editorconfig; P1 follow-up adds Next ESLint config and a code-format check to CI (Android/API lint remains incomplete).
+- [x] P1-05 Test foundation (`node:test` + `tsx`): API (8), types (1), web Auth config/redirect (4), and Android OAuth config (2) tests pass; broader app integration coverage remains open.
 - [x] P1-10 API foundation: Express API with `/health`, `/api/v1`, `/api/v1/sports` (seed), `/api/v1/news`, `/api/v1/events`, structured error handler (safe 404/500 JSON shape).
 - [x] P1-11 Basic structured logging/error handling in API (JSON logs, safe error responses).
 - [x] CI workflow added: `.github/workflows/ci.yml` (install, typecheck, test, build web, build api).
 - [x] Web app shell: Next.js 14 + React + TS, dark Sporteefied landing page, builds successfully.
 - [x] Android app shell: Expo Router scaffold with home + sports screen (API fetch with fallback).
-- [x] Database starter: `database/migrations/0001_foundation.sql` + `database/seeds/0001_sports_seed.sql` + README.
+- [x] Database starter was moved into Supabase CLI canonical paths: `supabase/migrations/` and `supabase/seeds/`; follow-up adds auth/RLS migration and CLI config.
 - [x] Dev docs: `docs/developing.md`.
 
 ### Verified locally
 - `npm run test --workspace @sporteefied/types` ✅ (1 pass)
-- `npm run test --workspace @sporteefied/api` ✅ (4 pass)
+- `npm run test --workspace @sporteefied/api` ✅ (8 pass in the latest P1 continuation run)
 - `npm run typecheck` ✅ (packages + api)
 - `npm run build:web` ✅ (Next.js production build)
 - `npm run build:api` ✅ (tsup bundle)
 - API smoke: `/health` and `/api/v1/sports` respond ✅
 
 ### Remaining P1 (needs config/credentials/platform setup)
-- [ ] P1-06 Database environment (create/configure Supabase project; set env vars)
-- [ ] P1-07 Migration workflow (wire Supabase CLI/migration apply+rollback checks)
-- [ ] P1-08 Authentication (Supabase Auth integration; web+Android shared session)
-- [ ] P1-09 Role/permission model (DB RLS + server-side RBAC enforcement)
-- [ ] P1-12 Deployment environments (Vercel web deploy + API deploy target + staging/prod secrets)
+- [ ] P1-06 Verify app connectivity and migration against the user's hosted Supabase project.
+- [ ] P1-07 Run local/remote migration and RLS checks (Supabase CLI workflow is now authored; Docker/project authorization required).
+- [ ] P1-08 Repository sign-in, registration, recovery, and sign-out flows have been implemented per OD-02/OD-03; verify email delivery, callbacks, and OAuth against the authorized Supabase project.
+- [ ] P1-09 Apply and integration-test the RLS/RBAC migration; first-admin assignment stays manual/owner-only.
+- [ ] P1-12 Verify the user's hosted Vercel project, environment variables, and Supabase-backed deployment end-to-end.
 
 ### Notes
 - No secrets committed. `.env.example` files provided.
-- Android dependencies not installed in this pass (Expo install is heavy); scaffold is in place.
+- At the original scaffold, Expo dependencies were not installed. P1 follow-up installed Supabase/Expo SecureStore dependencies; Android typecheck and offline JS bundle export pass, while native device/emulator installation and runtime Auth remain unverified.
 - Existing npm audit warnings are from upstream deps (Next 14/eslint 8 ecosystem); schedule dependency/security review.
-- Next step: P1-06/P1-07 (Supabase project + migrations), then P1-08/P1-09 (auth/RBAC), then P1-12 (deploy).
+- P1 remains open until the external environment, auth decisions, migrations, and database/deployment acceptance checks are verified; see the latest P1 continuation section below.
 
 ## Rename (project-wide)
 - **Date:** 2026-12-13 (UTC)
@@ -126,3 +123,44 @@ User reviews Phase 0 drafts, resolves/defers open decisions, and confirms go/no-
 - **Date:** 2026-12-13 (UTC)
 - Added `docs/phase-0/ui-screens-and-stitch-prompt.md` with a shared design foundation, detailed web page inventory (public, account, admin, legal/system), Android screens, shared states/modals, design explanations, and full + short Google Stitch prompts.
 - Conditional/role-gated screens are labeled by purpose; actual production scope remains subject to unresolved Phase 0 decisions and available licensed data.
+
+
+## P1 continuation — Supabase, Auth/RLS, deployment foundation (in progress)
+- **Date:** 2026-12-13 (UTC)
+- **Scope:** Implement repository-side P1 work without accessing the user's separate hosted Vercel/Supabase account or handling secrets.
+- Moved executable SQL into Supabase CLI canonical paths: `supabase/migrations/20261213000000_foundation.sql`, `supabase/migrations/20261213000100_auth_rls_baseline.sql`, and local seed `supabase/seeds/0001_sports_seed.sql`. Added `supabase/config.toml` and root database CLI scripts.
+- Added Auth profile/role bootstrap trigger, public-content/profile RLS baseline, least-privilege grants, role-check function, and updated-at triggers. OD-02/OD-03 are resolved: public guest browsing is allowed; optional account flows use email/password, email OTP/magic link, and configurable OAuth. Local email signup is enabled with confirmation.
+- Added web and Android registration/sign-in, email link plus 6-digit OTP, password recovery/update, OAuth for each configured Supabase provider, callback handling, and sign-out UI. Phone/SMS is excluded while no $0-compliant SMS delivery provider is verified.
+- Added Next.js Supabase SSR browser/server clients and session-refresh middleware; Android Supabase client persists sessions with Expo SecureStore. Both accept Supabase publishable key names and legacy anon-key aliases.
+- Added Express bearer-token verification and role middleware, a protected `/api/v1/me` route, and unit tests for auth/authorization status paths. No service-role key is used.
+- Replaced browser calls to `NEXT_PUBLIC_API_BASE_URL`/localhost with same-origin `/api/health` and `/api/v1/sports` routes. The Next.js BFF optionally proxies to the Express API using server-only `SPORT_API_INTERNAL_URL`; it falls back to clearly labeled sample sports data.
+- Added Next ESLint config, Prettier code-only check, Supabase config validation, and offline Android bundle build to CI. Android lint remains a placeholder; the bundle build is not a signed APK/AAB or device/emulator test.
+- **Verified after clean `npm ci`:** `npm run lint` ✅ (web ESLint; Android/API lint placeholders); `npm run format:check` ✅; `npm run typecheck` ✅ across workspaces; `npm run test` ✅ (API 8, types 1, web 4, Android 2); `npm run build:web` ✅; `npm run build:api` ✅; `EXPO_OFFLINE=1 npm run build:android` ✅ (Android JS bundle export); `supabase config validate` ✅ without warnings; all migration/seed SQL files parsed by a PostgreSQL grammar parser ✅.
+- **Local web smoke:** `/`, `/auth`, `/auth/reset-password`, `/api/health`, and `/api/v1/sports` returned 200; `/auth/callback` returned expected 307 without Supabase credentials. Live preview is available on the running web process.
+- **Dependency audit:** after using query-string 9.5.1 for the Expo Router missing module, clean `npm ci` reports 47 advisories (37 moderate, 8 high, 2 critical); `npm audit --omit=dev` reports 42 (34 moderate, 6 high, 2 critical). Next.js 14 / Expo 52 and transitive issues still need deliberate framework/security review before production; no breaking framework upgrade was applied.
+- **Not verified:** local Supabase execution (`docker` is not installed in this sandbox), hosted migration application, real Auth/email/OAuth/RLS integration against the user's project, or Vercel deployment/env behavior. The user selected repository-only work for now; no hosted changes or secrets were requested or made.
+- **P1 is still not complete:** run the CLI against the intended project, test RLS and all Auth callback methods in a real database/project, and verify deployment from the user's account. Provider ingestion remains blocked pending source-rights verification.
+
+## Stitch design slice — web + Android
+- **Date:** 2026-12-13 (UTC)
+- Restored the 85-file Stitch reference set from `origin/main:sporteefied/` into the worktree and created `docs/phase-0/stitch-implementation-map.md`, mapping the web and Android screens to routes and marking future dependencies.
+- Implemented the dark, responsive web shell and first visual slice: home dashboard, live hub filters, searchable sports catalog and sport detail, news/source-rights empty state, community availability page, and sports-only global search. Added mobile-aware navigation, accessible focus states, shared status cards, and site footer.
+- Implemented Android home, bottom navigation, live filters, news and community availability states, sports discovery/search and sport detail. These are local UI scaffolds; no new external feeds or providers were enabled.
+- Illustrative Stitch scores, stories, publisher names, community counts, and freshness values were intentionally not copied as real content. Provider-dependent screens state when data is unavailable; communities remain closed pending rules/moderation.
+- **Verified:** `npm run format:check`, `npm run typecheck`, `npm run lint` (web ESLint; Android/API lint placeholders), `npm test`, `npm run build:web`, `npm run build:api`, and offline Android JavaScript bundle export all pass. Web routes `/`, `/news`, `/live`, `/sports`, `/communities`, `/search?q=football`, and `/api/v1/sports` returned HTTP 200 from the existing dev server.
+- **Not verified:** visual inspection in a physical device/browser automation, native Android install, licensed data integration, or hosted configuration. P1 exit gate remains open; no P2 work started.
+
+## Stitch event-navigation continuation — UI only
+- Added shared web event-board views for `/live`, `/scores`, and `/fixtures`, sport filters, and `/events/[id]` detail states for timeline, stats, and lineups. The Android app now mirrors the event-view tabs, provides `/scores`, `/fixtures`, and an `/events/[id]` detail shell, with the Live tab remaining selected across those routes.
+- Updated `docs/phase-0/stitch-implementation-map.md` to mark `w_05`, `w_06`, `w_07`, and `a_08` as implemented UI scaffolds.
+- No event API, provider, score data, schedule data, or ingestion work was added; all event data stays explicitly unavailable. P2 remains unstarted while P1's exit gate is open.
+- **Verified:** web production build; Android offline JS bundle export; workspace typecheck, tests, web lint, Prettier check, and `git diff --check`. `/`, `/live`, `/scores`, `/fixtures`, `/events/sample-event`, `/sports/football`, and `/api/v1/sports` each returned HTTP 200 from the restarted dev preview. The Android export is not an APK/AAB or device test.
+
+## P1 repository hardening continuation — validation, API client, and RLS tests
+- Replaced validation/API-client/business-logic/design-token placeholders with shared runtime validation schemas, a typed fetch client, unified sports-directory filtering, and the documented Sporteefied palette/type scale. Web and Android sports/search screens now use the shared client/helper; mobile `DataState` reads shared design tokens.
+- Configured ESLint for Android, API, and the shared TypeScript packages. API handling now uses the shared bearer parser, bounded JSON input, explicit origin allowlisting, generated request IDs, low-PII structured request/error logs, and generic malformed/oversize/internal error responses.
+- Clearly labels the current hard-coded API sports list as `source: sample` and preserves that provenance through the web BFF. Events and news remain empty/unavailable; no sports provider, schedules, scores, or external content were added.
+- Reviewed the Auth/RLS migration and tightened the event-participant visibility predicate so child rows explicitly follow active parent event/competition visibility. Added `supabase/tests/rls_baseline.test.sql` with 17 pgTAP checks for guest visibility, draft/private data, inactive events, profile isolation, registered-role bootstrap, private-by-default future table/sequence/function privileges, and self-escalation denial. Future public-schema objects created by the migration role remain inaccessible to anon/authenticated until explicitly granted; standard function execution defaults are retained for the non-API `extensions` schema so pgTAP can run under test roles.
+- Added a separate GitHub Actions job to start an isolated local Supabase stack, reset/apply migrations and seed, run the RLS tests, and stop the stack. `npm run db:test` is documented for local use.
+- **Verified locally:** `npm run format:check`, `npm run lint`, `npm run typecheck`, and `npm test` pass. Counts: API 12, API client 7, validation 5, web 4, Android 2, business logic 1, design tokens 1, types 1 (33 total). `npm run build:web`, `npm run build:api`, and `EXPO_OFFLINE=1 npm run build:android` pass; the built API artifact starts under Node and serves `/health` and `/api/v1/sports` with sample provenance (missing `/api/v1/me` token returns 401). Supabase config validates and all migration/seed/pgTAP SQL files parse. After clearing a stale Next dev cache and restarting the preview, `/`, `/live`, `/scores`, `/fixtures`, `/events/sample-event`, `/sports`, `/sports/football`, `/search?q=football`, `/api/health`, and `/api/v1/sports` returned HTTP 200; the web API response explicitly identifies the sports list as sample data.
+- **Not verified:** Docker is unavailable in this sandbox, so local Supabase migration application/pgTAP has not run. GitHub Actions has not yet executed the new database job. A read-only connected-project inventory found no Sporteefied-matching Supabase or Vercel project; no external resource was modified. Hosted Auth/email/OAuth/RLS and deployment remain unverified, so P1 stays open and P2 stays unstarted.

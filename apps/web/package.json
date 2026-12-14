@@ -9,12 +9,15 @@
     "start": "next start -H 0.0.0.0 -p 3000",
     "lint": "next lint",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node -e \"console.log('no web tests yet')\""
+    "test": "node --import tsx --test src/lib/auth/config.test.ts"
   },
   "dependencies": {
     "@sporteefied/api-client": "0.1.0",
+    "@sporteefied/business-logic": "0.1.0",
     "@sporteefied/design-tokens": "0.1.0",
     "@sporteefied/types": "0.1.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
     "next": "^14.2.15",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
@@ -25,6 +28,7 @@
     "@types/react-dom": "^18.3.1",
     "eslint": "^8.57.1",
     "eslint-config-next": "^14.2.15",
+    "tsx": "^4.23.16",
     "typescript": "^5.6.3"
   }
 }

@@ -9,24 +9,34 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node -e \"console.log('no android tests yet')\"",
-    "lint": "node -e \"console.log('no android lint configured yet')\""
+    "test": "node --import tsx --test lib/auth-config.test.ts",
+    "lint": "eslint app components lib --ext .ts,.tsx",
+    "build": "expo export --platform android"
   },
   "dependencies": {
     "@sporteefied/api-client": "0.1.0",
+    "@sporteefied/business-logic": "0.1.0",
+    "@sporteefied/design-tokens": "0.1.0",
     "@sporteefied/types": "0.1.0",
+    "@supabase/supabase-js": "^2.120.0",
     "expo": "~52.0.0",
     "expo-constants": "~17.0.0",
     "expo-linking": "~7.0.0",
     "expo-router": "~4.0.0",
+    "expo-secure-store": "~14.2.4",
     "expo-status-bar": "~2.0.0",
+    "expo-web-browser": "~14.0.2",
+    "query-string": "^9.5.1",
     "react": "18.3.1",
     "react-native": "0.76.3",
     "react-native-safe-area-context": "4.12.0",
-    "react-native-screens": "~4.1.0"
+    "react-native-screens": "~4.1.0",
+    "react-native-url-polyfill": "^4.0.0"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "@types/react": "^18.3.11",
+    "tsx": "^4.23.16",
     "typescript": "^5.6.3"
   }
 }

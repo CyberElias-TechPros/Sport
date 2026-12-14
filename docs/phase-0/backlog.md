@@ -1,12 +1,13 @@
 # Sporteefied — Phase 0 Implementation-Ready Backlog
 
-> Status: **Draft (Phase 0)**  
+> Status: **P0 baseline approved for P1; source-rights and selected product gates remain open**
 > Date: 2026-12-13  
 > Source: README roadmap (0/106 baseline) + Phase 0 specs in `docs/phase-0/`  
 > Rule: No task is complete without evidence (implementation + acceptance + tests + docs + verification + commit).
 
 ## Status legend
 - `TODO` not started
+- `PARTIAL` implementation/artifact exists but one or more acceptance checks remain
 - `IN_PROGRESS` actively being worked
 - `BLOCKED` waiting on dependency/decision
 - `DONE` complete with evidence
@@ -21,35 +22,37 @@
 
 | ID | Task | Owner role | Depends on | Acceptance criteria | Status | Evidence |
 |---|---|---|---|---|---|---|
-| P0-01 | Establish detailed product requirements | Product + Tech Lead | README | PRD approved with scope/users/permissions/exclusions/acceptance; open decisions listed | TODO (draft created) | `docs/phase-0/prd.md` |
-| P0-02 | Define initial user journeys | Product + UX | P0-01 | Journey map covers J-01..J-12 with success/failure states | TODO (draft in PRD) | `docs/phase-0/prd.md` |
-| P0-03 | Define content classes and publishing rights | Legal/Policy + Product | P0-01 | External/editorial/UGC classes defined; snippet+link rule documented | TODO (draft) | `docs/phase-0/source-rights-register.md` |
-| P0-04 | Build sports coverage matrix | Product + Sports Domain | P0-01 | Per-sport capability plan with pilot/deferred/blocked status | TODO (draft created) | `docs/phase-0/sports-coverage-matrix.md` |
-| P0-05 | Evaluate sports API providers | Backend + Legal/Policy | P0-03 | Provider matrix with ToS/rate/coverage/rights/decision/fallback | TODO (draft) | `docs/phase-0/source-rights-register.md` |
-| P0-06 | Evaluate news/media sources | Backend + Legal/Policy | P0-03 | Feed/source register with allowed fields/attribution/caching terms | TODO (draft) | `docs/phase-0/source-rights-register.md` |
-| P0-07 | Define database entities | Backend + DB | P0-01,P0-04 | ERD/tables/constraints/mapping strategy approved | TODO (draft) | `docs/phase-0/db-api-spec.md` |
-| P0-08 | Define web and Android screen maps | UX + Product | P0-01,P0-02 | Screen inventory + flows + states for web/Android | TODO (draft) | `docs/phase-0/ui-ux-spec.md` |
-| P0-09 | Define security and moderation baseline | Security + Trust/Safety | P0-01 | Threat model, RBAC, RLS, privacy, moderation workflow documented | TODO (draft) | `docs/phase-0/security-moderation-baseline.md` |
-| P0-10 | Select deployment and development workflow | DevOps + Tech Lead | P0-01 | $0-compatible stack/env/CI/secret/deploy decision recorded | TODO (draft) | `docs/phase-0/deployment-workflow-decision.md` |
+| P0-01 | Establish detailed product requirements | Product + Tech Lead | README | PRD approved with scope/users/permissions/exclusions/acceptance; open decisions listed | PARTIAL (OD-02/OD-03 decided; OD-01, OD-04..OD-15 remain open) | `docs/phase-0/prd.md`; user approved P1 and selected guest browsing plus all $0-feasible Auth methods |
+| P0-02 | Define initial user journeys | Product + UX | P0-01 | Journey map covers J-01..J-12 with success/failure states | DONE | Journeys recorded in `docs/phase-0/prd.md` |
+| P0-03 | Define content classes and publishing rights | Legal/Policy + Product | P0-01 | External/editorial/UGC classes defined; snippet+link rule documented | DONE (policy documented; provider-specific rights checks are separate) | `docs/phase-0/source-rights-register.md` |
+| P0-04 | Build sports coverage matrix | Product + Sports Domain | P0-01 | Per-sport capability plan with pilot/deferred/blocked status | DONE | `docs/phase-0/sports-coverage-matrix.md` |
+| P0-05 | Evaluate sports API providers | Backend + Legal/Policy | P0-03 | Provider matrix with ToS/rate/coverage/rights/decision/fallback | BLOCKED (candidate notes exist; production rights not verified at source) | `docs/phase-0/source-rights-register.md` |
+| P0-06 | Evaluate news/media sources | Backend + Legal/Policy | P0-03 | Feed/source register with allowed fields/attribution/caching terms | BLOCKED (candidate notes exist; production rights not verified at source) | `docs/phase-0/source-rights-register.md` |
+| P0-07 | Define database entities | Backend + DB | P0-01,P0-04 | ERD/tables/constraints/mapping strategy approved | PARTIAL (spec drafted and used for scaffold; separate spec sign-off still needed) | `docs/phase-0/db-api-spec.md` |
+| P0-08 | Define web and Android screen maps | UX + Product | P0-01,P0-02 | Screen inventory + flows + states for web/Android | DONE | `docs/phase-0/ui-ux-spec.md`; `docs/phase-0/ui-screens-and-stitch-prompt.md` |
+| P0-09 | Define security and moderation baseline | Security + Trust/Safety | P0-01 | Threat model, RBAC, RLS, privacy, moderation workflow documented | DONE (baseline documented; RLS verification remains P1) | `docs/phase-0/security-moderation-baseline.md` |
+| P0-10 | Select deployment and development workflow | DevOps + Tech Lead | P0-01 | $0-compatible stack/env/CI/secret/deploy decision recorded | PARTIAL (Vercel + Supabase direction recorded/reported; environment verification remains P1) | `docs/phase-0/deployment-workflow-decision.md`; user-reported hosted setup |
 
-**P0 exit gate:** No critical architecture/integration decision depends on unverified API/licence/assumption/deployment constraint. User confirms PRD/open decisions.
+**P0 gate:** The user approved proceeding to P1 while keeping undecided product questions open. This is not approval to enable an unverified data/news provider. Provider-specific ingestion remains blocked until source rights are verified; unrelated open product decisions may be explicitly deferred.
 
 ## P1 — Engineering foundation (12)
 
 | ID | Task | Owner role | Depends on | Acceptance criteria | Status | Evidence |
 |---|---|---|---|---|---|---|
-| P1-01 | Create Git repository | DevOps | P0-10 | Repo/branch protections/README present | PARTIAL (repo exists) | GitHub repo exists; protections TBD |
-| P1-02 | Set up monorepo | Tech Lead | P1-01 | apps/services/packages/database structure builds | TODO |  |
-| P1-03 | Configure TypeScript | Frontend/Backend | P1-02 | Strict TS config across workspaces | TODO |  |
-| P1-04 | Set up linting/formatting | Tech Lead | P1-02 | ESLint/Prettier (or equivalent) pass in CI | TODO |  |
-| P1-05 | Set up automated tests | QA + Eng | P1-02 | Test runners for web/api/mobile/packages run | TODO |  |
-| P1-06 | Create database environment | Backend/DevOps | P0-10 | Supabase/Postgres dev project accessible | TODO |  |
-| P1-07 | Establish migration workflow | Backend | P1-06 | Migrations apply/rollback-safe where supported; CI check | TODO |  |
-| P1-08 | Implement authentication | Backend | P1-06,P1-10 | Register/sign-in/recovery/sign-out work | TODO |  |
-| P1-09 | Implement role/permission model | Backend | P1-07,P1-08 | RBAC enforced server-side; tests pass | TODO |  |
-| P1-10 | Create API foundation | Backend | P1-02,P1-03 | Versioned `/api/v1` health endpoint + error model | TODO |  |
-| P1-11 | Establish logging/error handling | Ops/Backend | P1-10 | Structured logs + Sentry/error capture | TODO |  |
-| P1-12 | Configure deployment environments | DevOps | P1-02,P1-06 | Dev/staging deploy; secrets configured | TODO |  |
+| P1-01 | Create Git repository | DevOps | P0-10 | Repo/branch protections/README present | PARTIAL | Repo/branch exists; branch protections not verified |
+| P1-02 | Set up monorepo | Tech Lead | P1-01 | apps/services/packages/database structure builds | DONE | npm workspaces; CI/build evidence in `docs/work-progress.md` |
+| P1-03 | Configure TypeScript | Frontend/Backend | P1-02 | Strict TS config across workspaces | DONE | `tsconfig.base.json`; `npm run typecheck` |
+| P1-04 | Set up linting/formatting | Tech Lead | P1-02 | ESLint/Prettier (or equivalent) pass in CI | PARTIAL | Android, API, web, and shared-package ESLint plus Prettier pass locally; updated CI workflow has not yet run on GitHub |
+| P1-05 | Set up automated tests | QA + Eng | P1-02 | Test runners for web/api/mobile/packages run | PARTIAL | Local suite passes 33 tests across API (12), API client (7), validation (5), web (4), Android (2), business logic (1), design tokens (1), and types (1); hosted Auth/RLS E2E remains outstanding |
+| P1-06 | Create database environment | Backend/DevOps | P0-10 | Supabase/Postgres dev project accessible | PARTIAL | Read-only connected-project inventory found no project matching Sporteefied; no external resource was changed and the intended project remains unconfirmed |
+| P1-07 | Establish migration workflow | Backend | P1-06 | Migrations apply/rollback-safe where supported; CI check | PARTIAL | Supabase CLI config/scripts and CI local-stack migration/RLS job added; this sandbox lacks Docker and GitHub has not run the job yet |
+| P1-08 | Implement authentication | Backend | P1-06,P1-10 | Register/sign-in/recovery/sign-out work | PARTIAL | Web + Android now implement password, email OTP/magic link, recovery, sign-out, and configurable Supabase OAuth; real-project Auth/email/OAuth callback tests remain blocked |
+| P1-09 | Implement role/permission model | Backend | P1-07,P1-08 | RBAC enforced server-side; tests pass | PARTIAL | RLS/role helper migration with private-by-default future object privileges, API role middleware tests, and 17 pgTAP RLS assertions added; database suite still awaits Docker/CI and the intended hosted project |
+| P1-10 | Create API foundation | Backend | P1-02,P1-03 | Versioned `/api/v1` health endpoint + error model | DONE | `services/api/`; bearer/role, CORS, JSON size/parse, request-ID, and safe-error tests pass |
+| P1-11 | Establish logging/error handling | Ops/Backend | P1-10 | Structured logs + Sentry/error capture | PARTIAL | Request/error JSON logs include generated request IDs and avoid tokens, bodies, and exception messages; hosted error capture is not configured |
+| P1-12 | Configure deployment environments | DevOps | P1-02,P1-06 | Dev/staging deploy; secrets configured | PARTIAL | Read-only Vercel inventory found no project matching Sporteefied; deployment variables and end-to-end Supabase-backed behavior remain unverified |
+
+**P1 exit gate:** still open. The pgTAP suite and isolated Supabase CI job are authored but have not run from this sandbox; Docker is unavailable. Confirm the intended Sporteefied project, apply/verify migrations, run RLS integration tests, configure and test Auth email/OAuth callbacks, and verify the hosted deployment/auth flow. Do not report P1 complete or start P2 until these pass.
 
 ## P2 — Sports data infrastructure (12)
 

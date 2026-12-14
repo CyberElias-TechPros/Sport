@@ -3,13 +3,15 @@
 import { useEffect, useState } from 'react';
 
 type Health = { status: string; service: string; version: string; timestamp: string };
-type SportsResponse = { data: Array<{ slug: string; name: string; category: string }> };
-
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:4000';
+type SportsResponse = {
+  data: Array<{ slug: string; name: string; category: string }>;
+  source?: 'express-api' | 'sample';
+};
 
 export function ApiStatus() {
   const [health, setHealth] = useState<Health | null>(null);
   const [sportsCount, setSportsCount] = useState<number | null>(null);
+  const [source, setSource] = useState<SportsResponse['source']>();
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -17,8 +19,8 @@ export function ApiStatus() {
     async function load() {
       try {
         const [healthRes, sportsRes] = await Promise.all([
-          fetch(`${API_BASE}/health`),
-          fetch(`${API_BASE}/api/v1/sports`),
+          fetch('/api/health'),
+          fetch('/api/v1/sports'),
         ]);
         if (!healthRes.ok) throw new Error(`Health HTTP ${healthRes.status}`);
         if (!sportsRes.ok) throw new Error(`Sports HTTP ${sportsRes.status}`);
@@ -27,12 +29,13 @@ export function ApiStatus() {
         if (!cancelled) {
           setHealth(healthBody);
           setSportsCount(sportsBody.data.length);
+          setSource(sportsBody.source ?? 'express-api');
         }
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e.message : 'API unavailable');
       }
     }
-    load();
+    void load();
     return () => {
       cancelled = true;
     };
@@ -40,19 +43,18 @@ export function ApiStatus() {
 
   return (
     <div className="status-bar" style={{ marginTop: 16 }}>
-      <strong>API connection:</strong>{' '}
+      <strong>Web API status:</strong>{' '}
       {health ? (
         <>
           <span className="status-ok">{health.status}</span> — {health.service} v{health.version} ·{' '}
-          {sportsCount ?? 0} sports loaded from {API_BASE}
+          {sportsCount ?? 0} sports loaded ({source === 'sample' ? 'sample data' : 'API scaffold'})
         </>
       ) : error ? (
         <>
-          <span style={{ color: '#ffb454', fontWeight: 700 }}>not connected</span> — {error}. Start
-          the API (`npm run dev:api`) to see live data.
+          <span style={{ color: '#ffb454', fontWeight: 700 }}>not connected</span> — {error}
         </>
       ) : (
-        <span style={{ color: '#a7b3c2' }}>checking {API_BASE}…</span>
+        <span style={{ color: '#a7b3c2' }}>checking the same-origin API…</span>
       )}
     </div>
   );

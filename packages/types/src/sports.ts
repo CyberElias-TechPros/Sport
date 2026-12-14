@@ -62,7 +62,8 @@ export interface Player {
   isActive: boolean;
 }
 
-export type EventStatus = 'scheduled' | 'live' | 'completed' | 'postponed' | 'cancelled' | 'delayed';
+export type EventStatus =
+  'scheduled' | 'live' | 'completed' | 'postponed' | 'cancelled' | 'delayed';
 
 export interface EventParticipant {
   id: UUID;

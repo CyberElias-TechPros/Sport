@@ -73,10 +73,10 @@ App shell/nav, search bar, sport filter chips, league/competition selector, feat
 ### B. Auth / account
 | # | Page | Purpose | Key UI sections / components | Design explanation |
 |---|---|---|---|---|
-| W-23 | Sign in (`/auth/sign-in`) | Account access | Email/password form, OAuth options (if enabled), forgot password, sign up link | Clean, minimal, secure. Rate-limit/error messaging. |
-| W-24 | Sign up (`/auth/sign-up`) | Registration | Account form, terms/privacy consent, verification note | Minimal fields; clear privacy/terms links. |
-| W-25 | Forgot/reset password (`/auth/reset-password`) | Recovery | Email input, reset confirmation, new password form | Calm, clear states. |
-| W-26 | Email verification / callback (`/auth/callback`) | Auth completion | Success/failure state, continue CTA | Handles magic-link/OAuth callback. |
+| W-23 | Sign in (`/auth`) | Account access | Email/password, email OTP/magic link, configured OAuth providers, forgot-password action, guest link | Guest browsing is approved; concise, accessible error and rate-limit states. |
+| W-24 | Sign up (`/auth`, create-account state) | Optional registration | Email/password, confirmation note, privacy/terms links | Self-service registration for protected features; do not block public reading. |
+| W-25 | Forgot/reset password (`/auth` recovery state; `/auth/reset-password`) | Recovery | Recovery email, reset confirmation, new password form | Calm, clear states; link errors and expired-token recovery. |
+| W-26 | Email verification / callback (`/auth/callback`) | Auth completion | Success/failure state, continue CTA | Handles email OTP/magic-link and configured OAuth callbacks. |
 | W-27 | Onboarding (`/onboarding`) | Personalize interests | Stepper: pick favorite sports/teams/competitions, follow suggestions, notification opt-in (optional) | Skippable but encouraged. Big tappable chips/cards. |
 
 ### C. User / settings
@@ -201,7 +201,7 @@ WEB SCREENS (responsive desktop and mobile web; name each frame with route):
 - W-19 `/search`: global search with All/News/Teams/Players/Competitions/Communities tabs, filters and no-results state.
 - W-20 `/videos`: only rights-cleared embeds or outbound highlight links, visibly labeled by source/rights; no pirated streaming UI.
 - W-21 `/notifications`: unread/read notification center; W-22 `/saved`: saved stories/events/posts library.
-- W-23 `/auth/sign-in`; W-24 `/auth/sign-up`; W-25 forgot/reset password; W-26 email verification/OAuth callback success and failure; W-27 onboarding stepper to follow sports/teams/competitions, skippable.
+- W-23/W-24 `/auth` sign-in and create-account states offer password, email OTP/magic link, configured OAuth, and guest browsing; W-25 `/auth` recovery plus `/auth/reset-password`; W-26 email/OAuth callback success and failure; W-27 onboarding stepper to follow sports/teams/competitions, skippable.
 - W-28 `/profile/[handle]`: public profile; W-29 `/settings`: account and preferences; W-30 notification settings; W-31 privacy/data controls including export/delete request.
 - W-32 `/admin`: role-gated admin overview with editorial, moderation, ingestion and rights alerts.
 - W-33 `/admin/articles`: article list; W-34 `/admin/articles/[id]`: editorial editor with draft/review/publish states, attribution fields and preview; W-35 `/admin/media`: asset library with rights metadata.

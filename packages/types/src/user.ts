@@ -1,13 +1,7 @@
 import type { ISODateTimeString, UUID } from './common';
 
 export type UserRole =
-  | 'visitor'
-  | 'registered'
-  | 'contributor'
-  | 'editor'
-  | 'moderator'
-  | 'admin'
-  | 'system_service';
+  'visitor' | 'registered' | 'contributor' | 'editor' | 'moderator' | 'admin' | 'system_service';
 
 export interface UserProfile {
   id: UUID;
