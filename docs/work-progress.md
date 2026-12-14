@@ -192,3 +192,8 @@
 - **Auth replacement (minimal, self-contained):** DB-backed `app_users`/`app_sessions`/`app_user_roles` tables (bootstrapped idempotently) + signed session cookie (`sporteefied_session`) + web auth API routes (`/api/auth/register|login|logout|me`). Email link/OAuth/password-recovery flows are disabled in UI until an external email/OAuth provider is wired to the new auth backend.
 - **Compatibility:** build/runtime bootstrap keeps Supabase-specific RLS SQL guarded (try/catch) for existing Supabase Postgres; adds app-native auth tables on any Postgres.
 - **Verified:** `npm run typecheck` ✅, `npm run test` ✅ (33 pass / 0 fail across workspaces), `npm run build --workspace @sporteefied/web` ✅, `npm run build --workspace @sporteefied/api` ✅.
+
+## P2 starter (2026-12-14 UTC)
+- **DB-backed read endpoints added (no Supabase):** `GET /api/v1/competitions` and `GET /api/v1/events` in both the API service and Next.js web BFF (direct Postgres). Events support `sport`/`status`/`limit` filters. Returns empty data (not fake scores) when no rows exist.
+- **Verified:** typecheck (web+api), tests (33 pass / 0 fail).
+- **Still blocked by source-rights gate (P0-05/P0-06):** real provider ingestion/sync, live scores/schedules from external providers. Schema/models and read APIs are ready for seeded/internal data.

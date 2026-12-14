@@ -75,6 +75,7 @@ export function verifyPassword(password: string, stored: string): boolean {
   const parts = stored.split(':');
   if (parts.length !== 3 || parts[0] !== 'scrypt') return false;
   const [, salt, expected] = parts;
+  if (!salt || !expected) return false;
   const derived = scryptSync(password, salt, 64).toString('hex');
   const a = Buffer.from(derived, 'hex');
   const b = Buffer.from(expected, 'hex');

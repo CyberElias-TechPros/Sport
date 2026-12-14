@@ -136,9 +136,68 @@ export function createV1Router(authService: AuthService = createSupabaseAuthServ
     res.json({ data: [], nextCursor: null });
   });
 
-  v1Router.get('/events', (_req, res) => {
-    // P2-12: replace with DB-backed events.
-    res.json({ data: [], nextCursor: null });
+  v1Router.get('/competitions', async (_req, res, next) => {
+    try {
+      const db = await getPool(process.env);
+      if (!db) {
+        res.json({ data: [], nextCursor: null, source: 'sample' });
+        return;
+      }
+      const result = await db.query(
+        `select c.id, c.slug, c.name, c.country_code, c.level, c.is_active,
+                s.slug as sport_slug, s.name as sport_name
+         from public.competitions c
+         join public.sports s on s.id = c.sport_id
+         where c.is_active = true
+         order by s.name asc, c.name asc`
+      );
+      const data = (result.rows as Record<string, unknown>[]).map((row) => ({
+        id: String(row.id),
+        slug: String(row.slug),
+        name: String(row.name),
+        countryCode: (row.country_code as string | null) ?? null,
+        level: (row.level as string | null) ?? null,
+        isActive: Boolean(row.is_active),
+        sport: { slug: String(row.sport_slug), name: String(row.sport_name) },
+      }));
+      res.json({ data, nextCursor: null, source: 'database' });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  v1Router.get('/events', async (_req, res, next) => {
+    try {
+      const db = await getPool(process.env);
+      if (!db) {
+        res.json({ data: [], nextCursor: null, source: 'sample' });
+        return;
+      }
+      const result = await db.query(
+        `select e.id, e.start_time_utc, e.venue, e.status, e.round,
+                s.slug as sport_slug, s.name as sport_name,
+                c.name as competition_name, c.slug as competition_slug
+         from public.events e
+         join public.sports s on s.id = e.sport_id
+         left join public.competitions c on c.id = e.competition_id
+         order by e.start_time_utc desc
+         limit 50`
+      );
+      const data = (result.rows as Record<string, unknown>[]).map((row) => ({
+        id: String(row.id),
+        startTimeUtc: row.start_time_utc,
+        venue: (row.venue as string | null) ?? null,
+        status: String(row.status),
+        round: (row.round as string | null) ?? null,
+        sport: { slug: String(row.sport_slug), name: String(row.sport_name) },
+        competition: row.competition_name
+          ? { slug: String(row.competition_slug), name: String(row.competition_name) }
+          : null,
+      }));
+      res.json({ data, nextCursor: null, source: 'database' });
+    } catch (error) {
+      next(error);
+    }
   });
 
   return v1Router;
