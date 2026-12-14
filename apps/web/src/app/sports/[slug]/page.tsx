@@ -7,7 +7,7 @@ import { apiClient } from '../../../lib/api-client';
 import { DataState } from '../../data-state';
 
 type Sport = { id: string; slug: string; name: string; category: string; isActive: boolean };
-type SportsResponse = { data: Sport[]; source?: 'express-api' | 'sample' };
+type SportsResponse = { data: Sport[]; source?: 'express-api' | 'supabase' | 'sample' };
 
 export default function SportDetailPage() {
   const params = useParams<{ slug: string }>();
