@@ -48,6 +48,24 @@ export async function GET(request: Request) {
       values,
     );
 
+    const eventIds = rows.map((r) => r.id);
+    const participants = eventIds.length
+      ? await dbQuery<{ event_id: string; name: string; short_name: string | null; side: string | null; score: string | null }>(
+          `select event_id, name, short_name, side, score
+           from public.event_participants
+           where event_id = any($1::uuid[])
+           order by side asc nulls last, name asc`,
+          [eventIds],
+        )
+      : [];
+
+    const byEvent = new Map<string, Array<{ name: string; shortName: string | null; side: string | null; score: string | null }>>();
+    for (const p of participants) {
+      const arr = byEvent.get(p.event_id) ?? [];
+      arr.push({ name: p.name, shortName: p.short_name, side: p.side, score: p.score });
+      byEvent.set(p.event_id, arr);
+    }
+
     return Response.json({
       data: rows.map((row) => ({
         id: row.id,
@@ -59,6 +77,7 @@ export async function GET(request: Request) {
         competition: row.competition_name
           ? { slug: String(row.competition_slug), name: row.competition_name }
           : null,
+        participants: byEvent.get(row.id) ?? [],
       })),
       nextCursor: null,
       source: 'database',

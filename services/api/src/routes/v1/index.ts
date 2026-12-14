@@ -1,7 +1,10 @@
 import { Router } from 'express';
 import { createSupabaseAuthService, type AuthService } from '../../auth/auth-service';
-import { createRequireAuth } from '../../middleware/require-auth';
+import { createRequireAuth, createRequireRole } from '../../middleware/require-auth';
 import type { AuthenticatedUser } from '../../auth/auth-service';
+import { MockSportsProvider } from '../../ingestion/mock-provider.js';
+import { runIngestion } from '../../ingestion/run.js';
+import type { Pool } from 'pg';
 
 type SportRow = {
   id: string;
@@ -65,6 +68,10 @@ async function getPool(env: NodeJS.ProcessEnv): Promise<PgPool | null> {
     connectionTimeoutMillis: 10_000,
   });
   return pool;
+}
+
+async function getPgPool(env: NodeJS.ProcessEnv): Promise<Pool | null> {
+  return (await getPool(env)) as unknown as Pool | null;
 }
 
 async function readSportsFromDatabase(env: NodeJS.ProcessEnv) {
@@ -195,6 +202,32 @@ export function createV1Router(authService: AuthService = createSupabaseAuthServ
           : null,
       }));
       res.json({ data, nextCursor: null, source: 'database' });
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  // --- Admin: ingestion (P2) ---
+  // Only the mock provider is enabled. Real provider ingestion remains blocked until
+  // source rights are verified (P0-05/P0-06).
+  v1Router.get('/admin/ingestion/providers', createRequireAuth(authService), createRequireRole(authService, 'admin'), (_req, res) => {
+    res.json({
+      data: [
+        { key: 'mock', name: 'Sporteefied Mock Provider', kind: 'mock', enabled: true, rightsVerified: false, note: 'Demo data only. No external licensed feed.' },
+      ],
+    });
+  });
+
+  v1Router.post('/admin/ingestion/run', createRequireAuth(authService), createRequireRole(authService, 'admin'), async (_req, res, next) => {
+    try {
+      const db = await getPgPool(process.env);
+      if (!db) {
+        res.status(503).json({ error: { code: 'DB_NOT_CONFIGURED', message: 'Database is not configured.' } });
+        return;
+      }
+      const provider = new MockSportsProvider();
+      const result = await runIngestion(db, provider, {});
+      res.json({ data: result });
     } catch (error) {
       next(error);
     }

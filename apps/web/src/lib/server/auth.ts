@@ -96,7 +96,26 @@ export async function authenticateUser(email: string, password: string): Promise
   return { id: row.id, email: row.email, displayName: row.display_name };
 }
 
-export async function createSession(userId: string): Promise<string> {
+async function ensureAdminRole(email: string, userId: string) {
+  const adminEmails = (process.env.ADMIN_EMAILS || '')
+    .split(',')
+    .map((v) => v.trim().toLowerCase())
+    .filter(Boolean);
+  if (!adminEmails.includes(email.trim().toLowerCase())) return;
+  try {
+    await dbQuery(
+      `insert into public.app_user_roles (user_id, role_name)
+       values ($1, 'admin')
+       on conflict (user_id, role_name) do nothing`,
+      [userId],
+    );
+  } catch {
+    // role table may not exist yet; ignore
+  }
+}
+
+export async function createSession(userId: string, email?: string): Promise<string> {
+  if (email) await ensureAdminRole(email, userId);
   const { token, tokenHash } = createSessionToken();
   const expiresAt = new Date(Date.now() + SESSION_TTL_DAYS * 24 * 60 * 60 * 1000).toISOString();
   await dbQuery(

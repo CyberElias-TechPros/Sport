@@ -1,0 +1,153 @@
+import 'server-only';
+import { dbQuery, isDatabaseConfigured } from './db';
+import { getCurrentUser } from './auth';
+
+type NormalizedEvent = {
+  providerKey: string;
+  providerEventId: string;
+  sportSlug: string;
+  competitionSlug: string | null;
+  competitionName: string | null;
+  startTimeUtc: string;
+  venue: string | null;
+  status: 'scheduled' | 'live' | 'completed' | 'postponed' | 'cancelled' | 'delayed';
+  round: string | null;
+  participants: Array<{ name: string; shortName: string | null; side: 'home' | 'away'; score: number | null }>;
+  sportSpecificData: Record<string, unknown>;
+};
+
+export const MOCK_PROVIDER = {
+  key: 'mock',
+  name: 'Sporteefied Mock Provider',
+  kind: 'mock' as const,
+  rightsVerified: false,
+};
+
+function mockEvents(): NormalizedEvent[] {
+  const now = Date.now();
+  return [
+    {
+      providerKey: 'mock',
+      providerEventId: 'mock-football-001',
+      sportSlug: 'football',
+      competitionSlug: 'demo-premier-league',
+      competitionName: 'Demo Premier League',
+      startTimeUtc: new Date(now + 2 * 60 * 60 * 1000).toISOString(),
+      venue: 'Demo Stadium',
+      status: 'scheduled',
+      round: 'Matchday 1',
+      participants: [
+        { name: 'Northbridge FC', shortName: 'NOR', side: 'home', score: null },
+        { name: 'Eastvale United', shortName: 'EAS', side: 'away', score: null },
+      ],
+      sportSpecificData: { source: 'mock', note: 'Demo data only' },
+    },
+    {
+      providerKey: 'mock',
+      providerEventId: 'mock-basketball-001',
+      sportSlug: 'basketball',
+      competitionSlug: 'demo-basketball-league',
+      competitionName: 'Demo Basketball League',
+      startTimeUtc: new Date(now - 30 * 60 * 1000).toISOString(),
+      venue: 'Demo Arena',
+      status: 'live',
+      round: 'Game 5',
+      participants: [
+        { name: 'Metro Hoops', shortName: 'MET', side: 'home', score: 54 },
+        { name: 'Coastal Kings', shortName: 'COA', side: 'away', score: 51 },
+      ],
+      sportSpecificData: { source: 'mock', note: 'Demo data only' },
+    },
+    {
+      providerKey: 'mock',
+      providerEventId: 'mock-tennis-001',
+      sportSlug: 'tennis',
+      competitionSlug: 'demo-open',
+      competitionName: 'Demo Open',
+      startTimeUtc: new Date(now - 24 * 60 * 60 * 1000).toISOString(),
+      venue: 'Demo Court',
+      status: 'completed',
+      round: 'Final',
+      participants: [
+        { name: 'Alex Rivera', shortName: 'RIV', side: 'home', score: 2 },
+        { name: 'Sam Lee', shortName: 'LEE', side: 'away', score: 1 },
+      ],
+      sportSpecificData: { source: 'mock', note: 'Demo data only' },
+    },
+  ];
+}
+
+export async function isCurrentUserAdmin(): Promise<boolean> {
+  const user = await getCurrentUser();
+  if (!user) return false;
+  try {
+    const rows = await dbQuery<{ role_name: string }>(
+      `select role_name from public.app_user_roles where user_id = $1 and role_name = 'admin' limit 1`,
+      [user.id],
+    );
+    return rows.length > 0;
+  } catch {
+    return false;
+  }
+}
+
+export async function runMockIngestion() {
+  if (!isDatabaseConfigured()) throw new Error('Database not configured');
+
+  const events = mockEvents();
+  let inserted = 0;
+  let updated = 0;
+  let skipped = 0;
+
+  for (const event of events) {
+    const sport = await dbQuery<{ id: string }>(`select id from public.sports where slug = $1 limit 1`, [event.sportSlug]);
+    const sportId = sport[0]?.id;
+    if (!sportId) { skipped++; continue; }
+
+    let competitionId: string | null = null;
+    if (event.competitionSlug && event.competitionName) {
+      const comp = await dbQuery<{ id: string }>(
+        `insert into public.competitions (sport_id, name, slug, is_active)
+         values ($1,$2,$3,true)
+         on conflict (slug) do update set name = excluded.name, updated_at = now()
+         returning id`,
+        [sportId, event.competitionName, event.competitionSlug],
+      );
+      competitionId = comp[0]?.id ?? null;
+    }
+
+    const existing = await dbQuery<{ id: string }>(
+      `select id from public.events where sport_specific_data->>'providerKey' = $1 and sport_specific_data->>'providerEventId' = $2 limit 1`,
+      [event.providerKey, event.providerEventId],
+    );
+
+    let eventId: string;
+    if (existing[0]?.id) {
+      eventId = String(existing[0].id);
+      await dbQuery(
+        `update public.events set competition_id=$2, start_time_utc=$3::timestamptz, venue=$4, status=$5, round=$6, sport_specific_data=$7::jsonb, last_synced_at=now(), updated_at=now() where id=$1`,
+        [eventId, competitionId, event.startTimeUtc, event.venue, event.status, event.round, JSON.stringify(event.sportSpecificData)],
+      );
+      updated++;
+    } else {
+      const ins = await dbQuery<{ id: string }>(
+        `insert into public.events (sport_id, competition_id, start_time_utc, venue, status, round, sport_specific_data, last_synced_at)
+         values ($1,$2,$3::timestamptz,$4,$5,$6,$7::jsonb, now()) returning id`,
+        [sportId, competitionId, event.startTimeUtc, event.venue, event.status, event.round, JSON.stringify(event.sportSpecificData)],
+      );
+      eventId = String(ins[0]!.id);
+      inserted++;
+    }
+
+    await dbQuery(`delete from public.event_participants where event_id = $1`, [eventId]);
+    for (const p of event.participants) {
+      await dbQuery(
+        `insert into public.event_participants (event_id, participant_type, name, short_name, side, score)
+         values ($1, 'team', $2, $3, $4, $5)`,
+        [eventId, p.name, p.shortName, p.side, p.score == null ? null : String(p.score)],
+      );
+    }
+  }
+
+  return { provider: 'mock', fetched: events.length, inserted, updated, skipped, note: 'Demo data only. No external licensed feed.' };
+}

@@ -58,18 +58,18 @@
 
 | ID | Task | Owner role | Depends on | Acceptance criteria | Status | Evidence |
 |---|---|---|---|---|---|---|
-| P2-01 | Create sports taxonomy | Backend | P1-07 | Sports/categories manageable without code change | TODO |  |
-| P2-02 | Create competitions/seasons | Backend | P2-01 | Hierarchy CRUD/read works | TODO |  |
-| P2-03 | Create teams/players records | Backend | P2-01 | Entities linked to sports/countries | TODO |  |
-| P2-04 | Create general event model | Backend | P2-02,P2-03 | Events represent scheduled/live/final states | TODO |  |
-| P2-05 | Create sport-specific event extension model | Backend | P2-04 | Football/tennis/cricket sample payloads supported | TODO |  |
-| P2-06 | Create provider interface | Backend | P1-10 | Adapter contract + mock adapter tests | TODO |  |
-| P2-07 | Implement first approved provider | Backend | P0-05,P2-06 | Legally approved source imports end-to-end | TODO |  |
-| P2-08 | Implement provider mapping | Backend | P2-06,P2-07 | External IDs map to internal IDs; unique constraints | TODO |  |
-| P2-09 | Implement scheduled ingestion | Backend/DevOps | P2-07,P1-12 | Scheduled sync runs; idempotent | TODO |  |
-| P2-10 | Implement retry/error handling | Backend | P2-09 | Failures isolated, retried/backed off, logged | TODO |  |
-| P2-11 | Implement data provenance | Backend | P2-08 | Records show source + last_synced_at | TODO |  |
-| P2-12 | Build event API endpoints | Backend | P2-04,P2-11 | Clients fetch events with filters | TODO |  |
+| P2-01 | Create sports taxonomy | Backend | P1-07 | Sports/categories manageable without code change | DONE | Schema + seed + DB-backed `/api/v1/sports` live in prod. |
+| P2-02 | Create competitions/seasons | Backend | P2-01 | Hierarchy CRUD/read works | PARTIAL | Schema exists; DB-backed `/api/v1/competitions` read endpoint added (web+API). CRUD/admin UI pending. |
+| P2-03 | Create teams/players records | Backend | P2-01 | Entities linked to sports/countries | PARTIAL | Schema/tables exist; read/write APIs pending. |
+| P2-04 | Create general event model | Backend | P2-02,P2-03 | Events represent scheduled/live/final states | DONE | Schema enforces statuses; DB-backed events API + web event board wired. |
+| P2-05 | Create sport-specific event extension model | Backend | P2-04 | Football/tennis/cricket sample payloads supported | PARTIAL | `sport_specific_data` JSONB exists and ingestion stores provider metadata; sport-specific renderers pending. |
+| P2-06 | Create provider interface | Backend | P1-10 | Adapter contract + mock adapter tests | DONE | `services/api/src/ingestion/provider.ts` + mock adapter + tests (no real provider enabled). |
+| P2-07 | Implement first approved provider | Backend | P0-05,P2-06 | Legally approved source imports end-to-end | BLOCKED | Blocked by P0-05/P0-06 source-rights gate. Mock provider only. |
+| P2-08 | Implement provider mapping | Backend | P2-06,P2-07 | External IDs map to internal IDs; unique constraints | PARTIAL | `provider_mappings` table exists; ingestion upserts by providerKey+providerEventId in event metadata (idempotent). Full mapping table wiring pending. |
+| P2-09 | Implement scheduled ingestion | Backend/DevOps | P2-07,P1-12 | Scheduled sync runs; idempotent | PARTIAL | Admin-triggered mock ingestion run endpoint (web+API); no cron schedule configured. |
+| P2-10 | Implement retry/error handling | Backend | P2-09 | Failures isolated, retried/backed off, logged | PARTIAL | Structured ingestion logs + error handling in run path; retry/backoff policy not implemented. |
+| P2-11 | Implement data provenance | Backend | P2-08 | Records show source + last_synced_at | PARTIAL | `last_synced_at`/provider metadata stored on ingested events; UI provenance labels partial. |
+| P2-12 | Build event API endpoints | Backend | P2-04,P2-11 | Clients fetch events with filters | DONE | DB-backed `/api/v1/events` (sport/status/limit filters, participants) in web BFF + API; event board consumes it. |
 
 ## P3 — Media and editorial (10)
 

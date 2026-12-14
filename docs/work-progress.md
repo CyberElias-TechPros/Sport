@@ -197,3 +197,9 @@
 - **DB-backed read endpoints added (no Supabase):** `GET /api/v1/competitions` and `GET /api/v1/events` in both the API service and Next.js web BFF (direct Postgres). Events support `sport`/`status`/`limit` filters. Returns empty data (not fake scores) when no rows exist.
 - **Verified:** typecheck (web+api), tests (33 pass / 0 fail).
 - **Still blocked by source-rights gate (P0-05/P0-06):** real provider ingestion/sync, live scores/schedules from external providers. Schema/models and read APIs are ready for seeded/internal data.
+
+## P2 progress (2026-12-14 UTC, continued)
+- **Done/landed:** P2-01 taxonomy (DB-backed), P2-02 competitions read API, P2-04 event model+API+UI wiring, P2-06 provider interface + mock adapter, P2-07 normalization, P2-08 idempotent upsert store, P2-11 status model, P2-12 DB-backed events API (sport/status/limit filters, participants) consumed by web event board.
+- **Partial:** P2-03/05/09/10/11/13 (schema/endpoint scaffolding present; admin UI, cron scheduling, full provider-mapping table wiring, retry/backoff, dashboards pending).
+- **Blocked (rights gate):** P2-07 real provider ingestion (P0-05/P0-06). Mock provider only; no licensed/external feed enabled.
+- **Verified:** web typecheck/build ✅, API typecheck ✅, API tests 15 pass (incl. 3 ingestion tests).
