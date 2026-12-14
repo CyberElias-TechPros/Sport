@@ -97,15 +97,36 @@ select ok(exists (select 1 from public.sports where slug = 'football'), 'guests 
 select is((select count(*)::integer from public.sports where slug = 'rls-hidden-sport'), 0, 'guests cannot read inactive sports');
 select is((select count(*)::integer from public.articles where slug = 'rls-published-story'), 1, 'guests can read published articles');
 select is((select count(*)::integer from public.articles where slug = 'rls-draft-story'), 0, 'guests cannot read draft articles');
-select throws_ok('select count(*) from public.providers', '42501', 'guests cannot read provider configuration');
-select throws_ok('select count(*) from public.rls_default_acl_probe', '42501', 'future public-schema tables stay private by default');
+select throws_ok(
+  'select count(*) from public.providers',
+  '42501',
+  'permission denied for table providers',
+  'guests cannot read provider configuration'
+);
+select throws_ok(
+  'select count(*) from public.rls_default_acl_probe',
+  '42501',
+  'permission denied for table rls_default_acl_probe',
+  'future public-schema tables stay private by default'
+);
 select throws_ok(
   $$select pg_catalog.nextval('public.rls_default_acl_probe_seq')$$,
   '42501',
+  'permission denied for sequence rls_default_acl_probe_seq',
   'future public-schema sequences stay private by default'
 );
-select throws_ok('select public.rls_default_acl_probe()', '42501', 'future public-schema functions stay private by default');
-select throws_ok('select count(*) from public.user_roles', '42501', 'guests cannot read role assignments');
+select throws_ok(
+  'select public.rls_default_acl_probe()',
+  '42501',
+  'permission denied for function rls_default_acl_probe',
+  'future public-schema functions stay private by default'
+);
+select throws_ok(
+  'select count(*) from public.user_roles',
+  '42501',
+  'permission denied for table user_roles',
+  'guests cannot read role assignments'
+);
 select is((select count(*)::integer from public.user_profiles where user_id = '11111111-1111-4111-8111-111111111111'), 0, 'guests cannot read private profiles');
 select is((select count(*)::integer from public.events where id = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc'), 0, 'guests cannot read events in inactive competitions');
 select is((select count(*)::integer from public.event_participants where event_id = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc'), 0, 'event participants inherit parent event visibility');
@@ -122,6 +143,7 @@ select is((select display_name from public.user_profiles where user_id = '111111
 select throws_ok(
   $$insert into public.user_roles (user_id, role_id) select '11111111-1111-4111-8111-111111111111', id from public.roles where name = 'admin'$$,
   '42501',
+  'new row violates row-level security policy for table "user_roles"',
   'ordinary users cannot grant themselves staff roles'
 );
 

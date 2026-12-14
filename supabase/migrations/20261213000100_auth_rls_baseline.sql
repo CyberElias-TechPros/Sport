@@ -185,9 +185,10 @@ alter table public.articles enable row level security;
 -- then grant only the user-facing reads/profile edits that have matching policies.
 revoke all on all tables in schema public from anon, authenticated;
 -- Future objects created by the migration owner stay private until explicitly granted.
-alter default privileges in schema public revoke all on tables from anon, authenticated;
-alter default privileges in schema public revoke all on sequences from anon, authenticated;
-alter default privileges revoke execute on functions from public, anon, authenticated;
+alter default privileges for role postgres in schema public revoke all on tables from anon, authenticated;
+alter default privileges for role postgres in schema public revoke all on sequences from anon, authenticated;
+alter default privileges for role postgres revoke execute on functions from public, anon, authenticated;
+alter default privileges for role postgres in schema public revoke execute on functions from public, anon, authenticated;
 grant usage on schema public to anon, authenticated;
 grant select on public.user_profiles to anon, authenticated;
 grant update (display_name, handle, avatar_url, bio, country_code, timezone, visibility)

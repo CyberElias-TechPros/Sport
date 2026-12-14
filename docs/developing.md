@@ -118,10 +118,10 @@ The Android build exports the JavaScript bundle with Metro; it is not a signed A
 - [x] P1-09 initial RLS policies, Auth profile/role bootstrap, role-check helper, and role middleware tests; `supabase/tests/rls_baseline.test.sql` adds database-level policy coverage.
 - [x] P1-08 web/Android/API Supabase client foundations support SSR cookies, encrypted Android session storage, and bearer-token verification.
 - [ ] P1-06 run migrations against the actual hosted project and verify app/environment connectivity. No matching Sporteefied project was found in the connected project inventory.
-- [ ] P1-07 execute the local database migration/RLS suite in this sandbox (Docker is unavailable) and verify the intended hosted migration only after project confirmation. The first PR #3 database job applied migrations and seed but failed during pgTAP; a corrected rerun is pending.
+- [ ] P1-07 execute the local database migration/RLS suite in this sandbox (Docker is unavailable) and verify the intended hosted migration only after project confirmation. All four PR #3 database-job attempts applied migrations/seed but failed during pgTAP; the latest assertion/default-ACL fixes are awaiting another CI run.
 - [ ] P1-08 configure email delivery, callbacks, and selected OAuth providers; test signup, sign-in, recovery, and sign-out against the authorized project.
 - [ ] P1-09 rerun the pgTAP suite in CI, then verify RLS against the intended project; document first-admin bootstrap.
 - [ ] P1-11 configure a hosted error-capture destination after the correct project/account is confirmed.
 - [ ] P1-12 verify Vercel environment variables, production deployment, and the web-to-Supabase flow. The PR #3 Vercel preview check is Ready, but this does not verify production configuration or Auth/data connectivity.
 
-P1 remains open. The PR build-test job and Vercel preview passed; the first database CI run failed during pgTAP after applying migrations/seed. Local pgTAP execution is blocked by missing Docker, and hosted Supabase/Auth/RLS plus production deployment remain unverified. Do not start P2 until the P1 exit gate is closed.
+P1 remains open. The PR build-test job and Vercel preview passed; all four database-job attempts failed during pgTAP after applying migrations/seed. The latest fixes address the assertion signatures and private-by-default function ACLs; another CI run is pending. Local pgTAP execution is blocked by missing Docker, and hosted Supabase/Auth/RLS plus production deployment remain unverified. Do not start P2 until the P1 exit gate is closed.
