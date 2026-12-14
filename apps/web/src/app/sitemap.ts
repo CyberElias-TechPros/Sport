@@ -4,7 +4,7 @@ const BASE = process.env.NEXT_PUBLIC_SITE_URL || 'https://sporteefied.vercel.app
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const routes = ['', '/news', '/live', '/scores', '/fixtures', '/sports', '/communities', '/search', '/privacy', '/terms', '/auth/sign-in', '/auth/sign-up'];
+  const routes = ['', '/news', '/live', '/scores', '/fixtures', '/sports', '/communities', '/search', '/privacy', '/terms', '/auth'];
   return routes.map((path) => ({
     url: `${BASE}${path}`,
     lastModified: now,
