@@ -1,5 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { isCurrentUserAdmin, runMockIngestion, runRssNewsIngestion, runEspnSportsIngestion, runAllFreeIngestion } from '@/lib/server/ingestion';
+import {
+  isCurrentUserAdmin,
+  runMockIngestion,
+  runRssNewsIngestion,
+  runEspnSportsIngestion,
+  runEspnNewsIngestion,
+  runRedditNewsIngestion,
+  runAllFreeIngestion,
+} from '@/lib/server/ingestion';
 
 export async function POST(request: NextRequest) {
   const admin = await isCurrentUserAdmin();
@@ -10,19 +18,28 @@ export async function POST(request: NextRequest) {
     const body = (await request.json().catch(() => ({}))) as { kind?: string };
     const kind = body.kind ?? 'all';
 
-    if (kind === 'free' || kind === 'all-free') {
+    if (kind === 'free' || kind === 'all-free' || kind === 'all') {
       return NextResponse.json({ data: await runAllFreeIngestion() });
     }
 
     const out: Record<string, unknown> = {};
-    if (kind === 'all' || kind === 'mock-sports') {
+    if (kind === 'mock-sports') {
       out.mockSports = await runMockIngestion();
     }
-    if (kind === 'all' || kind === 'rss-news') {
+    if (kind === 'rss-news') {
       out.rssNews = await runRssNewsIngestion();
     }
-    if (kind === 'all' || kind === 'espn-sports' || kind === 'sports') {
+    if (kind === 'espn-sports' || kind === 'sports') {
       out.espnSports = await runEspnSportsIngestion();
+    }
+    if (kind === 'espn-news') {
+      out.espnNews = await runEspnNewsIngestion();
+    }
+    if (kind === 'reddit-news' || kind === 'reddit') {
+      out.redditNews = await runRedditNewsIngestion();
+    }
+    if (Object.keys(out).length === 0) {
+      return NextResponse.json({ error: { code: 'BAD_REQUEST', message: `Unknown ingestion kind: ${kind}` } }, { status: 400 });
     }
     return NextResponse.json({ data: out });
   } catch (err) {

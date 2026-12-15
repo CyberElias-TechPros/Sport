@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { dbQuery, isDatabaseConfigured } from '@/lib/server/db';
+import { bootstrapSporteefiedDatabase } from '@/lib/server/bootstrap-db';
 import { DataState } from '../data-state';
 
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ type ArticleRow = {
 
 async function loadArticles(q?: string) {
   if (!isDatabaseConfigured()) return { configured: false, items: [] as ArticleRow[] };
+  try { await bootstrapSporteefiedDatabase(); } catch { /* best-effort */ }
   const params: unknown[] = [];
   let where = "status = 'published'";
   if (q) { params.push(`%${q}%`); where += ` and (title ilike $${params.length} or coalesce(summary,'') ilike $${params.length})`; }

@@ -283,18 +283,27 @@ Sporteefied is growing. As we add more sources, sports, and editorial coverage, 
 
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 16 }}>
               <button type="button" className="event-sport-filter is-active" disabled={running !== null} onClick={() => void run('all-free')}>
-                {running === 'all-free' ? 'Running…' : 'Run all free ingestion (RSS + ESPN)'}
+                {running === 'all-free' ? 'Running…' : 'Run all free ingestion (RSS + ESPN news + Reddit + scores)'}
               </button>
               <button type="button" className="event-sport-filter" disabled={running !== null} onClick={() => void run('rss-news')}>
                 {running === 'rss-news' ? 'Running…' : 'Run RSS news'}
               </button>
+              <button type="button" className="event-sport-filter" disabled={running !== null} onClick={() => void run('espn-news')}>
+                {running === 'espn-news' ? 'Running…' : 'Run ESPN news'}
+              </button>
+              <button type="button" className="event-sport-filter" disabled={running !== null} onClick={() => void run('reddit-news')}>
+                {running === 'reddit-news' ? 'Running…' : 'Run Reddit news'}
+              </button>
               <button type="button" className="event-sport-filter" disabled={running !== null} onClick={() => void run('espn-sports')}>
-                {running === 'espn-sports' ? 'Running…' : 'Run ESPN sports'}
+                {running === 'espn-sports' ? 'Running…' : 'Run ESPN scores/fixtures'}
               </button>
               <button type="button" className="event-sport-filter" disabled={running !== null} onClick={() => void run('mock-sports')}>
                 {running === 'mock-sports' ? 'Running…' : 'Run mock sports (demo)'}
               </button>
             </div>
+            <p style={{ marginTop: 10, fontSize: 13, color: 'var(--muted)', lineHeight: 1.6 }}>
+              Sources (all keyless/public, attribution kept, no full-article copying): 95 RSS/Google News feeds, 18 ESPN news JSON endpoints, 15 curated Reddit sport communities (link posts only), 28 ESPN scoreboard leagues. External items are stored as headline/summary/link-out only.
+            </p>
 
             {error && <p style={{ marginTop: 12, color: '#ffb4b4' }}>Error: {error}</p>}
             {result && (

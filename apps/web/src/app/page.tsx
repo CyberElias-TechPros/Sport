@@ -1,6 +1,7 @@
 import { unstable_noStore as noStore } from "next/cache";
 import Link from "next/link";
 import { dbQuery, isDatabaseConfigured } from "@/lib/server/db";
+import { bootstrapSporteefiedDatabase } from "@/lib/server/bootstrap-db";
 
 export const dynamic = "force-dynamic";
 
@@ -42,6 +43,7 @@ async function loadHomeData() {
   let events: FeedEvent[] = [];
   let sports: SportRow[] = [];
   if (isDatabaseConfigured()) {
+    try { await bootstrapSporteefiedDatabase(); } catch { /* best-effort */ }
     try {
       stories = await dbQuery<FeedStory>(
         `select id, slug, title, summary, source_name, image_url, published_at, created_at, type

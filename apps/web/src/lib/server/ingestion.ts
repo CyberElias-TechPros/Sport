@@ -1,8 +1,18 @@
 import 'server-only';
 import { dbQuery, isDatabaseConfigured } from './db';
 import { getCurrentUser } from './auth';
-import { DEFAULT_RSS_FEEDS, fetchRssFeed, articleSlug } from './rss';
+import { DEFAULT_RSS_FEEDS, fetchRssFeed, articleSlug, type RssItem } from './rss';
 import { fetchEspnScoreboardEvents, type NormalizedEvent } from './sports-providers';
+import { fetchEspnNewsItems, fetchRedditNewsItems } from './news-sources';
+import { bootstrapSporteefiedDatabase } from './bootstrap-db';
+
+async function ensureBootstrap() {
+  try {
+    await bootstrapSporteefiedDatabase();
+  } catch {
+    // best-effort; ingestion will fail with a clearer DB error if schema is truly missing
+  }
+}
 
 export const MOCK_PROVIDER = {
   key: 'mock',
@@ -79,6 +89,46 @@ export async function isCurrentUserAdmin(): Promise<boolean> {
   }
 }
 
+async function upsertNewsItems(items: RssItem[], providerLabel: string) {
+  let inserted = 0;
+  let skipped = 0;
+  for (const item of items) {
+    try {
+      const existing = await dbQuery<{ id: string }>(
+        `select id from public.articles where source_url = $1 limit 1`,
+        [item.link],
+      );
+      if (existing[0]) { skipped++; continue; }
+
+      const titleKey = item.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 120);
+      if (titleKey.length > 20) {
+        const titleDup = await dbQuery<{ id: string }>(
+          `select id from public.articles where lower(regexp_replace(title, '[^a-zA-Z0-9]+', ' ', 'g')) = $1 limit 1`,
+          [titleKey],
+        );
+        if (titleDup[0]) { skipped++; continue; }
+      }
+
+      const displaySource = item.publisherName || item.sourceName;
+      const slug = articleSlug(displaySource, item.title);
+      const slugExists = await dbQuery<{ id: string }>(`select id from public.articles where slug = $1 limit 1`, [slug]);
+      const finalSlug = slugExists[0] ? `${slug}-${Date.now().toString(36).slice(-4)}` : slug;
+
+      await dbQuery(
+        `insert into public.articles
+          (type, title, slug, summary, status, source_name, source_url, canonical_url, image_url, published_at)
+         values ('external', $1, $2, $3, 'published', $4, $5, $6, $7, $8::timestamptz)
+         on conflict (slug) do nothing`,
+        [item.title, finalSlug, item.summary, displaySource, item.link, item.link, item.imageUrl, item.publishedAt],
+      );
+      inserted++;
+    } catch {
+      skipped++;
+    }
+  }
+  return { provider: providerLabel, fetched: items.length, inserted, skipped };
+}
+
 async function upsertNormalizedEvents(events: NormalizedEvent[]) {
   let inserted = 0;
   let updated = 0;
@@ -146,6 +196,7 @@ async function upsertNormalizedEvents(events: NormalizedEvent[]) {
 
 export async function runRssNewsIngestion() {
   if (!isDatabaseConfigured()) throw new Error('Database not configured');
+  await ensureBootstrap();
 
   let inserted = 0;
   let skipped = 0;
@@ -210,6 +261,7 @@ export async function runRssNewsIngestion() {
 
 export async function runMockIngestion() {
   if (!isDatabaseConfigured()) throw new Error('Database not configured');
+  await ensureBootstrap();
   const events = mockEvents();
   const result = await upsertNormalizedEvents(events);
   const out = { provider: 'mock', ...result, note: 'Demo data only. No external licensed feed.' };
@@ -219,6 +271,7 @@ export async function runMockIngestion() {
 
 export async function runEspnSportsIngestion() {
   if (!isDatabaseConfigured()) throw new Error('Database not configured');
+  await ensureBootstrap();
   const { events, leaguesFetched, leaguesFailed, errors } = await fetchEspnScoreboardEvents();
   const result = await upsertNormalizedEvents(events);
   const out = {
@@ -245,15 +298,50 @@ async function logIngestion(action: string, metadata: Record<string, unknown>) {
   }
 }
 
+export async function runEspnNewsIngestion() {
+  if (!isDatabaseConfigured()) throw new Error('Database not configured');
+  await ensureBootstrap();
+  const { items, sourcesFetched, sourcesFailed } = await fetchEspnNewsItems();
+  const result = await upsertNewsItems(items, 'espn-news');
+  const out = {
+    ...result,
+    sourcesFetched,
+    sourcesFailed,
+    note: 'Headlines/summaries/links from ESPN public news JSON endpoints (keyless). Full articles remain on ESPN/source.',
+  };
+  await logIngestion('espn-news', out as unknown as Record<string, unknown>);
+  return out;
+}
+
+export async function runRedditNewsIngestion() {
+  if (!isDatabaseConfigured()) throw new Error('Database not configured');
+  await ensureBootstrap();
+  const { items, sourcesFetched, sourcesFailed } = await fetchRedditNewsItems();
+  const result = await upsertNewsItems(items, 'reddit');
+  const out = {
+    ...result,
+    sourcesFetched,
+    sourcesFailed,
+    note: 'Link posts from curated public sports subreddits (keyless). Links point to original publishers; no third-party article bodies copied.',
+  };
+  await logIngestion('reddit-news', out as unknown as Record<string, unknown>);
+  return out;
+}
+
 export async function runAllFreeIngestion() {
   if (!isDatabaseConfigured()) throw new Error('Database not configured');
-  const [rss, espn] = await Promise.allSettled([
+  await ensureBootstrap();
+  const [rss, espnNews, reddit, espnSports] = await Promise.allSettled([
     runRssNewsIngestion(),
+    runEspnNewsIngestion(),
+    runRedditNewsIngestion(),
     runEspnSportsIngestion(),
   ]);
   const result = {
     rssNews: rss.status === 'fulfilled' ? rss.value : { error: rss.reason instanceof Error ? rss.reason.message : 'failed' },
-    espnSports: espn.status === 'fulfilled' ? espn.value : { error: espn.reason instanceof Error ? espn.reason.message : 'failed' },
+    espnNews: espnNews.status === 'fulfilled' ? espnNews.value : { error: espnNews.reason instanceof Error ? espnNews.reason.message : 'failed' },
+    redditNews: reddit.status === 'fulfilled' ? reddit.value : { error: reddit.reason instanceof Error ? reddit.reason.message : 'failed' },
+    espnSports: espnSports.status === 'fulfilled' ? espnSports.value : { error: espnSports.reason instanceof Error ? espnSports.reason.message : 'failed' },
   };
   await logIngestion('all-free', result as unknown as Record<string, unknown>);
   return result;
