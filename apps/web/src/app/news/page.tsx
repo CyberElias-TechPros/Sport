@@ -24,7 +24,7 @@ type ArticleRow = {
 };
 
 async function loadArticles(q?: string) {
-  if (!isDatabaseConfigured()) return { configured: false, items: [] as ArticleRow[] };
+  if (!isDatabaseConfigured()) return { configured: false, items: [] as ArticleRow[], editorial: [] as ArticleRow[] };
   try { await bootstrapSporteefiedDatabase(); } catch { /* best-effort */ }
   const params: unknown[] = [];
   let where = "status = 'published'";
@@ -36,7 +36,15 @@ async function loadArticles(q?: string) {
      order by coalesce(published_at, created_at) desc limit $${params.length}`,
     params,
   );
-  return { configured: true, items };
+  let editorial: ArticleRow[] = [];
+  try {
+    editorial = await dbQuery<ArticleRow>(
+      `select id, title, slug, summary, source_name, source_url, image_url, published_at, created_at, type
+       from public.articles where status = 'published' and type = 'editorial'
+       order by coalesce(published_at, created_at) desc limit 4`,
+    );
+  } catch { /* ignore */ }
+  return { configured: true, items, editorial };
 }
 
 function formatDate(value: string | null) {
@@ -60,9 +68,9 @@ function timeAgo(value: string | null) {
 
 export default async function NewsPage({ searchParams }: { searchParams?: { q?: string } }) {
   const q = (searchParams?.q ?? '').trim();
-  const { configured, items: articles } = await loadArticles(q || undefined).catch(() => ({ configured: true, items: [] as ArticleRow[] }));
+  const { configured, items: articles, editorial: editorialItems } = await loadArticles(q || undefined).catch(() => ({ configured: true, items: [] as ArticleRow[], editorial: [] as ArticleRow[] }));
   const [lead, ...rest] = articles;
-  const editorial = articles.filter((a) => a.type === 'editorial' && a.id !== lead?.id).slice(0, 4);
+  const editorial = editorialItems.filter((a) => a.id !== lead?.id).slice(0, 4);
 
   return (
     <main className="page-container content-page">

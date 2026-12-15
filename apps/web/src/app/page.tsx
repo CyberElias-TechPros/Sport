@@ -40,6 +40,7 @@ function eventTimeOrStatus(ev: FeedEvent) {
 async function loadHomeData() {
   noStore();
   let stories: FeedStory[] = [];
+  let editorial: FeedStory[] = [];
   let events: FeedEvent[] = [];
   let sports: SportRow[] = [];
   if (isDatabaseConfigured()) {
@@ -49,6 +50,13 @@ async function loadHomeData() {
         `select id, slug, title, summary, source_name, image_url, published_at, created_at, type
          from public.articles where status = 'published'
          order by coalesce(published_at, created_at) desc limit 28`,
+      );
+    } catch { /* empty */ }
+    try {
+      editorial = await dbQuery<FeedStory>(
+        `select id, slug, title, summary, source_name, image_url, published_at, created_at, type
+         from public.articles where status = 'published' and type = 'editorial'
+         order by coalesce(published_at, created_at) desc limit 4`,
       );
     } catch { /* empty */ }
     try {
@@ -73,7 +81,7 @@ async function loadHomeData() {
       sports = await dbQuery<SportRow>(`select name, slug from public.sports order by name asc limit 12`);
     } catch { /* empty */ }
   }
-  return { stories, events, sports };
+  return { stories, editorial, events, sports };
 }
 
 function StoryImage({ src, alt, className, placeholderClassName }: { src: string | null; alt: string; className: string; placeholderClassName: string }) {
@@ -85,15 +93,15 @@ function StoryImage({ src, alt, className, placeholderClassName }: { src: string
 }
 
 export default async function Home() {
-  const { stories, events, sports } = await loadHomeData();
-  const editorialLead = stories.find((s) => s.type === 'editorial') ?? null;
+  const { stories, editorial, events, sports } = await loadHomeData();
+  const editorialLead = editorial[0] ?? stories.find((s) => s.type === 'editorial') ?? null;
   const lead = editorialLead ?? stories[0] ?? null;
   const rest = stories.filter((s) => s.id !== lead?.id);
   const stackA = rest.slice(0, 2);
   const stackB = rest.slice(2, 4);
   const latestRail = rest.slice(0, 10);
   const moreGrid = rest.slice(4, 14);
-  const editorialStories = stories.filter((s) => s.type === 'editorial' && s.id !== lead?.id).slice(0, 4);
+  const editorialStories = editorial.filter((s) => s.id !== lead?.id).slice(0, 4);
   const footballStories = stories.filter((s) => /football|premier|liga|serie|uefa|fifa|soccer|nfl/i.test(`${s.title} ${s.source_name ?? ''}`)).slice(0, 5);
   const hoopsStories = stories.filter((s) => /nba|basketball|wnba|ncaa/i.test(`${s.title} ${s.source_name ?? ''}`)).slice(0, 5);
   const sportList = sports.length > 0 ? sports : [
