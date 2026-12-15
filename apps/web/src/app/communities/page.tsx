@@ -43,12 +43,12 @@ export default function CommunitiesPage() {
         <div>
           <p className="eyebrow">FAN COMMUNITIES</p>
           <h1>Find your people</h1>
-          <p>Public communities for sports fans. Sign in to create or join.</p>
+          <p>Public communities for sports fans. Sign in to create or join the conversation.</p>
         </div>
         <span className="status-pill">{items.length} communities</span>
       </header>
 
-      <section className="page-panel" aria-label="Communities" style={{ padding: 16, marginBottom: 16 }}>
+      <section className="page-panel" aria-label="Communities" style={{ marginBottom: 20 }}>
         {!loaded && <DataState title="Loading communities" description="Fetching communities." tone="neutral" />}
         {loaded && items.length === 0 && (
           <DataState
@@ -60,29 +60,36 @@ export default function CommunitiesPage() {
         {loaded && items.length > 0 && (
           <div style={{ display: 'grid', gap: 12 }}>
             {items.map((c) => (
-              <Link key={c.id} href={`/communities/${c.slug}`} className="page-panel" style={{ display: 'block', padding: 16, textDecoration: 'none', color: 'inherit' }}>
-                <h3 style={{ margin: 0 }}>{c.name}</h3>
-                {c.description && <p style={{ margin: '8px 0', opacity: 0.85 }}>{c.description}</p>}
-                <p className="provenance-line" style={{ margin: 0 }}>{c.memberCount} members{c.sportSlug ? ` · ${c.sportSlug}` : ''}</p>
+              <Link key={c.id} href={`/communities/${c.slug}`} className="community-row">
+                <h3>{c.name}</h3>
+                {c.description && <p>{c.description}</p>}
+                <p className="provenance-line" style={{ marginTop: 10 }}>{c.memberCount} members{c.sportSlug ? ` · ${c.sportSlug}` : ''}</p>
               </Link>
             ))}
           </div>
         )}
       </section>
 
-      <section className="page-panel" aria-label="Create community" style={{ padding: 16 }}>
+      <section className="page-panel" aria-label="Create community">
         <p className="eyebrow">CREATE A COMMUNITY</p>
-        <h2 style={{ marginTop: 0 }}>Start a fan space</h2>
-        <form onSubmit={create} style={{ display: 'grid', gap: 10, maxWidth: 520 }}>
-          <label htmlFor="community-name">Community name</label>
-          <input id="community-name" value={name} onChange={(e) => setName(e.target.value)} required />
-          <label htmlFor="community-desc">Description (optional)</label>
-          <input id="community-desc" value={description} onChange={(e) => setDescription(e.target.value)} />
-          <button className="btn btn-primary" type="submit" disabled={busy}>{busy ? 'Creating…' : 'Create community'}</button>
+        <h2 style={{ margin: '8px 0 0', fontSize: '1.6rem', fontWeight: 900, textTransform: 'uppercase' }}>Start a fan space</h2>
+        <p className="meta-line" style={{ marginTop: 10 }}>Create a public home for fans of a team, sport, or competition.</p>
+        <form onSubmit={create} style={{ display: 'grid', gap: 12, maxWidth: 560, marginTop: 16 }}>
+          <div className="form-field">
+            <label className="form-field__label" htmlFor="community-name">Community name</label>
+            <input id="community-name" value={name} onChange={(e) => setName(e.target.value)} required placeholder="e.g. Premier League Fans" />
+          </div>
+          <div className="form-field">
+            <label className="form-field__label" htmlFor="community-desc">Description (optional)</label>
+            <input id="community-desc" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What is this community about?" />
+          </div>
+          <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+            <button className="btn btn-primary" type="submit" disabled={busy}>{busy ? 'Creating…' : 'Create community'}</button>
+            <span style={{ color: 'var(--muted-2)', fontSize: '0.86rem' }}>You need to be signed in. <Link className="text-link" href="/auth">Sign in</Link></span>
+          </div>
         </form>
-        {msg && <p className="auth-message" role="status">{msg}</p>}
+        {msg && <p className="auth-success" role="status">{msg}</p>}
         {err && <p className="auth-error" role="alert">{err}</p>}
-        <p style={{ marginTop: 12, opacity: 0.8, fontSize: 14 }}>You need to be signed in. <Link href="/auth">Sign in</Link></p>
       </section>
     </main>
   );

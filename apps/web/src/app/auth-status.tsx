@@ -26,18 +26,25 @@ export function AuthStatus() {
   }, []);
 
   if (!loaded) {
-    return <span className="nav-auth nav-auth--ghost" aria-hidden="true">…</span>;
+    return <div className="nav-auth" aria-hidden="true" style={{ width: 72, height: 36 }} />;
   }
 
   if (!user) {
-    return <Link className="nav-auth" href="/auth">Sign in</Link>;
+    return (
+      <div className="nav-auth">
+        <Link className="nav-auth__link nav-auth__link--primary" href="/auth">Sign in</Link>
+      </div>
+    );
   }
 
   const label = user.displayName?.trim() || user.email.split('@')[0] || 'Account';
+  const initial = (label[0] || 'S').toUpperCase();
   return (
-    <Link className="nav-auth nav-auth--signed" href="/account" title={user.email}>
-      <span className="nav-auth__dot" aria-hidden="true" />
-      <span className="nav-auth__label">{label}</span>
-    </Link>
+    <div className="nav-auth">
+      <Link className="nav-auth__user" href="/account" title={user.email}>
+        <span className="nav-auth__avatar" aria-hidden="true">{initial}</span>
+        <span>{label}</span>
+      </Link>
+    </div>
   );
 }

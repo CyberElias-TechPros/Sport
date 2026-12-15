@@ -43,6 +43,19 @@ function formatDate(value: string | null) {
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 }
 
+function timeAgo(value: string | null) {
+  if (!value) return '';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return '';
+  const diffMs = Date.now() - d.getTime();
+  const mins = Math.max(0, Math.round(diffMs / 60000));
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  const days = Math.round(hrs / 24);
+  return days < 7 ? `${days}d ago` : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+
 export default async function NewsPage({ searchParams }: { searchParams?: { q?: string } }) {
   const q = (searchParams?.q ?? '').trim();
   const { configured, items: articles } = await loadArticles(q || undefined).catch(() => ({ configured: true, items: [] as ArticleRow[] }));
@@ -53,7 +66,7 @@ export default async function NewsPage({ searchParams }: { searchParams?: { q?: 
       <header className="page-intro">
         <p className="eyebrow">NEWSROOM</p>
         <h1>Sports news</h1>
-        <p>Real headlines from trusted publishers, plus original Sporteefied editorial. External stories link to the full report at the source.</p>
+        <p>Real headlines from trusted publishers, plus original Sporteefied editorial. External stories always link to the original publisher.</p>
       </header>
 
       {!configured && (
@@ -66,7 +79,7 @@ export default async function NewsPage({ searchParams }: { searchParams?: { q?: 
       )}
 
       <section className="news-filter-panel" aria-label="News filters">
-        <form action="/news" method="get" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', flex: 1 }}>
+        <form action="/news" method="get" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', flex: 1 }}>
           <label className="visually-hidden" htmlFor="news-q">Filter news</label>
           <input id="news-q" name="q" type="search" defaultValue={q} placeholder="Filter news by keyword…" style={{ maxWidth: 360 }} />
           <button type="submit" className="btn btn-secondary">Filter</button>
@@ -84,14 +97,14 @@ export default async function NewsPage({ searchParams }: { searchParams?: { q?: 
             tone={q ? 'neutral' : 'warning'}
           />
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 14 }}>
-            <Link className="btn btn-secondary" href="/admin">Open Admin</Link>
+            <Link className="btn btn-primary" href="/admin">Open Admin</Link>
             <Link className="btn btn-secondary" href="/about">About Sporteefied</Link>
           </div>
         </section>
       )}
 
       {lead && !q && (
-        <section className={`hero-banner ${lead.image_url ? '' : 'hero-banner--no-image'}`} style={{ marginTop: 18, minHeight: 360 }} aria-label="Lead story">
+        <section className={`hero-banner ${lead.image_url ? '' : 'hero-banner--no-image'}`} style={{ marginTop: 20, minHeight: 420 }} aria-label="Lead story">
           {lead.image_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img className="hero-banner__media" src={lead.image_url} alt="" loading="eager" />
@@ -102,10 +115,10 @@ export default async function NewsPage({ searchParams }: { searchParams?: { q?: 
             <h2 className="hero-banner__title" style={{ fontSize: 'clamp(1.8rem, 4vw, 3.2rem)' }}>
               <Link href={`/news/${lead.slug}`}>{lead.title}</Link>
             </h2>
-            {lead.summary ? <p className="hero-banner__summary">{lead.summary.slice(0, 240)}{lead.summary.length > 240 ? '…' : ''}</p> : null}
+            {lead.summary ? <p className="hero-banner__summary">{lead.summary.slice(0, 260)}{lead.summary.length > 260 ? '…' : ''}</p> : null}
             <div className="hero-banner__meta">
               <span>{formatDate(lead.published_at ?? lead.created_at)}</span>
-              {lead.source_url ? <span>Source linked</span> : <span>On Sporteefied</span>}
+              {lead.source_url ? <span>Original source available</span> : <span>On Sporteefied</span>}
             </div>
             <div className="hero-banner__actions">
               <Link className="btn btn-primary" href={`/news/${lead.slug}`}>{lead.type === 'editorial' ? 'Read story' : 'Read summary'}</Link>
@@ -116,30 +129,32 @@ export default async function NewsPage({ searchParams }: { searchParams?: { q?: 
       )}
 
       {articles.length > 0 && (
-        <section aria-label="News stories" style={{ marginTop: 22 }}>
+        <section aria-label="News stories" style={{ marginTop: 28 }}>
           <div className="section-head">
             <div>
               <p className="eyebrow">{q ? 'SEARCH RESULTS' : 'LATEST'}</p>
-              <h2 className="section-head__title">{q ? `Results for "${q}"` : 'More stories'}</h2>
+              <h2 className="section-head__title">{q ? `Results for “${q}”` : 'More stories'}</h2>
             </div>
           </div>
-          <div className="story-grid">
+          <div className="section-grid">
             {(q ? articles : rest).map((a) => (
-              <article key={a.id} className="story-card" style={{ display: 'grid', gap: 14, gridTemplateColumns: a.image_url ? 'minmax(0, 132px) minmax(0, 1fr)' : 'minmax(0, 1fr)', alignItems: 'start' }}>
-                {a.image_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={a.image_url} alt="" loading="lazy" style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', borderRadius: 10, background: '#0b0f14' }} />
-                ) : null}
-                <div style={{ minWidth: 0 }}>
-                  <p className="story-card__source">{a.source_name ?? (a.type === 'editorial' ? 'Sporteefied Editorial' : 'Source')}</p>
-                  <h3 className="story-card__title">
-                    <Link href={`/news/${a.slug}`}>{a.title}</Link>
-                  </h3>
-                  {a.summary && <p className="story-card__summary">{a.summary.slice(0, 160)}{a.summary.length > 160 ? '…' : ''}</p>}
-                  <p className="content-card__footer">
-                    <span>{formatDate(a.published_at ?? a.created_at)}</span>
-                    {a.source_url ? <a href={a.source_url} target="_blank" rel="noreferrer noopener">Source ↗</a> : <span>Sporteefied</span>}
-                  </p>
+              <article key={a.id} className="grid-card">
+                <Link href={`/news/${a.slug}`} className="grid-card__media" aria-label={a.title}>
+                  {a.image_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={a.image_url} alt="" loading="lazy" />
+                  ) : (
+                    <div className="grid-card__placeholder" aria-hidden="true" />
+                  )}
+                </Link>
+                <p className="card-tag">{a.source_name ?? (a.type === 'editorial' ? 'Sporteefied Editorial' : 'Source')}</p>
+                <h3 className="grid-card__title">
+                  <Link href={`/news/${a.slug}`}>{a.title}</Link>
+                </h3>
+                {a.summary && <p className="grid-card__summary">{a.summary.slice(0, 140)}{a.summary.length > 140 ? '…' : ''}</p>}
+                <div className="card-meta">
+                  <span className="card-meta__time">{timeAgo(a.published_at ?? a.created_at)}</span>
+                  {a.source_url ? <a href={a.source_url} target="_blank" rel="noreferrer noopener" style={{ color: '#8f8f89', textDecoration: 'none', fontSize: '0.76rem' }}>Source ↗</a> : null}
                 </div>
               </article>
             ))}

@@ -5,65 +5,53 @@ import { dbQuery, isDatabaseConfigured } from "@/lib/server/db";
 export const dynamic = "force-dynamic";
 
 type FeedStory = { id: string; slug: string; title: string; summary: string | null; source_name: string | null; image_url: string | null; published_at: string | null; created_at: string; type: string };
-type FeedEvent = { id: string; start_time_utc: string; status: string; venue: string | null; competition_name: string | null; sport_name: string; sport_slug: string; home_name: string | null; away_name: string | null; home_score: number | null; away_score: number | null };
+type FeedEvent = { id: string; start_time_utc: string; status: string; competition_name: string | null; sport_name: string; sport_slug: string; home_name: string | null; away_name: string | null; home_score: number | null; away_score: number | null };
 type SportRow = { name: string; slug: string };
 
-type HomeData = {
-  health: { status: "live" | "unavailable"; detail: string };
-  stories: FeedStory[];
-  events: FeedEvent[];
-  sports: SportRow[];
-};
-
-function formatDate(value: string | null) {
-  if (!value) return '';
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return '';
-  return d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-}
-
-function relativeOrDate(value: string | null) {
+function timeAgo(value: string | null) {
   if (!value) return '';
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return '';
   const diffMs = Date.now() - d.getTime();
-  const mins = Math.round(diffMs / 60000);
-  if (mins >= 0 && mins < 60) return `${mins}m ago`;
+  const mins = Math.max(0, Math.round(diffMs / 60000));
+  if (mins < 1) return 'Just now';
+  if (mins < 60) return `${mins} minute${mins === 1 ? '' : 's'} ago`;
   const hrs = Math.round(mins / 60);
-  if (hrs >= 0 && hrs < 24) return `${hrs}h ago`;
+  if (hrs < 24) return `${hrs} hour${hrs === 1 ? '' : 's'} ago`;
+  const days = Math.round(hrs / 24);
+  if (days < 7) return `${days} day${days === 1 ? '' : 's'} ago`;
   return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 }
 
 function eventLabel(status: string) {
-  const map: Record<string, string> = { scheduled: 'Upcoming', live: 'Live', completed: 'Final', postponed: 'Postponed', cancelled: 'Cancelled', delayed: 'Delayed' };
+  const map: Record<string, string> = { scheduled: 'Upcoming', live: 'Live', completed: 'FT', postponed: 'Postponed', cancelled: 'Cancelled', delayed: 'Delayed' };
   return map[status] ?? status;
 }
 
-async function loadHomeData(): Promise<HomeData> {
+function eventTimeOrStatus(ev: FeedEvent) {
+  if (ev.status === 'live') return 'Live';
+  if (ev.status === 'completed') return 'FT';
+  const d = new Date(ev.start_time_utc);
+  if (Number.isNaN(d.getTime())) return eventLabel(ev.status);
+  return d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+}
+
+async function loadHomeData() {
   noStore();
-  let health: HomeData['health'] = { status: 'unavailable', detail: 'Database is not configured.' };
   let stories: FeedStory[] = [];
   let events: FeedEvent[] = [];
   let sports: SportRow[] = [];
-
   if (isDatabaseConfigured()) {
-    try {
-      await dbQuery('select 1');
-      health = { status: 'live', detail: 'Platform services are responding.' };
-    } catch {
-      health = { status: 'unavailable', detail: 'Database is unreachable right now.' };
-    }
-
     try {
       stories = await dbQuery<FeedStory>(
         `select id, slug, title, summary, source_name, image_url, published_at, created_at, type
          from public.articles where status = 'published'
-         order by coalesce(published_at, created_at) desc limit 13`,
+         order by coalesce(published_at, created_at) desc limit 28`,
       );
     } catch { /* empty */ }
     try {
       events = await dbQuery<FeedEvent>(
-        `select e.id, e.start_time_utc, e.status, e.venue,
+        `select e.id, e.start_time_utc, e.status,
                 c.name as competition_name, s.name as sport_name, s.slug as sport_slug,
                 max(case when ep.side = 'home' then ep.name end) as home_name,
                 max(case when ep.side = 'away' then ep.name end) as away_name,
@@ -83,233 +71,275 @@ async function loadHomeData(): Promise<HomeData> {
       sports = await dbQuery<SportRow>(`select name, slug from public.sports order by name asc limit 12`);
     } catch { /* empty */ }
   }
+  return { stories, events, sports };
+}
 
-  return { health, stories, events, sports };
+function StoryImage({ src, alt, className, placeholderClassName }: { src: string | null; alt: string; className: string; placeholderClassName: string }) {
+  if (src) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img className={className} src={src} alt={alt} loading="lazy" />;
+  }
+  return <div className={placeholderClassName} aria-hidden="true"><span>S</span></div>;
 }
 
 export default async function Home() {
-  const data = await loadHomeData();
-  const sports = data.sports.length > 0 ? data.sports : [
-    { name: 'Football', slug: 'football' },
-    { name: 'Basketball', slug: 'basketball' },
-    { name: 'Formula 1', slug: 'formula-1' },
-    { name: 'Tennis', slug: 'tennis' },
-    { name: 'Cricket', slug: 'cricket' },
-    { name: 'American Football', slug: 'american-football' },
-    { name: 'Baseball', slug: 'baseball' },
-    { name: 'Ice Hockey', slug: 'ice-hockey' },
-    { name: 'MMA', slug: 'mma' },
-    { name: 'Boxing', slug: 'boxing' },
-    { name: 'Golf', slug: 'golf' },
-    { name: 'Rugby', slug: 'rugby' },
+  const { stories, events, sports } = await loadHomeData();
+  const [lead, ...rest] = stories;
+  const stackA = rest.slice(0, 2);
+  const stackB = rest.slice(2, 4);
+  const latestRail = rest.slice(0, 10);
+  const moreGrid = rest.slice(4, 14);
+  const footballStories = stories.filter((s) => /football|premier|liga|serie|uefa|fifa|soccer|nfl/i.test(`${s.title} ${s.source_name ?? ''}`)).slice(0, 5);
+  const hoopsStories = stories.filter((s) => /nba|basketball|wnba|ncaa/i.test(`${s.title} ${s.source_name ?? ''}`)).slice(0, 5);
+  const sportList = sports.length > 0 ? sports : [
+    { name: 'Football', slug: 'football' }, { name: 'Basketball', slug: 'basketball' },
+    { name: 'Formula 1', slug: 'formula-1' }, { name: 'Tennis', slug: 'tennis' },
+    { name: 'Cricket', slug: 'cricket' }, { name: 'American Football', slug: 'american-football' },
+    { name: 'Baseball', slug: 'baseball' }, { name: 'Ice Hockey', slug: 'ice-hockey' },
+    { name: 'MMA', slug: 'mma' }, { name: 'Boxing', slug: 'boxing' },
+    { name: 'Golf', slug: 'golf' }, { name: 'Rugby', slug: 'rugby' },
   ];
-  const [hero, ...rest] = data.stories;
-  const sideStories = rest.slice(0, 5);
-  const moreStories = rest.slice(5, 9);
-  const liveOrRecent = data.events.slice(0, 4);
 
   return (
     <main className="page-container home-page">
-      <section className={`hero-banner ${hero?.image_url ? '' : 'hero-banner--no-image'}`} aria-label="Top story">
-        {hero?.image_url ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className="hero-banner__media" src={hero.image_url} alt="" loading="eager" />
-        ) : null}
-        <div className="hero-banner__overlay" aria-hidden="true" />
-        <div className="hero-banner__content">
-          <p className="hero-banner__kicker">
-            {hero ? (hero.source_name ?? 'Sporteefied Newsroom') : 'Sporteefied'}
-          </p>
-          <h1 className="hero-banner__title">
-            {hero ? <Link href={`/news/${hero.slug}`}>{hero.title}</Link> : <>Every Sport. Every Story. <span className="home-hero__accent">Every Fan.</span></>}
-          </h1>
-          <p className="hero-banner__summary">
-            {hero?.summary ? (hero.summary.slice(0, 240) + (hero.summary.length > 240 ? '…' : '')) : 'Live scores, real sports news, and fan communities — built on verified data and clear source attribution. When the newsroom is quiet, run ingestion to pull the latest headlines and fixtures.'}
-          </p>
-          <div className="hero-banner__meta">
-            {hero ? <span>{relativeOrDate(hero.published_at ?? hero.created_at)}</span> : <span>Global sports platform</span>}
-            <span className={`status-pill ${data.health.status === 'live' ? 'status-pill--positive' : 'status-pill--warning'}`}>
-              {data.health.status === 'live' ? 'Platform live' : 'Setup needed'}
-            </span>
+      {/* Scoreboard strip */}
+      <section className="scoreboard" aria-label="Matches and scores">
+        <div className="scoreboard__inner">
+          <div className="scoreboard__header">
+            <h2 className="scoreboard__title">Matches <span aria-hidden="true">●</span></h2>
+            <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+              <Link className="scoreboard__link" href="/live">Live</Link>
+              <Link className="scoreboard__link" href="/scores">Scores</Link>
+              <Link className="scoreboard__link" href="/fixtures">All fixtures</Link>
+            </div>
           </div>
-          <div className="hero-banner__actions">
-            {hero ? (
-              <Link className="btn btn-primary" href={`/news/${hero.slug}`}>Read story</Link>
-            ) : (
-              <Link className="btn btn-primary" href="/news">Open newsroom</Link>
-            )}
-            <Link className="btn btn-secondary" href="/live">Live &amp; scores</Link>
-          </div>
+          {events.length > 0 ? (
+            <div className="score-strip">
+              {events.slice(0, 4).map((ev) => (
+                <Link key={ev.id} href={`/events/${ev.id}`} className="score-tile">
+                  <p className="score-tile__league">{ev.competition_name || ev.sport_name}</p>
+                  <div className="score-tile__row">
+                    <span className="score-tile__team">{ev.home_name || 'TBD'}</span>
+                    <span className="score-tile__score">{ev.home_score ?? '–'}</span>
+                  </div>
+                  <div className="score-tile__row">
+                    <span className="score-tile__team">{ev.away_name || 'TBD'}</span>
+                    <span className="score-tile__score">{ev.away_score ?? '–'}</span>
+                  </div>
+                  <p className={`score-tile__state ${ev.status === 'live' ? 'is-live' : ''}`}>
+                    {eventTimeOrStatus(ev)}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="score-strip">
+              <div className="score-tile" style={{ gridColumn: '1 / -1' }}>
+                <p className="score-tile__league">Sporteefied</p>
+                <p style={{ margin: 0, color: '#ccc', fontSize: '0.92rem', lineHeight: 1.7 }}>
+                  No fixtures synced yet. Run ingestion from Admin to pull live scores and schedules.
+                </p>
+                <p className="score-tile__state">Awaiting sync</p>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      <section className="section-block" aria-label="Scores and fixtures">
+      {/* Top stories: lead + stacks + latest rail */}
+      <section className="top-stories section-block" aria-label="Top stories" style={{ marginTop: 24 }}>
         <div className="section-head">
           <div>
-            <p className="eyebrow">SCORES & FIXTURES</p>
-            <h2 className="section-head__title">What&apos;s happening</h2>
+            <p className="eyebrow">TOP STORIES</p>
+            <h2 className="section-head__title">The latest from the sports world</h2>
           </div>
-          <Link className="section-head__link" href="/fixtures">All fixtures →</Link>
+          <Link className="section-head__link" href="/news">More news</Link>
         </div>
-        {liveOrRecent.length > 0 ? (
-          <div className="score-strip">
-            {liveOrRecent.map((ev) => (
-              <Link key={ev.id} href={`/events/${ev.id}`} className="score-tile">
-                <p className="score-tile__league">{ev.competition_name || ev.sport_name}</p>
-                <div className="score-tile__row">
-                  <span className="score-tile__team">{ev.home_name || 'TBD'}</span>
-                  <span className="score-tile__score">{ev.home_score ?? '–'}</span>
-                </div>
-                <div className="score-tile__row">
-                  <span className="score-tile__team">{ev.away_name || 'TBD'}</span>
-                  <span className="score-tile__score">{ev.away_score ?? '–'}</span>
-                </div>
-                <p className="score-tile__state">{ev.status === 'scheduled' ? formatDate(ev.start_time_utc) : eventLabel(ev.status)}</p>
+
+        {lead ? (
+          <div className="top-stories__layout">
+            <article className="lead-story">
+              <Link href={`/news/${lead.slug}`} className="lead-story__media" aria-label={lead.title}>
+                <StoryImage src={lead.image_url} alt="" className="" placeholderClassName="lead-story__placeholder" />
               </Link>
-            ))}
+              <div className="lead-story__body">
+                <p className="card-tag">{lead.source_name ?? (lead.type === 'editorial' ? 'Sporteefied Editorial' : 'News')}</p>
+                <h3 className="lead-story__title">
+                  <Link href={`/news/${lead.slug}`}>{lead.title}</Link>
+                </h3>
+                {lead.summary ? <p className="lead-story__summary">{lead.summary.slice(0, 220)}{lead.summary.length > 220 ? '…' : ''}</p> : null}
+                <div className="card-meta">
+                  <span className="card-meta__time">{timeAgo(lead.published_at ?? lead.created_at)}</span>
+                </div>
+              </div>
+            </article>
+
+            <div className="story-stack">
+              {stackA.map((story) => (
+                <article key={story.id} className="stack-card">
+                  <Link href={`/news/${story.slug}`} className="stack-card__media" aria-label={story.title}>
+                    <StoryImage src={story.image_url} alt="" className="" placeholderClassName="stack-card__placeholder" />
+                  </Link>
+                  <p className="card-tag">{story.source_name ?? 'News'}</p>
+                  <h3 className="stack-card__title"><Link href={`/news/${story.slug}`}>{story.title}</Link></h3>
+                  <div className="card-meta"><span className="card-meta__time">{timeAgo(story.published_at ?? story.created_at)}</span></div>
+                </article>
+              ))}
+            </div>
+
+            <div className="story-stack">
+              {stackB.map((story) => (
+                <article key={story.id} className="stack-card">
+                  <Link href={`/news/${story.slug}`} className="stack-card__media" aria-label={story.title}>
+                    <StoryImage src={story.image_url} alt="" className="" placeholderClassName="stack-card__placeholder" />
+                  </Link>
+                  <p className="card-tag">{story.source_name ?? 'News'}</p>
+                  <h3 className="stack-card__title"><Link href={`/news/${story.slug}`}>{story.title}</Link></h3>
+                  <div className="card-meta"><span className="card-meta__time">{timeAgo(story.published_at ?? story.created_at)}</span></div>
+                </article>
+              ))}
+            </div>
+
+            <aside className="latest-panel" aria-label="Latest news">
+              <div className="latest-panel__header">
+                <h3 className="latest-panel__title">Latest news</h3>
+                <Link className="latest-panel__more" href="/news">See all</Link>
+              </div>
+              <ul className="latest-list">
+                {latestRail.map((story) => (
+                  <li key={story.id} className="latest-list__item">
+                    <Link href={`/news/${story.slug}`} className="latest-list__link">
+                      <span className="latest-list__time">{timeAgo(story.published_at ?? story.created_at)}</span>
+                      <p className="latest-list__headline">{story.title}</p>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </aside>
           </div>
         ) : (
           <div className="page-panel">
-            <p className="meta-line" style={{ margin: 0 }}>
-              No fixtures synced yet. Scores and schedules appear here after ingestion runs (ESPN scoreboard, keyless).
+            <p className="eyebrow">NEWSROOM</p>
+            <h3 style={{ margin: '8px 0 0', fontSize: '1.6rem', fontWeight: 900 }}>No stories yet</h3>
+            <p className="meta-line" style={{ marginTop: 10 }}>
+              The newsroom is ready. Sign in as admin and run <strong>“Run all free ingestion (RSS + ESPN)”</strong> to pull live headlines from 80+ sources, then publish Sporteefied editorial stories from the Admin desk.
             </p>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 16 }}>
+              <Link className="btn btn-primary" href="/admin">Open Admin</Link>
+              <Link className="btn btn-secondary" href="/about">About Sporteefied</Link>
+            </div>
           </div>
         )}
       </section>
 
-      <section className="section-block front-grid" aria-label="Latest news and activity">
-        <div>
-          <div className="section-head">
-            <div>
-              <p className="eyebrow">NEWSROOM</p>
-              <h2 className="section-head__title">Latest stories</h2>
-            </div>
-            <Link className="section-head__link" href="/news">All news →</Link>
-          </div>
-
-          {sideStories.length > 0 ? (
-            <div className="front-news-list">
-              {sideStories.map((story) => (
-                <article key={story.id} className="front-news-item">
-                  {story.image_url ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img className="front-news-item__img" src={story.image_url} alt="" loading="lazy" />
-                  ) : (
-                    <div className="front-news-item__img front-news-item__img--placeholder" aria-hidden="true">Sporteefied</div>
-                  )}
-                  <div>
-                    <p className="front-news-item__source">{story.source_name ?? (story.type === 'editorial' ? 'Sporteefied' : 'Source')}</p>
-                    <h3 className="front-news-item__title">
-                      <Link href={`/news/${story.slug}`}>{story.title}</Link>
-                    </h3>
-                    {story.summary ? <p className="front-news-item__summary">{story.summary.slice(0, 160)}{story.summary.length > 160 ? '…' : ''}</p> : null}
-                    <p className="front-news-item__meta">{relativeOrDate(story.published_at ?? story.created_at)}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <div className="page-panel">
-              <p className="meta-line" style={{ margin: 0 }}>
-                No stories yet. Run ingestion from Admin to pull live headlines from configured RSS and Google News sources (with source attribution and link-out).
-              </p>
-            </div>
-          )}
-        </div>
-
-        <div className="panel-stack">
-          <div className="page-panel">
-            <div className="section-head">
-              <div>
-                <p className="eyebrow">UPCOMING</p>
-                <h2 className="section-head__title" style={{ fontSize: '1.2rem' }}>Next on the calendar</h2>
-              </div>
-            </div>
-            {data.events.length > 0 ? (
-              <div className="mini-event-list">
-                {data.events.slice(0, 5).map((ev) => (
-                  <Link key={ev.id} href={`/events/${ev.id}`} className="mini-event">
-                    <div>
-                      <p className="mini-event__comp">{ev.competition_name || ev.sport_name}</p>
-                      <p className="mini-event__name">{ev.home_name || 'TBD'} <span style={{ color: '#8f9aa5' }}>vs</span> {ev.away_name || 'TBD'}</p>
-                      <p className="mini-event__time">{formatDate(ev.start_time_utc)}</p>
-                    </div>
-                    <span className="mini-event__status">{eventLabel(ev.status)}</span>
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <p className="meta-line">Fixtures appear after sports ingestion.</p>
-            )}
-            <p style={{ marginTop: 14 }}><Link className="text-link" href="/fixtures">See all fixtures →</Link></p>
-          </div>
-
-          <div className="page-panel">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">EXPLORE SPORTS</p>
-                <h2 style={{ margin: 0, fontSize: '1.2rem' }}>Find your game</h2>
-              </div>
-            </div>
-            <div className="sport-chips" style={{ marginTop: 14 }}>
-              {sports.slice(0, 12).map((sport) => (
-                <Link key={sport.slug} href={`/sports/${sport.slug}`} className="sport-chip">{sport.name}</Link>
-              ))}
-            </div>
-            <p style={{ marginTop: 14 }}><Link className="text-link" href="/sports">All sports →</Link></p>
-          </div>
-
-          <div className="page-panel" style={{ background: 'linear-gradient(180deg, rgba(255,122,24,0.08), rgba(20,24,29,0.95))' }}>
-            <p className="eyebrow">THE SPORTEEFIED DESK</p>
-            <h2 style={{ margin: '8px 0 0', fontSize: '1.2rem' }}>Built for fans. Powered by real sources.</h2>
-            <p className="meta-line" style={{ marginTop: 10 }}>
-              Sporteefied combines live scores, curated headlines from trusted publishers, and original Sporteefied editorial in one place. Every external story links to its source.
-            </p>
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 14 }}>
-              <Link className="btn btn-secondary" href="/about">About Sporteefied</Link>
-              <Link className="btn btn-secondary" href="/communities">Communities</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {moreStories.length > 0 && (
-        <section className="section-block" aria-label="More stories">
+      {/* More headlines grid */}
+      {moreGrid.length > 0 && (
+        <section className="section-block" aria-label="More headlines">
           <div className="section-head">
             <div>
               <p className="eyebrow">MORE TO READ</p>
               <h2 className="section-head__title">More headlines</h2>
             </div>
+            <Link className="section-head__link" href="/news">More</Link>
           </div>
-          <div className="story-grid">
-            {moreStories.map((story) => (
-              <article key={story.id} className="story-card">
-                <p className="story-card__source">{story.source_name ?? (story.type === 'editorial' ? 'Sporteefied' : 'Source')}</p>
-                <h3 className="story-card__title" style={{ fontSize: '1.1rem' }}>
-                  <Link href={`/news/${story.slug}`}>{story.title}</Link>
-                </h3>
-                {story.summary ? <p className="story-card__summary">{story.summary.slice(0, 140)}{story.summary.length > 140 ? '…' : ''}</p> : null}
-                <div className="content-card__footer">
-                  <span>{relativeOrDate(story.published_at ?? story.created_at)}</span>
-                  <span>{story.type === 'editorial' ? 'Sporteefied' : 'Source linked'}</span>
-                </div>
+          <div className="section-grid">
+            {moreGrid.slice(0, 5).map((story) => (
+              <article key={story.id} className="grid-card">
+                <Link href={`/news/${story.slug}`} className="grid-card__media" aria-label={story.title}>
+                  <StoryImage src={story.image_url} alt="" className="" placeholderClassName="grid-card__placeholder" />
+                </Link>
+                <p className="card-tag">{story.source_name ?? 'News'}</p>
+                <h3 className="grid-card__title"><Link href={`/news/${story.slug}`}>{story.title}</Link></h3>
+                <div className="card-meta"><span className="card-meta__time">{timeAgo(story.published_at ?? story.created_at)}</span></div>
               </article>
             ))}
           </div>
         </section>
       )}
 
-      <section className="section-block" aria-label="Platform status">
-        <details className="page-panel" style={{ padding: 16 }}>
-          <summary style={{ cursor: 'pointer', fontWeight: 600, color: '#c9d2da' }}>Platform status</summary>
-          <div style={{ marginTop: 12, display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-            <span className={`status-pill ${data.health.status === 'live' ? 'status-pill--positive' : 'status-pill--warning'}`}>
-              {data.health.status === 'live' ? 'Live' : 'Unavailable'}
-            </span>
-            <span className="meta-line">{data.health.detail}</span>
-
+      {/* Football section */}
+      {footballStories.length > 0 && (
+        <section className="section-block" aria-label="Football">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">FOOTBALL</p>
+              <h2 className="section-head__title">Football</h2>
+            </div>
+            <Link className="section-head__link" href="/sports/football">More</Link>
           </div>
-        </details>
+          <div className="section-grid">
+            {footballStories.map((story) => (
+              <article key={story.id} className="grid-card">
+                <Link href={`/news/${story.slug}`} className="grid-card__media" aria-label={story.title}>
+                  <StoryImage src={story.image_url} alt="" className="" placeholderClassName="grid-card__placeholder" />
+                </Link>
+                <p className="card-tag">{story.source_name ?? 'Football'}</p>
+                <h3 className="grid-card__title"><Link href={`/news/${story.slug}`}>{story.title}</Link></h3>
+                <div className="card-meta"><span className="card-meta__time">{timeAgo(story.published_at ?? story.created_at)}</span></div>
+              </article>
+            ))}
+          </div>
+          <div className="section-more"><Link className="btn btn-secondary" href="/sports/football">More football</Link></div>
+        </section>
+      )}
+
+      {/* Basketball section */}
+      {hoopsStories.length > 0 && (
+        <section className="section-block" aria-label="Basketball">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">BASKETBALL</p>
+              <h2 className="section-head__title">Basketball</h2>
+            </div>
+            <Link className="section-head__link" href="/sports/basketball">More</Link>
+          </div>
+          <div className="section-grid">
+            {hoopsStories.map((story) => (
+              <article key={story.id} className="grid-card">
+                <Link href={`/news/${story.slug}`} className="grid-card__media" aria-label={story.title}>
+                  <StoryImage src={story.image_url} alt="" className="" placeholderClassName="grid-card__placeholder" />
+                </Link>
+                <p className="card-tag">{story.source_name ?? 'Basketball'}</p>
+                <h3 className="grid-card__title"><Link href={`/news/${story.slug}`}>{story.title}</Link></h3>
+                <div className="card-meta"><span className="card-meta__time">{timeAgo(story.published_at ?? story.created_at)}</span></div>
+              </article>
+            ))}
+          </div>
+          <div className="section-more"><Link className="btn btn-secondary" href="/sports/basketball">More basketball</Link></div>
+        </section>
+      )}
+
+      {/* Sports directory */}
+      <section className="section-block" aria-label="Explore sports">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">EXPLORE</p>
+            <h2 className="section-head__title">Sports</h2>
+          </div>
+          <Link className="section-head__link" href="/sports">All sports</Link>
+        </div>
+        <div className="sport-chips">
+          {sportList.map((sport) => (
+            <Link key={sport.slug} href={`/sports/${sport.slug}`} className="sport-chip">{sport.name}</Link>
+          ))}
+        </div>
+      </section>
+
+      {/* About / value prop */}
+      <section className="section-block" aria-label="About Sporteefied">
+        <div className="page-panel" style={{ display: 'flex', justifyContent: 'space-between', gap: 20, alignItems: 'center', flexWrap: 'wrap' }}>
+          <div style={{ maxWidth: 760 }}>
+            <p className="eyebrow">SPORTEEFIED</p>
+            <h2 style={{ margin: '8px 0 0', fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 900, letterSpacing: '-0.02em', textTransform: 'uppercase' }}>Every Sport. Every Story. Every Fan.</h2>
+            <p className="meta-line" style={{ marginTop: 10 }}>
+              Live scores, trusted headlines from real publishers, and original Sporteefied editorial — in one place. External stories always link to the original source.
+            </p>
+          </div>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <Link className="btn btn-primary" href="/news">Newsroom</Link>
+            <Link className="btn btn-secondary" href="/about">About</Link>
+          </div>
+        </div>
       </section>
     </main>
   );

@@ -69,19 +69,19 @@ export async function SearchResults({ query }: { query: string }) {
   if (total === 0) {
     return (
       <div className="page-panel">
-        <DataState title={`No results for "${query}"`} description="Try a different term. Search covers sports, news, events, and communities." />
+        <DataState title={`No results for “${query}”`} description="Try a different term. Search covers sports, news, events, and communities." />
       </div>
     );
   }
 
   return (
-    <div style={{ display: 'grid', gap: 16 }}>
+    <div style={{ display: 'grid', gap: 20 }}>
       <p className="search-results__count">{total} results for “{query}”</p>
 
       {sports.length > 0 && (
         <section className="page-panel" aria-label="Sports results">
           <div className="section-heading"><div><p className="eyebrow">SPORTS</p><h2>Sports</h2></div><span className="status-pill">{sports.length}</span></div>
-          <div className="sports-grid" style={{ marginTop: 12 }}>
+          <div className="sports-grid" style={{ marginTop: 14 }}>
             {sports.map((sport) => (
               <Link className="sport-card" href={`/sports/${sport.slug}`} key={sport.id}>
                 <div className="sport-card__header"><div><p className="eyebrow">SPORT</p><h2>{sport.name}</h2></div><span className="sport-card__icon" aria-hidden="true">◈</span></div>
@@ -95,12 +95,12 @@ export async function SearchResults({ query }: { query: string }) {
       {articles.length > 0 && (
         <section className="page-panel" aria-label="News results">
           <div className="section-heading"><div><p className="eyebrow">NEWS</p><h2>News</h2></div><span className="status-pill">{articles.length}</span></div>
-          <div style={{ display: 'grid', gap: 10, marginTop: 12 }}>
+          <div style={{ marginTop: 8 }}>
             {articles.map((a) => (
-              <Link key={a.slug} href={`/news/${a.slug}`} className="page-panel" style={{ display: 'block', padding: 12, textDecoration: 'none', color: 'inherit' }}>
+              <Link key={a.slug} href={`/news/${a.slug}`} className="list-row">
                 <div className="eyebrow">{a.source_name || 'News'}</div>
-                <div style={{ fontWeight: 600, marginTop: 4 }}>{a.title}</div>
-                {a.summary ? <div style={{ opacity: 0.8, fontSize: 14, marginTop: 4 }}>{a.summary.slice(0, 160)}</div> : null}
+                <div className="list-row__title">{a.title}</div>
+                {a.summary ? <div className="list-row__meta">{a.summary.slice(0, 160)}{a.summary.length > 160 ? '…' : ''}</div> : null}
               </Link>
             ))}
           </div>
@@ -110,12 +110,12 @@ export async function SearchResults({ query }: { query: string }) {
       {events.length > 0 && (
         <section className="page-panel" aria-label="Event results">
           <div className="section-heading"><div><p className="eyebrow">EVENTS</p><h2>Events</h2></div><span className="status-pill">{events.length}</span></div>
-          <div style={{ display: 'grid', gap: 10, marginTop: 12 }}>
+          <div style={{ marginTop: 8 }}>
             {events.map((e) => (
-              <Link key={e.id} href={`/events/${e.id}`} className="page-panel" style={{ display: 'block', padding: 12, textDecoration: 'none', color: 'inherit' }}>
+              <Link key={e.id} href={`/events/${e.id}`} className="list-row">
                 <div className="eyebrow">{e.sport_name}{e.competition_name ? ` · ${e.competition_name}` : ''}</div>
-                <div style={{ fontWeight: 600, marginTop: 4 }}>{e.home_name ?? 'TBD'} vs {e.away_name ?? 'TBD'}</div>
-                <div style={{ opacity: 0.8, fontSize: 14, marginTop: 4 }}>{fmtDate(e.start_time_utc)} · {e.status}</div>
+                <div className="list-row__title">{e.home_name ?? 'TBD'} vs {e.away_name ?? 'TBD'}</div>
+                <div className="list-row__meta">{fmtDate(e.start_time_utc)} · {e.status}</div>
               </Link>
             ))}
           </div>
@@ -125,11 +125,11 @@ export async function SearchResults({ query }: { query: string }) {
       {communities.length > 0 && (
         <section className="page-panel" aria-label="Community results">
           <div className="section-heading"><div><p className="eyebrow">COMMUNITIES</p><h2>Communities</h2></div><span className="status-pill">{communities.length}</span></div>
-          <div style={{ display: 'grid', gap: 10, marginTop: 12 }}>
+          <div style={{ marginTop: 8 }}>
             {communities.map((c) => (
-              <Link key={c.slug} href={`/communities/${c.slug}`} className="page-panel" style={{ display: 'block', padding: 12, textDecoration: 'none', color: 'inherit' }}>
-                <div style={{ fontWeight: 600 }}>{c.name}</div>
-                {c.description ? <div style={{ opacity: 0.8, fontSize: 14, marginTop: 4 }}>{c.description}</div> : null}
+              <Link key={c.slug} href={`/communities/${c.slug}`} className="list-row">
+                <div className="list-row__title" style={{ marginTop: 0 }}>{c.name}</div>
+                {c.description ? <div className="list-row__meta">{c.description}</div> : null}
                 <div className="provenance-line" style={{ marginTop: 6 }}>{Number(c.member_count || 0)} members</div>
               </Link>
             ))}

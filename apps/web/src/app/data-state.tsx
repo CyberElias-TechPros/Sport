@@ -11,13 +11,10 @@ export function DataState({
 }) {
   return (
     <section className={`data-state data-state--${tone}`} aria-label={title}>
-      <span className="data-state__icon" aria-hidden="true">
-        {tone === 'warning' ? '!' : '·'}
-      </span>
       <div>
-        <p className="data-state__eyebrow">{eyebrow}</p>
-        <h3>{title}</h3>
-        <p>{description}</p>
+        <p className="eyebrow">{eyebrow}</p>
+        <h3 className="data-state__title">{title}</h3>
+        <p className="data-state__description">{description}</p>
       </div>
     </section>
   );
