@@ -8,6 +8,7 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const sport = url.searchParams.get('sport');
   const status = url.searchParams.get('status');
+  const date = url.searchParams.get('date'); // YYYY-MM-DD (UTC day)
   const limitRaw = Number(url.searchParams.get('limit') ?? '50');
   const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(limitRaw, 1), 100) : 50;
 
@@ -20,6 +21,13 @@ export async function GET(request: Request) {
   if (status) {
     values.push(status);
     conditions.push(`e.status = $${values.length}`);
+  }
+  if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    values.push(`${date}T00:00:00Z`);
+    const startIdx = values.length;
+    values.push(`${date}T23:59:59.999Z`);
+    const endIdx = values.length;
+    conditions.push(`e.start_time_utc >= $${startIdx}::timestamptz and e.start_time_utc <= $${endIdx}::timestamptz`);
   }
   const where = conditions.length > 0 ? `where ${conditions.join(' and ')}` : '';
   values.push(limit);
@@ -43,7 +51,7 @@ export async function GET(request: Request) {
        join public.sports s on s.id = e.sport_id
        left join public.competitions c on c.id = e.competition_id
        ${where}
-       order by e.start_time_utc desc
+       order by e.start_time_utc ${status === 'scheduled' ? 'asc' : 'desc'}
        limit $${values.length}`,
       values,
     );

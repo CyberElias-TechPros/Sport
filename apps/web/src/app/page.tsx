@@ -229,6 +229,51 @@ export default async function Home() {
         )}
       </section>
 
+      {/* Latest scores */}
+      {events.length > 0 && (
+        <section className="section-block" aria-label="Latest scores">
+          <div className="section-head">
+            <h2 className="section-head__title">{events.some(e => e.status === 'live') ? 'Live now' : 'Scores & fixtures'}</h2>
+            <Link className="section-head__link" href="/scores">More</Link>
+          </div>
+          <div className="game-list">
+            {events.slice(0, 4).map((ev) => {
+              const homeName = ev.home_name || 'TBD';
+              const awayName = ev.away_name || 'TBD';
+              const hs = ev.home_score;
+              const as = ev.away_score;
+              const isFinal = ev.status === 'completed';
+              const homeWin = isFinal && hs != null && as != null && hs > as;
+              const awayWin = isFinal && hs != null && as != null && as > hs;
+              const statusClass = ev.status === 'live' ? 'is-live' : isFinal ? 'is-final' : '';
+              const label = ev.status === 'live' ? 'Live' : ev.status === 'completed' ? 'FT' : new Date(ev.start_time_utc).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+              return (
+                <Link key={ev.id} href={`/events/${ev.id}`} className="game-card">
+                  <div className="game-card__top">
+                    <p className="game-card__comp">{ev.competition_name || ev.sport_name}</p>
+                    <span className={`game-card__status ${statusClass}`}>{label}</span>
+                  </div>
+                  <div className="game-card__body">
+                    <div className="game-card__team">
+                      <span className={`game-card__team-name ${homeWin ? 'is-winner' : awayWin ? 'is-loser' : ''}`}>{homeName}</span>
+                      <span className={`game-card__score ${awayWin ? 'is-loser' : ''} ${hs == null ? 'is-empty' : ''}`}>{hs ?? '–'}</span>
+                    </div>
+                    <div className="game-card__team">
+                      <span className={`game-card__team-name ${awayWin ? 'is-winner' : homeWin ? 'is-loser' : ''}`}>{awayName}</span>
+                      <span className={`game-card__score ${homeWin ? 'is-loser' : ''} ${as == null ? 'is-empty' : ''}`}>{as ?? '–'}</span>
+                    </div>
+                  </div>
+                  <div className="game-card__footer">
+                    <p className="game-card__meta">{new Date(ev.start_time_utc).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
+                    <span className="game-card__cta">Game center →</span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {/* More headlines grid */}
       {moreGrid.length > 0 && (
         <section className="section-block" aria-label="More headlines">
