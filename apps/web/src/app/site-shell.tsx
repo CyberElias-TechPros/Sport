@@ -5,14 +5,19 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <SiteNav />
-      <div className="site-content">{children}</div>
+      <div id="main-content" className="site-content" tabIndex={-1}>{children}</div>
       <footer className="site-footer">
         <div className="site-footer__inner">
           <p>Sporteefied · Every Sport. Every Story. Every Fan.</p>
           <nav aria-label="Footer links">
-            <Link href="/news">News coverage</Link>
-            <Link href="/communities">Community status</Link>
-            <Link href="/auth">Account access</Link>
+            <Link href="/about">About</Link>
+            <Link href="/news">News</Link>
+            <Link href="/sports">Sports</Link>
+            <Link href="/communities">Communities</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/account">Account</Link>
+            <Link href="/admin">Admin</Link>
           </nav>
         </div>
       </footer>

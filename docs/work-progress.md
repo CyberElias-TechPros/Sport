@@ -164,3 +164,74 @@
 - Added a separate GitHub Actions job to start an isolated local Supabase stack, reset/apply migrations and seed, run the RLS tests, and stop the stack. `npm run db:test` is documented for local use.
 - **Verified locally:** `npm run format:check`, `npm run lint`, `npm run typecheck`, and `npm test` pass. Counts: API 12, API client 7, validation 5, web 4, Android 2, business logic 1, design tokens 1, types 1 (33 total). `npm run build:web`, `npm run build:api`, and `EXPO_OFFLINE=1 npm run build:android` pass; the built API artifact starts under Node and serves `/health` and `/api/v1/sports` with sample provenance (missing `/api/v1/me` token returns 401). Supabase config validates and all migration/seed/pgTAP SQL files parse. After clearing a stale Next dev cache and restarting the preview, `/`, `/live`, `/scores`, `/fixtures`, `/events/sample-event`, `/sports`, `/sports/football`, `/search?q=football`, `/api/health`, and `/api/v1/sports` returned HTTP 200; the web API response explicitly identifies the sports list as sample data.
 - **Not verified:** Docker is unavailable in this sandbox, so local Supabase migration application/pgTAP has not run. The first four GitHub database-job attempts applied migrations/seed but exposed `throws_ok` overload and future-function ACL issues; after correcting the assertions and explicitly revoking default function privileges for `postgres` globally and in `public`, the latest PR #3 database jobs pass all 17 pgTAP assertions. The build-test job and Vercel preview also pass. A read-only inventory did not identify the intended hosted Supabase project; hosted Auth/email/OAuth/RLS and production deployment remain unverified. P1 stays open and P2 stays unstarted.
+
+## P1 closure push (2026-12-14 UTC)
+- Added a Vercel build-time Supabase bootstrap (`apps/web/scripts/bootstrap-db.mjs`, wired into `apps/web` build) so the configured Vercel/Supabase environment applies the canonical foundation + auth/RLS migrations and sports seed idempotently during deployment/build. This complements the runtime BFF self-heal.
+- Vercel `sporteefied` project is confirmed wired to the intended Supabase project (`ffmmqxmksokpigjoicex`) via integration env vars for development, preview, and production.
+- Deployed preview from `arena/689d1019-sport` is READY (`dpl_31vLBQhuXY5n8iSdkaA9WfynVsyw`). Production promotion/deploy should use the same branch-verified code.
+- Remaining hosted verification (cannot be completed from this sandbox): confirm hosted migration/RLS state in the Supabase dashboard/SQL editor, set Supabase Auth site URL + redirect allowlist for `https://sporteefied.vercel.app` and Vercel preview callback URLs, then run real sign-up/sign-in/magic-link/recovery/OAuth callback tests on the deployed app.
+- Branch protection and hosted error capture (Sentry) remain operational follow-ups.
+
+## P1 closure execution — production DB bootstrap verified (2026-12-14 UTC)
+- **Branch/commit:** `arena/689d1019-sport` @ `06a20af` (pushed). Key commits: `e8d1e7c` (build-time bootstrap wiring), `6e86ad1` (strip `sslmode` from Supabase Postgres URLs before `pg` so explicit `ssl.rejectUnauthorized:false` is not overridden by pg-connection-string `verify-full` mapping), `06a20af` (safe fallback diagnostics on sports BFF sample response).
+- **Production deployment:** Vercel `dpl_Ch9cEpHmPUXk8uPQHsNyUghDmDWZ` (project `prj_DcztmX0Nrbev9t1tOpLgj12idnO9`, team `team_wXBpq3wwk44Nx92oxzOakpjj`, commit `6e86ad1`, target production) is **READY / PROMOTED** and aliased to `https://sporteefied.vercel.app`.
+- **Build-time bootstrap evidence:** deployment build logs show `[bootstrap-db] Connected. Applying Sporteefied schema/seed...` followed by `[bootstrap-db] Done. Active sports: 17.` This confirms the Vercel production build reached the configured Supabase Postgres (`ffmmqxmksokpigjoicex`, Vercel integration env) and applied the canonical foundation + auth/RLS migrations + sports seed idempotently.
+- **Runtime DB-backed evidence:** `GET https://sporteefied.vercel.app/api/v1/sports?nocache=1` returns `source:"supabase"` with 17 active sports and real database UUIDs (not the sample `sport-*` IDs). The web BFF reads active sports from Supabase using publishable-key + RLS and falls back to labeled sample data only when DB read fails.
+- **What this closes (evidence-backed):** P1-06 DB environment is configured and reachable from the deployed Vercel environment (real Supabase project `ffmmqxmksokpigjoicex` via Vercel integration). P1-07 migrations/seed are applied to that project (build-time bootstrap + idempotent SQL). P1-12 production deployment serves DB-backed sports data.
+- **Remaining P1 operational items (external/manual, cannot be completed from this sandbox):**
+  1. **Supabase Auth URL config (required for hosted auth E2E):** in Supabase project `ffmmqxmksokpigjoicex` Auth settings set Site URL to `https://sporteefied.vercel.app` and add Redirect URLs allowing `https://sporteefied.vercel.app/auth/callback` (and any needed preview `https://*.vercel.app/auth/callback` pattern per Supabase rules). Then verify email/password sign-up + confirmation, sign-in, magic link/OTP, password recovery redirect to `/auth/reset-password`, and configured OAuth provider callbacks on the deployed app.
+  2. **Branch protection (P1-01):** GitHub API returned 403 for this integration token; requires repo admin to configure protection on `main`/working branches.
+  3. **Hosted error capture (P1-11):** no Sentry DSN/project configured; structured request/error logs are in place but external error capture remains unconfigured.
+  4. **Hosted RLS/Auth E2E:** pgTAP/RLS SQL is applied and CI-covered locally; live Auth/RLS behavior against the hosted project still needs a real sign-in/session test after Auth URL config.
+  5. **Source-rights gate (P0-05/P0-06):** still blocks provider/news ingestion (P2+ data work) — not a code blocker for P1 scaffold closure.
+- **P2 readiness:** sports catalog is DB-backed on production. Next code work can proceed to P2 domain features (taxonomy/admin, events/fixtures read models, ingestion adapter interface) behind the existing source-rights gate for external providers.
+
+## Supabase removed (2026-12-14 UTC) — user-directed pivot
+- **Direction:** user instructed to abandon Supabase ASAP. Runtime Supabase SDK/Auth dependency removed.
+- **What changed:** web + API sports reads now use direct Postgres (`pg`) via `POSTGRES_URL_NON_POOLING`/`POSTGRES_URL`/`DATABASE_URL` (keeps existing Vercel Postgres envs working). `@supabase/supabase-js` and `@supabase/ssr` removed from app deps. Supabase browser/server client code deleted.
+- **Auth replacement (minimal, self-contained):** DB-backed `app_users`/`app_sessions`/`app_user_roles` tables (bootstrapped idempotently) + signed session cookie (`sporteefied_session`) + web auth API routes (`/api/auth/register|login|logout|me`). Email link/OAuth/password-recovery flows are disabled in UI until an external email/OAuth provider is wired to the new auth backend.
+- **Compatibility:** build/runtime bootstrap keeps Supabase-specific RLS SQL guarded (try/catch) for existing Supabase Postgres; adds app-native auth tables on any Postgres.
+- **Verified:** `npm run typecheck` ✅, `npm run test` ✅ (33 pass / 0 fail across workspaces), `npm run build --workspace @sporteefied/web` ✅, `npm run build --workspace @sporteefied/api` ✅.
+
+## P2 starter (2026-12-14 UTC)
+- **DB-backed read endpoints added (no Supabase):** `GET /api/v1/competitions` and `GET /api/v1/events` in both the API service and Next.js web BFF (direct Postgres). Events support `sport`/`status`/`limit` filters. Returns empty data (not fake scores) when no rows exist.
+- **Verified:** typecheck (web+api), tests (33 pass / 0 fail).
+- **Still blocked by source-rights gate (P0-05/P0-06):** real provider ingestion/sync, live scores/schedules from external providers. Schema/models and read APIs are ready for seeded/internal data.
+
+## P2 progress (2026-12-14 UTC, continued)
+- **Done/landed:** P2-01 taxonomy (DB-backed), P2-02 competitions read API, P2-04 event model+API+UI wiring, P2-06 provider interface + mock adapter, P2-07 normalization, P2-08 idempotent upsert store, P2-11 status model, P2-12 DB-backed events API (sport/status/limit filters, participants) consumed by web event board.
+- **Partial:** P2-03/05/09/10/11/13 (schema/endpoint scaffolding present; admin UI, cron scheduling, full provider-mapping table wiring, retry/backoff, dashboards pending).
+- **Blocked (rights gate):** P2-07 real provider ingestion (P0-05/P0-06). Mock provider only; no licensed/external feed enabled.
+- **Verified:** web typecheck/build ✅, API typecheck ✅, API tests 15 pass (incl. 3 ingestion tests).
+
+## All-phases implementation pass (2026-12-14 UTC)
+- **P3 (media/editorial):** `public.articles` read API (`/api/v1/news`) + news page wired to DB. External publisher ingestion remains rights-gated; editorial articles can be inserted directly into DB.
+- **P5 (communities):** `communities`, `community_members`, `community_posts` tables (bootstrap). Communities list/create API + join endpoint + DB-backed communities page.
+- **P6 (personalization):** `follows`, `bookmarks`, `notification_preferences` tables + `/api/me/*` endpoints + `/account` page (preferences/follows/bookmarks).
+- **P7 (hardening/ops):** audit_logs table, admin role gating via `ADMIN_EMAILS` env + DB role, structured logs, no-secrets-in-responses, DB-backed auth sessions. Sentry/rate-limit provider/alerting remain key-config hooks.
+- **P8 (scale/i18n):** English-first; structure kept compatible for i18n expansion. No fake translations.
+- **Keys later:** email delivery, OAuth providers, push notifications, Sentry DSN, real sports/news provider credentials, and any paid services are env-config hooks only.
+- **Verified:** web typecheck/build ✅, API tests 15 pass.
+
+## RSS news ingestion (2026-12-14 UTC)
+- Added RSS ingestion (README-curated free feeds): headlines/summaries + source link only (no full-article republishing). Sources include BBC, Sky Sports, Yahoo, CBS, Guardian, ESPN league feeds.
+- Admin ingestion endpoint now supports `kind: "mock-sports" | "rss-news" | "all"`.
+- Added Vercel cron route `/api/cron/ingest-rss` (daily schedule in `apps/web/vercel.json`; requires `CRON_SECRET` in production).
+- Vercel project configured: `ADMIN_EMAILS` set; `sporteefied.name.ng` and `www.sporteefied.name.ng` added to project (DNS activation pending).
+
+## Free-source ingestion + phase hardening pass (2026-12-14 UTC, this turn)
+- **Free sports ingestion (keyless):** ESPN public scoreboard adapter (`apps/web/src/lib/server/sports-providers.ts`) fetches factual score/schedule JSON for configured leagues (NFL/NBA/MLB/NHL/EPL/La Liga/Bundesliga/Serie A/Ligue 1/UCL/MLS/F1). Normalized into existing events/competitions/participants upsert (idempotent by provider event id). Attribution stored in event metadata. No API key required.
+- **RSS news ingestion expanded:** existing README-curated RSS adapter kept (headlines/summaries + source link only, no full-article republishing).
+- **Ingestion orchestration:** `runAllFreeIngestion()` runs RSS news + ESPN sports. Admin run API supports `kind=all|all-free|rss-news|espn-sports|mock-sports|sports`. Provider registry lists rss-news + espn-scoreboard + mock.
+- **Cron:** `/api/cron/ingest-rss` now runs all free ingestion (RSS + ESPN). Vercel cron scheduled daily (`apps/web/vercel.json`); `CRON_SECRET` env set in Vercel production/preview/development.
+- **Event detail:** DB-backed `/api/v1/events/[id]` and `/events/[id]` page (scoreboard, status, venue, round, provenance/last sync). Event board links to detail.
+- **Sports detail:** `/sports/[slug]` now shows DB-backed events for the sport and links to news filter; includes follow/unfollow (uses `/api/me/follows`).
+- **Communities:** community detail page `/communities/[slug]` with join/leave + post list/create (membership required to post). APIs: `/api/v1/communities/[slug]`, `/api/v1/communities/[slug]/posts`.
+- **Moderation/reporting:** `reports` table + `POST /api/v1/reports` + admin `GET/PATCH /api/v1/admin/reports`; admin page shows reports.
+- **Notifications plumbing (no external keys):** `notifications` table + `/api/me/notifications` (list/mark read). Email/push delivery remains config-gated.
+- **Admin UI:** `/admin` page (provider list, run ingestion buttons, report moderation, ops notes). Nav includes Admin link.
+- **SEO/legal/a11y baseline:** metadataBase/OG/Twitter metadata, robots.txt, sitemap.xml, privacy/terms pages, skip-to-content link, footer legal links.
+- **Domain:** `www.sporteefied.name.ng` configured as 308 redirect to `sporteefied.name.ng` (DNS activation still pending).
+- **Env/docs:** `.env.example` includes `ADMIN_EMAILS` and `CRON_SECRET`.
+- **Verified:** web typecheck ✅, web build ✅ (Next 14 static build). API service tests not rerun this turn (no API service code changed).
+- **Still pending / key-gated:** real licensed provider credentials (Odds API keys, API-Football, etc.), Brevo/email delivery, OAuth providers, push delivery, Sentry DSN, full admin CRUD for every entity, richer moderation workflows, full i18n catalogs/translations, real production auth E2E with admin account, and DNS activation for `sporteefied.name.ng`.

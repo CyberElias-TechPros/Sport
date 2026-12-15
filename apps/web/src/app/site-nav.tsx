@@ -5,10 +5,8 @@ import { usePathname } from 'next/navigation';
 import { AuthStatus } from './auth-status';
 
 const items = [
-  { href: '/', label: 'Home' },
   { href: '/news', label: 'News' },
-  { href: '/live', label: 'Live' },
-  { href: '/scores', label: 'Scores' },
+  { href: '/live', label: 'Live Scores', live: true },
   { href: '/fixtures', label: 'Fixtures' },
   { href: '/sports', label: 'Sports' },
   { href: '/communities', label: 'Communities' },
@@ -21,9 +19,7 @@ export function SiteNav() {
     <header className="site-header">
       <div className="site-header__inner">
         <Link className="site-brand" href="/" aria-label="Sporteefied home">
-          <span className="site-brand__mark" aria-hidden="true">
-            S
-          </span>
+          <span className="site-brand__mark" aria-hidden="true">S</span>
           <span>Sporteefied</span>
         </Link>
 
@@ -33,7 +29,7 @@ export function SiteNav() {
               item.href === '/'
                 ? pathname === '/'
                 : item.href === '/live'
-                  ? pathname.startsWith('/live') || pathname.startsWith('/events/')
+                  ? pathname.startsWith('/live') || pathname.startsWith('/scores') || pathname.startsWith('/events/')
                   : pathname.startsWith(item.href);
             return (
               <Link
@@ -42,6 +38,7 @@ export function SiteNav() {
                 aria-current={active ? 'page' : undefined}
                 className={active ? 'site-nav-link is-active' : 'site-nav-link'}
               >
+                {item.live ? <span className="live-dot" aria-hidden="true" /> : null}
                 {item.label}
               </Link>
             );
@@ -50,12 +47,10 @@ export function SiteNav() {
 
         <div className="site-header__actions">
           <form className="site-search" action="/search" role="search">
-            <label className="visually-hidden" htmlFor="site-search-input">
-              Search sports
-            </label>
-            <input id="site-search-input" name="q" type="search" placeholder="Search sports…" />
+            <label className="visually-hidden" htmlFor="site-search-input">Search Sporteefied</label>
+            <input id="site-search-input" name="q" type="search" placeholder="Search" />
             <button type="submit" aria-label="Search">
-              ⌕
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
             </button>
           </form>
           <AuthStatus />

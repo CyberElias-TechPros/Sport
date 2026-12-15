@@ -2,63 +2,49 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { isSupabaseConfigured } from '@/lib/supabase/env';
-import { createSupabaseBrowserClient } from '@/lib/supabase/browser';
+
+type MeResponse = { data: { id: string; email: string; displayName: string | null } | null };
 
 export function AuthStatus() {
-  const configured = isSupabaseConfigured();
-  const [email, setEmail] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+  const [user, setUser] = useState<{ email: string; displayName: string | null } | null>(null);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    if (!configured) return;
+    let cancelled = false;
+    void fetch('/api/auth/me', { cache: 'no-store' })
+      .then((r) => r.json() as Promise<MeResponse>)
+      .then((body) => {
+        if (!cancelled) setUser(body.data ? { email: body.data.email, displayName: body.data.displayName } : null);
+      })
+      .catch(() => {
+        if (!cancelled) setUser(null);
+      })
+      .finally(() => {
+        if (!cancelled) setLoaded(true);
+      });
+    return () => { cancelled = true; };
+  }, []);
 
-    const supabase = createSupabaseBrowserClient();
-    void supabase.auth.getUser().then(({ data }) => setEmail(data.user?.email ?? null));
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      setEmail(session?.user.email ?? null);
-    });
-
-    return () => data.subscription.unsubscribe();
-  }, [configured]);
-
-  async function signOut() {
-    if (!configured) return;
-    setBusy(true);
-    setError('');
-    try {
-      const { error: signOutError } = await createSupabaseBrowserClient().auth.signOut();
-      if (signOutError) throw signOutError;
-      setEmail(null);
-    } catch {
-      setError('Sign-out did not complete. Try again.');
-    } finally {
-      setBusy(false);
-    }
+  if (!loaded) {
+    return <div className="nav-auth" aria-hidden="true" style={{ width: 72, height: 36 }} />;
   }
 
-  if (!email) {
+  if (!user) {
     return (
-      <Link className="nav-auth" href="/auth">
-        Sign in
-      </Link>
+      <div className="nav-auth">
+        <Link className="nav-auth__link nav-auth__link--primary" href="/auth">Sign in</Link>
+      </div>
     );
   }
 
+  const label = user.displayName?.trim() || user.email.split('@')[0] || 'Account';
+  const initial = (label[0] || 'S').toUpperCase();
   return (
-    <div className="nav-account">
-      <span className="nav-account-email" title={email}>
-        {email}
-      </span>
-      <button className="nav-auth" type="button" onClick={() => void signOut()} disabled={busy}>
-        {busy ? 'Signing out…' : 'Sign out'}
-      </button>
-      {error && (
-        <span className="nav-auth-error" role="alert">
-          {error}
-        </span>
-      )}
+    <div className="nav-auth">
+      <Link className="nav-auth__user" href="/account" title={user.email}>
+        <span className="nav-auth__avatar" aria-hidden="true">{initial}</span>
+        <span>{label}</span>
+      </Link>
     </div>
   );
 }

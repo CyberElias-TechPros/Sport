@@ -1,68 +1,166 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { dbQuery, isDatabaseConfigured } from '@/lib/server/db';
 import { DataState } from '../data-state';
 
-export default function NewsPage() {
+export const metadata: Metadata = {
+  title: 'Sports News',
+  description: 'Latest sports headlines and updates from Sporteefied, with source attribution and links to original publishers.',
+  alternates: { canonical: '/news' },
+};
+
+type ArticleRow = {
+  id: string;
+  title: string;
+  slug: string;
+  summary: string | null;
+  source_name: string | null;
+  source_url: string | null;
+  image_url: string | null;
+  published_at: string | null;
+  created_at: string;
+  type: string;
+};
+
+async function loadArticles(q?: string) {
+  if (!isDatabaseConfigured()) return { configured: false, items: [] as ArticleRow[] };
+  const params: unknown[] = [];
+  let where = "status = 'published'";
+  if (q) { params.push(`%${q}%`); where += ` and (title ilike $${params.length} or coalesce(summary,'') ilike $${params.length})`; }
+  params.push(40);
+  const items = await dbQuery<ArticleRow>(
+    `select id, title, slug, summary, source_name, source_url, image_url, published_at, created_at, type
+     from public.articles where ${where}
+     order by coalesce(published_at, created_at) desc limit $${params.length}`,
+    params,
+  );
+  return { configured: true, items };
+}
+
+function formatDate(value: string | null) {
+  if (!value) return '';
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+}
+
+function timeAgo(value: string | null) {
+  if (!value) return '';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return '';
+  const diffMs = Date.now() - d.getTime();
+  const mins = Math.max(0, Math.round(diffMs / 60000));
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  const days = Math.round(hrs / 24);
+  return days < 7 ? `${days}d ago` : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+
+export default async function NewsPage({ searchParams }: { searchParams?: { q?: string } }) {
+  const q = (searchParams?.q ?? '').trim();
+  const { configured, items: articles } = await loadArticles(q || undefined).catch(() => ({ configured: true, items: [] as ArticleRow[] }));
+  const [lead, ...rest] = articles;
+
   return (
-    <main className="page-container content-page news-page">
-      <header className="page-intro page-intro--spread">
-        <div>
-          <p className="eyebrow">EDITORIAL &amp; VERIFIED SOURCES</p>
-          <h1>Sports news</h1>
-          <p>
-            The newsroom will bring together first-party coverage and rights-cleared stories from
-            verified publishers.
-          </p>
-        </div>
-        <div className="news-sort" aria-label="Story order">
-          <button type="button" aria-pressed="true" disabled>
-            Latest
-          </button>
-          <button type="button" aria-pressed="false" disabled>
-            Trending
-          </button>
-        </div>
+    <main className="page-container content-page">
+      <header className="page-intro">
+        <p className="eyebrow">NEWSROOM</p>
+        <h1>Sports news</h1>
+        <p>Real headlines from trusted publishers, plus original Sporteefied editorial. External stories always link to the original publisher.</p>
       </header>
 
-      <section className="news-filter-panel" aria-label="News filters">
-        <div className="news-filter-controls">
-          <label>
-            <span className="visually-hidden">Filter by sport</span>
-            <select aria-label="Filter by sport" disabled defaultValue="all-sports">
-              <option value="all-sports">All sports</option>
-            </select>
-          </label>
-          <label>
-            <span className="visually-hidden">Filter by competition</span>
-            <select aria-label="Filter by competition" disabled defaultValue="all-competitions">
-              <option value="all-competitions">All competitions</option>
-            </select>
-          </label>
-          <label>
-            <span className="visually-hidden">Filter by source</span>
-            <select aria-label="Filter by source" disabled defaultValue="all-sources">
-              <option value="all-sources">All sources</option>
-            </select>
-          </label>
-          <label>
-            <span className="visually-hidden">Filter by date</span>
-            <select aria-label="Filter by date" disabled defaultValue="all-dates">
-              <option value="all-dates">All dates</option>
-            </select>
-          </label>
-        </div>
-        <span className="status-pill">No verified stories</span>
-      </section>
-
-      <section className="news-empty" aria-label="News stories">
+      {!configured && (
         <DataState
-          eyebrow="SOURCE RIGHTS GATE"
-          title="News coverage is not connected yet"
-          description="External publishers are not enabled until source rights are verified. When coverage becomes available, Sporteefied will show only permitted summaries, clear publisher attribution, freshness, and a link to the original."
+          eyebrow="CONFIGURATION NEEDED"
+          title="Database not configured"
+          description="Configure the database to load published news."
           tone="warning"
         />
+      )}
+
+      <section className="news-filter-panel" aria-label="News filters">
+        <form action="/news" method="get" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', flex: 1 }}>
+          <label className="visually-hidden" htmlFor="news-q">Filter news</label>
+          <input id="news-q" name="q" type="search" defaultValue={q} placeholder="Filter news by keyword…" style={{ maxWidth: 360 }} />
+          <button type="submit" className="btn btn-secondary">Filter</button>
+          {q ? <Link className="text-link" href="/news">Clear</Link> : null}
+        </form>
+        <span className="status-pill">{articles.length > 0 ? `${articles.length} stories` : 'No stories yet'}</span>
       </section>
-      <p className="provenance-line">
-        External sources: none configured · Last updated: unavailable
-      </p>
+
+      {configured && articles.length === 0 && (
+        <section className="page-panel" style={{ marginTop: 18 }}>
+          <DataState
+            eyebrow="NEWSROOM"
+            title={q ? `No stories matching "${q}"` : 'No published stories yet'}
+            description={q ? 'Try a different keyword or clear the filter.' : 'Run ingestion from the Admin desk to pull the latest headlines from BBC, ESPN, Sky Sports, Guardian, Yahoo, CBS, and Google News feeds. Original Sporteefied editorials can also be published from Admin.'}
+            tone={q ? 'neutral' : 'warning'}
+          />
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 14 }}>
+            <Link className="btn btn-primary" href="/admin">Open Admin</Link>
+            <Link className="btn btn-secondary" href="/about">About Sporteefied</Link>
+          </div>
+        </section>
+      )}
+
+      {lead && !q && (
+        <section className={`hero-banner ${lead.image_url ? '' : 'hero-banner--no-image'}`} style={{ marginTop: 20, minHeight: 420 }} aria-label="Lead story">
+          {lead.image_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="hero-banner__media" src={lead.image_url} alt="" loading="eager" />
+          ) : null}
+          <div className="hero-banner__overlay" aria-hidden="true" />
+          <div className="hero-banner__content">
+            <p className="hero-banner__kicker">{lead.source_name ?? (lead.type === 'editorial' ? 'Sporteefied Editorial' : 'Top story')}</p>
+            <h2 className="hero-banner__title" style={{ fontSize: 'clamp(1.8rem, 4vw, 3.2rem)' }}>
+              <Link href={`/news/${lead.slug}`}>{lead.title}</Link>
+            </h2>
+            {lead.summary ? <p className="hero-banner__summary">{lead.summary.slice(0, 260)}{lead.summary.length > 260 ? '…' : ''}</p> : null}
+            <div className="hero-banner__meta">
+              <span>{formatDate(lead.published_at ?? lead.created_at)}</span>
+              {lead.source_url ? <span>Original source available</span> : <span>On Sporteefied</span>}
+            </div>
+            <div className="hero-banner__actions">
+              <Link className="btn btn-primary" href={`/news/${lead.slug}`}>{lead.type === 'editorial' ? 'Read story' : 'Read summary'}</Link>
+              {lead.source_url ? <a className="btn btn-secondary" href={lead.source_url} target="_blank" rel="noreferrer noopener">Original source ↗</a> : null}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {articles.length > 0 && (
+        <section aria-label="News stories" style={{ marginTop: 28 }}>
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">{q ? 'SEARCH RESULTS' : 'LATEST'}</p>
+              <h2 className="section-head__title">{q ? `Results for “${q}”` : 'More stories'}</h2>
+            </div>
+          </div>
+          <div className="section-grid">
+            {(q ? articles : rest).map((a) => (
+              <article key={a.id} className="grid-card">
+                <Link href={`/news/${a.slug}`} className="grid-card__media" aria-label={a.title}>
+                  {a.image_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={a.image_url} alt="" loading="lazy" />
+                  ) : (
+                    <div className="grid-card__placeholder" aria-hidden="true" />
+                  )}
+                </Link>
+                <p className="card-tag">{a.source_name ?? (a.type === 'editorial' ? 'Sporteefied Editorial' : 'Source')}</p>
+                <h3 className="grid-card__title">
+                  <Link href={`/news/${a.slug}`}>{a.title}</Link>
+                </h3>
+                {a.summary && <p className="grid-card__summary">{a.summary.slice(0, 140)}{a.summary.length > 140 ? '…' : ''}</p>}
+                <div className="card-meta">
+                  <span className="card-meta__time">{timeAgo(a.published_at ?? a.created_at)}</span>
+                  {a.source_url ? <a href={a.source_url} target="_blank" rel="noreferrer noopener" style={{ color: '#666', textDecoration: 'none', fontSize: '0.76rem' }}>Source ↗</a> : null}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
     </main>
   );
 }

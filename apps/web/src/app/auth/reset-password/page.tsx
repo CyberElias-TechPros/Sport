@@ -1,41 +1,55 @@
 'use client';
 
 import Link from 'next/link';
-import { FormEvent, useState } from 'react';
-import { isSupabaseConfigured } from '@/lib/supabase/env';
-import { createSupabaseBrowserClient } from '@/lib/supabase/browser';
+import { FormEvent, useEffect, useState } from 'react';
 
 export default function ResetPasswordPage() {
-  const configured = isSupabaseConfigured();
+  const [token, setToken] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setMessage('');
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setToken(params.get('token') ?? '');
+  }, []);
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
     setError('');
-    if (password !== confirmPassword) {
-      setError('The passwords do not match.');
+    setMessage('');
+    if (!token) {
+      setError('Missing reset token. Please use the link from your email.');
       return;
     }
-    if (!configured) {
-      setError('Authentication is not configured for this deployment yet.');
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters.');
+      return;
+    }
+    if (password !== confirmPassword) {
+      setError('The passwords do not match.');
       return;
     }
 
     setBusy(true);
     try {
-      const supabase = createSupabaseBrowserClient();
-      const { error: updateError } = await supabase.auth.updateUser({ password });
-      if (updateError) throw updateError;
-      setMessage('Your password was updated. You can now return to Sporteefied.');
+      const res = await fetch('/api/auth/reset-password', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ token, password }),
+      });
+      const body = (await res.json().catch(() => ({}))) as { message?: string; error?: string };
+      if (!res.ok) {
+        setError(body.error || 'Could not reset password.');
+        return;
+      }
+      setMessage(body.message || 'Password updated. You can now sign in.');
       setPassword('');
       setConfirmPassword('');
     } catch {
-      setError('We could not update your password. Request a new recovery link and try again.');
+      setError('Something went wrong. Please try again.');
     } finally {
       setBusy(false);
     }
@@ -50,55 +64,44 @@ export default function ResetPasswordPage() {
         <p className="auth-eyebrow">ACCOUNT SECURITY</p>
         <h1 id="reset-password-title">Choose a new password</h1>
         <p className="auth-intro">
-          Use at least eight characters and avoid reusing a password from another site.
+          {token ? 'Enter your new password below.' : 'This reset link is missing or invalid. Request a new password reset email.'}
         </p>
+
         <form className="auth-form" onSubmit={handleSubmit}>
           <label htmlFor="new-password">New password</label>
           <input
             id="new-password"
+            name="password"
             type="password"
             autoComplete="new-password"
             minLength={8}
             required
             value={password}
-            onChange={(event) => setPassword(event.target.value)}
+            onChange={(e) => setPassword(e.target.value)}
           />
-          <label htmlFor="confirm-password">Confirm new password</label>
+          <label htmlFor="confirm-new-password">Confirm new password</label>
           <input
-            id="confirm-password"
+            id="confirm-new-password"
+            name="confirm-password"
             type="password"
             autoComplete="new-password"
             minLength={8}
             required
             value={confirmPassword}
-            onChange={(event) => setConfirmPassword(event.target.value)}
+            onChange={(e) => setConfirmPassword(e.target.value)}
           />
-          <button
-            className="btn btn-primary auth-submit"
-            type="submit"
-            disabled={busy || !configured}
-          >
+          <button className="btn btn-primary auth-submit" type="submit" disabled={busy || !token}>
             {busy ? 'Updating…' : 'Update password'}
           </button>
         </form>
-        {!configured && (
-          <p className="auth-notice" role="status">
-            Supabase Auth is not configured here yet.
-          </p>
-        )}
-        {message && (
-          <p className="auth-message" role="status">
-            {message}
-          </p>
-        )}
-        {error && (
-          <p className="auth-error" role="alert">
-            {error}
-          </p>
-        )}
-        <Link className="auth-guest-link" href="/">
-          Return to public content
-        </Link>
+
+        {message && <p className="auth-message" role="status">{message}</p>}
+        {error && <p className="auth-error" role="alert">{error}</p>}
+
+        <p style={{ marginTop: 16, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+          <Link className="text-link" href="/auth">Go to sign in</Link>
+          <Link className="text-link" href="/auth/forgot-password">Request new reset link</Link>
+        </p>
       </section>
     </main>
   );

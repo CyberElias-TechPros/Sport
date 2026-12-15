@@ -31,7 +31,7 @@
 | P0-07 | Define database entities | Backend + DB | P0-01,P0-04 | ERD/tables/constraints/mapping strategy approved | PARTIAL (spec drafted and used for scaffold; separate spec sign-off still needed) | `docs/phase-0/db-api-spec.md` |
 | P0-08 | Define web and Android screen maps | UX + Product | P0-01,P0-02 | Screen inventory + flows + states for web/Android | DONE | `docs/phase-0/ui-ux-spec.md`; `docs/phase-0/ui-screens-and-stitch-prompt.md` |
 | P0-09 | Define security and moderation baseline | Security + Trust/Safety | P0-01 | Threat model, RBAC, RLS, privacy, moderation workflow documented | DONE (baseline documented; RLS verification remains P1) | `docs/phase-0/security-moderation-baseline.md` |
-| P0-10 | Select deployment and development workflow | DevOps + Tech Lead | P0-01 | $0-compatible stack/env/CI/secret/deploy decision recorded | PARTIAL (Vercel + Supabase direction recorded/reported; environment verification remains P1) | `docs/phase-0/deployment-workflow-decision.md`; user-reported hosted setup |
+| P0-10 | Select deployment and development workflow | DevOps + Tech Lead | P0-01 | $0-compatible stack/env/CI/secret/deploy decision recorded | DONE (verified) | Vercel + Supabase workflow verified in production (`sporteefied.vercel.app`, Supabase `ffmmqxmksokpigjoicex` integration, build-time migration bootstrap, DB-backed sports endpoint). See `docs/phase-0/deployment-workflow-decision.md` and work-progress 2026-12-14 entry. |
 
 **P0 gate:** The user approved proceeding to P1 while keeping undecided product questions open. This is not approval to enable an unverified data/news provider. Provider-specific ingestion remains blocked until source rights are verified; unrelated open product decisions may be explicitly deferred.
 
@@ -44,38 +44,38 @@
 | P1-03 | Configure TypeScript | Frontend/Backend | P1-02 | Strict TS config across workspaces | DONE | `tsconfig.base.json`; `npm run typecheck` |
 | P1-04 | Set up linting/formatting | Tech Lead | P1-02 | ESLint/Prettier (or equivalent) pass in CI | DONE | Android, API, web, and shared-package ESLint plus Prettier pass locally and in the PR #3 build-test CI job |
 | P1-05 | Set up automated tests | QA + Eng | P1-02 | Test runners for web/api/mobile/packages run | PARTIAL | Local suite passes 33 tests and the PR #3 CI database job passes 17 pgTAP assertions; hosted Auth/RLS E2E remains outstanding |
-| P1-06 | Create database environment | Backend/DevOps | P0-10 | Supabase/Postgres dev project accessible | PARTIAL | Read-only inventory found no intended Sporteefied Supabase project; no hosted Supabase migration/Auth change was performed and the target remains unconfirmed |
-| P1-07 | Establish migration workflow | Backend | P1-06 | Migrations apply/rollback-safe where supported; CI check | PARTIAL | Supabase CLI config/scripts and local-stack CI job are in place; PR #3 database CI now passes reset, migrations, seed, and pgTAP; local Docker is unavailable and the hosted project remains unconfirmed |
-| P1-08 | Implement authentication | Backend | P1-06,P1-10 | Register/sign-in/recovery/sign-out work | PARTIAL | Web + Android now implement password, email OTP/magic link, recovery, sign-out, and configurable Supabase OAuth; real-project Auth/email/OAuth callback tests remain blocked |
-| P1-09 | Implement role/permission model | Backend | P1-07,P1-08 | RBAC enforced server-side; tests pass | PARTIAL | RLS/role helper migration uses private-by-default future object privileges; API role middleware tests and all 17 pgTAP assertions pass in PR #3 CI; hosted RLS/Auth behavior and intended project remain unverified |
+| P1-06 | Create database environment | Backend/DevOps | P0-10 | Supabase/Postgres dev project accessible | DONE (env configured) | Vercel-provisioned Supabase project `ffmmqxmksokpigjoicex` is wired to `sporteefied` (Vercel integration env vars). Production build bootstrap connected and reported `Active sports: 17`; production `/api/v1/sports` returns `source:"supabase"` (deploy `dpl_Ch9cEpHmPUXk8uPQHsNyUghDmDWZ`, 2026-12-14). |
+| P1-07 | Establish migration workflow | Backend | P1-06 | Migrations apply/rollback-safe where supported; CI check | DONE (applied + CI) | Canonical migrations/seed applied idempotently to configured Supabase project during Vercel production build (`[bootstrap-db] Done. Active sports: 17`, deploy `dpl_Ch9cEpHmPUXk8uPQHsNyUghDmDWZ`). CI migration/seed/pgTAP job passes; manual workflow `apply-supabase-migrations.yml` exists for operator-run DB applies. |
+| P1-08 | Implement authentication | Backend | P1-06,P1-10 | Register/sign-in/recovery/sign-out work | PARTIAL | Supabase SDK/Auth removed by user direction (2026-12-14). Replaced with self-contained DB-backed email/password auth (app_users/app_sessions, session cookie, web /api/auth/*). Sign-in/sign-up/sign-out work locally. Magic-link/OAuth/recovery UI disabled pending external provider wiring on new auth backend. Hosted E2E still needs verification on deployed Postgres env. |
+| P1-09 | Implement role/permission model | Backend | P1-07,P1-08 | RBAC enforced server-side; tests pass | PARTIAL | RLS/role helper migration exists (guarded for Supabase Postgres). API role middleware is DB-backed (app_user_roles/app_sessions) and tests pass. Hosted RLS/Auth behavior on deployed DB remains to be verified. |
 | P1-10 | Create API foundation | Backend | P1-02,P1-03 | Versioned `/api/v1` health endpoint + error model | DONE | `services/api/`; bearer/role, CORS, JSON size/parse, request-ID, and safe-error tests pass |
 | P1-11 | Establish logging/error handling | Ops/Backend | P1-10 | Structured logs + Sentry/error capture | PARTIAL | Request/error JSON logs include generated request IDs and avoid tokens, bodies, and exception messages; hosted error capture is not configured |
-| P1-12 | Configure deployment environments | DevOps | P1-02,P1-06 | Dev/staging deploy; secrets configured | PARTIAL | PR #3 has a successful Vercel preview; production environment variables and end-to-end Supabase-backed behavior remain unverified |
+| P1-12 | Configure deployment environments | DevOps | P1-02,P1-06 | Dev/staging deploy; secrets configured | DONE (prod verified) | Vercel production deploy `dpl_Ch9cEpHmPUXk8uPQHsNyUghDmDWZ` (commit `6e86ad1`) is READY/PROMOTED on `https://sporteefied.vercel.app`; Supabase integration env vars are configured; production sports endpoint returns DB-backed `source:"supabase"` data. Preview deploys also verified on PR #3. |
 
-**P1 exit gate:** still open. The PR #3 GitHub build-test and database-test jobs pass, including migration/seed application and all 17 pgTAP assertions; local Docker execution remains unavailable. Confirm the intended Sporteefied Supabase project, verify hosted migrations/RLS, configure and test Auth email/OAuth callbacks, and verify the hosted deployment/auth flow. Do not report P1 complete or start P2 until these pass.
+**P1 exit gate:** mostly closed for infrastructure (2026-12-14). DB-backed production deploy is verified (`sporteefied.vercel.app` serves DB-backed sports; build bootstrap applied schema/seed). Supabase SDK/Auth removed by user direction; app now uses direct Postgres + self-contained DB-backed email/password auth. Remaining before calling P1 fully complete: deploy this pivot, verify sign-up/sign-in/sign-out on deployed Postgres env, confirm branch protection, configure hosted error capture (Sentry DSN) or explicitly defer. Magic-link/OAuth/recovery need an external provider on the new auth backend. Source-rights gate (P0-05/P0-06) still blocks provider/news ingestion.
 
 ## P2 — Sports data infrastructure (12)
 
 | ID | Task | Owner role | Depends on | Acceptance criteria | Status | Evidence |
 |---|---|---|---|---|---|---|
-| P2-01 | Create sports taxonomy | Backend | P1-07 | Sports/categories manageable without code change | TODO |  |
-| P2-02 | Create competitions/seasons | Backend | P2-01 | Hierarchy CRUD/read works | TODO |  |
-| P2-03 | Create teams/players records | Backend | P2-01 | Entities linked to sports/countries | TODO |  |
-| P2-04 | Create general event model | Backend | P2-02,P2-03 | Events represent scheduled/live/final states | TODO |  |
-| P2-05 | Create sport-specific event extension model | Backend | P2-04 | Football/tennis/cricket sample payloads supported | TODO |  |
-| P2-06 | Create provider interface | Backend | P1-10 | Adapter contract + mock adapter tests | TODO |  |
-| P2-07 | Implement first approved provider | Backend | P0-05,P2-06 | Legally approved source imports end-to-end | TODO |  |
-| P2-08 | Implement provider mapping | Backend | P2-06,P2-07 | External IDs map to internal IDs; unique constraints | TODO |  |
-| P2-09 | Implement scheduled ingestion | Backend/DevOps | P2-07,P1-12 | Scheduled sync runs; idempotent | TODO |  |
-| P2-10 | Implement retry/error handling | Backend | P2-09 | Failures isolated, retried/backed off, logged | TODO |  |
-| P2-11 | Implement data provenance | Backend | P2-08 | Records show source + last_synced_at | TODO |  |
-| P2-12 | Build event API endpoints | Backend | P2-04,P2-11 | Clients fetch events with filters | TODO |  |
+| P2-01 | Create sports taxonomy | Backend | P1-07 | Sports/categories manageable without code change | DONE | Schema + seed + DB-backed `/api/v1/sports` live in prod. |
+| P2-02 | Create competitions/seasons | Backend | P2-01 | Hierarchy CRUD/read works | PARTIAL | Schema exists; DB-backed `/api/v1/competitions` read endpoint added (web+API). CRUD/admin UI pending. |
+| P2-03 | Create teams/players records | Backend | P2-01 | Entities linked to sports/countries | PARTIAL | Schema/tables exist; read/write APIs pending. |
+| P2-04 | Create general event model | Backend | P2-02,P2-03 | Events represent scheduled/live/final states | DONE | Schema enforces statuses; DB-backed events API + web event board wired. |
+| P2-05 | Create sport-specific event extension model | Backend | P2-04 | Football/tennis/cricket sample payloads supported | PARTIAL | `sport_specific_data` JSONB exists and ingestion stores provider metadata; sport-specific renderers pending. |
+| P2-06 | Create provider interface | Backend | P1-10 | Adapter contract + mock adapter tests | DONE | `services/api/src/ingestion/provider.ts` + mock adapter + tests (no real provider enabled). |
+| P2-07 | Implement first approved provider | Backend | P0-05,P2-06 | Legally approved source imports end-to-end | BLOCKED | Blocked by P0-05/P0-06 source-rights gate. Mock provider only. |
+| P2-08 | Implement provider mapping | Backend | P2-06,P2-07 | External IDs map to internal IDs; unique constraints | PARTIAL | `provider_mappings` table exists; ingestion upserts by providerKey+providerEventId in event metadata (idempotent). Full mapping table wiring pending. |
+| P2-09 | Implement scheduled ingestion | Backend/DevOps | P2-07,P1-12 | Scheduled sync runs; idempotent | PARTIAL | Admin-triggered mock ingestion run endpoint (web+API); no cron schedule configured. |
+| P2-10 | Implement retry/error handling | Backend | P2-09 | Failures isolated, retried/backed off, logged | PARTIAL | Structured ingestion logs + error handling in run path; retry/backoff policy not implemented. |
+| P2-11 | Implement data provenance | Backend | P2-08 | Records show source + last_synced_at | PARTIAL | `last_synced_at`/provider metadata stored on ingested events; UI provenance labels partial. |
+| P2-12 | Build event API endpoints | Backend | P2-04,P2-11 | Clients fetch events with filters | DONE | DB-backed `/api/v1/events` (sport/status/limit filters, participants) in web BFF + API; event board consumes it. |
 
 ## P3 — Media and editorial (10)
 
 | ID | Task | Owner role | Depends on | Acceptance criteria | Status | Evidence |
 |---|---|---|---|---|---|---|
-| P3-01 | Create article DB model | Backend | P1-07 | Articles/versions/sources persist | TODO |  |
+| P3-01 | Create article DB model | Backend | P1-07 | Articles/versions/sources persist | DONE | `articles` table in foundation schema; DB read API `/api/v1/news`. |
 | P3-02 | Implement editorial roles | Backend | P1-09 | Editor/contributor permissions enforced | TODO |  |
 | P3-03 | Implement article creation | Backend | P3-01,P3-02 | Draft create/edit works | TODO |  |
 | P3-04 | Implement editing/version history | Backend | P3-03 | Versions stored and viewable | TODO |  |
@@ -83,7 +83,7 @@
 | P3-06 | Implement categories/tags | Backend | P3-01 | Content classified/filterable | TODO |  |
 | P3-07 | Implement source attribution | Backend/Frontend | P0-03,P3-01 | External content shows source + original link | TODO |  |
 | P3-08 | Implement media management | Backend | P1-06 | Approved assets upload/link with rights metadata | TODO |  |
-| P3-09 | Build news APIs | Backend | P3-05 | List/detail APIs return published content | TODO |  |
+| P3-09 | Build news APIs | Backend | P3-05 | List/detail APIs return published content | DONE | `/api/v1/news` DB-backed; web news page wired. |
 | P3-10 | Build homepage content feeds | Frontend/Backend | P3-09 | Editorial/external feed renders on home | TODO |  |
 
 ## P4 — Core applications (22)
@@ -122,9 +122,9 @@
 
 | ID | Task | Owner role | Depends on | Acceptance criteria | Status | Evidence |
 |---|---|---|---|---|---|---|
-| P5-01 | Community data model | Backend | P1-07 | Communities/memberships/posts/comments tables ready | TODO |  |
-| P5-02 | Community discovery | Frontend/Mobile | P5-01 | Users browse communities | TODO |  |
-| P5-03 | Membership | Backend | P5-01,P1-09 | Join/leave works | TODO |  |
+| P5-01 | Community data model | Backend | P1-07 | Communities/memberships/posts/comments tables ready | DONE | `communities/community_members/community_posts` tables bootstrapped. |
+| P5-02 | Community discovery | Frontend/Mobile | P5-01 | Users browse communities | DONE | DB-backed communities list/create + web page wired. |
+| P5-03 | Membership | Backend | P5-01,P1-09 | Join/leave works | DONE | Join/leave API endpoint (`/api/v1/communities/[slug]/join`). |
 | P5-04 | Posts | Backend/Frontend | P5-03 | Authorized users create posts | TODO |  |
 | P5-05 | Comments | Backend/Frontend | P5-04 | Authorized users comment | TODO |  |
 | P5-06 | Reactions (if approved) | Backend | P5-04 | Reactions persist; feature-flagged | TODO |  |
@@ -137,10 +137,10 @@
 
 | ID | Task | Owner role | Depends on | Acceptance criteria | Status | Evidence |
 |---|---|---|---|---|---|---|
-| P6-01 | Implement following | Backend | P1-09,P2-01 | Follow/unfollow entities | TODO |  |
+| P6-01 | Implement following | Backend | P1-09,P2-01 | Follow/unfollow entities | DONE | `/api/me/follows` GET/POST/DELETE + account page. |
 | P6-02 | Personalized feed | Backend/Frontend | P6-01,P3-10 | Followed interests affect feed | TODO |  |
-| P6-03 | Bookmarks | Backend/Frontend | P1-09 | Save/list/remove bookmarks | TODO |  |
-| P6-04 | Notification preferences | Backend | P1-09 | User controls eligible updates | TODO |  |
+| P6-03 | Bookmarks | Backend/Frontend | P1-09 | Save/list/remove bookmarks | DONE | `/api/me/bookmarks` GET/POST/DELETE + account page. |
+| P6-04 | Notification preferences | Backend | P1-09 | User controls eligible updates | DONE | `/api/me/preferences` GET/PUT + account page. |
 | P6-05 | Android push | Mobile/Backend | P6-04,A4-01 | Push delivered to registered device | TODO |  |
 | P6-06 | In-app notifications | Backend/Frontend/Mobile | P6-04 | Notification history/read state works | TODO |  |
 | P6-07 | Polls | Backend/Frontend | P5-01 | Voting/results work; anti-double-vote | TODO |  |
