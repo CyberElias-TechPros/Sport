@@ -38,7 +38,7 @@ export function SiteNav() {
                 aria-current={active ? 'page' : undefined}
                 className={active ? 'site-nav-link is-active' : 'site-nav-link'}
               >
-                {item.live ? <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#ff3b3b', display: 'inline-block', marginRight: 8, flex: '0 0 auto' }} aria-hidden="true" /> : null}
+                {item.live ? <span className="live-dot" aria-hidden="true" /> : null}
                 {item.label}
               </Link>
             );

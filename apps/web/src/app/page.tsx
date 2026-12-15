@@ -102,15 +102,15 @@ export default async function Home() {
 
   return (
     <main className="page-container home-page">
-      {/* Scoreboard strip */}
+      {/* Scoreboard / matches strip */}
       <section className="scoreboard" aria-label="Matches and scores">
         <div className="scoreboard__inner">
           <div className="scoreboard__header">
-            <h2 className="scoreboard__title">Matches <span aria-hidden="true">●</span></h2>
-            <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-              <Link className="scoreboard__link" href="/live">Live</Link>
-              <Link className="scoreboard__link" href="/scores">Scores</Link>
-              <Link className="scoreboard__link" href="/fixtures">All fixtures</Link>
+            <h2 className="scoreboard__title">Matches <span aria-hidden="true">›</span></h2>
+            <div className="scoreboard__nav">
+              <Link className="scoreboard__link" href="/live">Live scores</Link>
+              <Link className="scoreboard__link" href="/scores">Results</Link>
+              <Link className="scoreboard__link" href="/fixtures">Fixtures</Link>
             </div>
           </div>
           {events.length > 0 ? (
@@ -136,7 +136,7 @@ export default async function Home() {
             <div className="score-strip">
               <div className="score-tile" style={{ gridColumn: '1 / -1' }}>
                 <p className="score-tile__league">Sporteefied</p>
-                <p style={{ margin: 0, color: '#ccc', fontSize: '0.92rem', lineHeight: 1.7 }}>
+                <p style={{ margin: 0, color: '#444', fontSize: '0.94rem', lineHeight: 1.7 }}>
                   No fixtures synced yet. Run ingestion from Admin to pull live scores and schedules.
                 </p>
                 <p className="score-tile__state">Awaiting sync</p>
@@ -146,14 +146,11 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Top stories: lead + stacks + latest rail */}
-      <section className="top-stories section-block" aria-label="Top stories" style={{ marginTop: 24 }}>
+      {/* Top stories */}
+      <section className="top-stories section-block" aria-label="Top stories" style={{ marginTop: 28 }}>
         <div className="section-head">
-          <div>
-            <p className="eyebrow">TOP STORIES</p>
-            <h2 className="section-head__title">The latest from the sports world</h2>
-          </div>
-          <Link className="section-head__link" href="/news">More news</Link>
+          <h2 className="section-head__title">Top stories</h2>
+          <Link className="section-head__link" href="/news">More</Link>
         </div>
 
         {lead ? (
@@ -220,9 +217,9 @@ export default async function Home() {
         ) : (
           <div className="page-panel">
             <p className="eyebrow">NEWSROOM</p>
-            <h3 style={{ margin: '8px 0 0', fontSize: '1.6rem', fontWeight: 900 }}>No stories yet</h3>
+            <h3 style={{ margin: '8px 0 0', fontSize: '1.8rem', fontWeight: 900, color: '#111' }}>No stories yet</h3>
             <p className="meta-line" style={{ marginTop: 10 }}>
-              The newsroom is ready. Sign in as admin and run <strong>“Run all free ingestion (RSS + ESPN)”</strong> to pull live headlines from 80+ sources, then publish Sporteefied editorial stories from the Admin desk.
+              The newsroom is ready. Sign in as admin and run <strong>“Run all free ingestion (RSS + ESPN)”</strong> to pull live headlines, then publish Sporteefied editorial stories from the Admin desk.
             </p>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 16 }}>
               <Link className="btn btn-primary" href="/admin">Open Admin</Link>
@@ -236,10 +233,7 @@ export default async function Home() {
       {moreGrid.length > 0 && (
         <section className="section-block" aria-label="More headlines">
           <div className="section-head">
-            <div>
-              <p className="eyebrow">MORE TO READ</p>
-              <h2 className="section-head__title">More headlines</h2>
-            </div>
+            <h2 className="section-head__title">More headlines</h2>
             <Link className="section-head__link" href="/news">More</Link>
           </div>
           <div className="section-grid">
@@ -254,6 +248,7 @@ export default async function Home() {
               </article>
             ))}
           </div>
+          <div className="section-more"><Link className="btn btn-secondary" href="/news">More</Link></div>
         </section>
       )}
 
@@ -261,10 +256,7 @@ export default async function Home() {
       {footballStories.length > 0 && (
         <section className="section-block" aria-label="Football">
           <div className="section-head">
-            <div>
-              <p className="eyebrow">FOOTBALL</p>
-              <h2 className="section-head__title">Football</h2>
-            </div>
+            <h2 className="section-head__title">Football</h2>
             <Link className="section-head__link" href="/sports/football">More</Link>
           </div>
           <div className="section-grid">
@@ -279,7 +271,7 @@ export default async function Home() {
               </article>
             ))}
           </div>
-          <div className="section-more"><Link className="btn btn-secondary" href="/sports/football">More football</Link></div>
+          <div className="section-more"><Link className="btn btn-secondary" href="/sports/football">More</Link></div>
         </section>
       )}
 
@@ -287,10 +279,7 @@ export default async function Home() {
       {hoopsStories.length > 0 && (
         <section className="section-block" aria-label="Basketball">
           <div className="section-head">
-            <div>
-              <p className="eyebrow">BASKETBALL</p>
-              <h2 className="section-head__title">Basketball</h2>
-            </div>
+            <h2 className="section-head__title">Basketball</h2>
             <Link className="section-head__link" href="/sports/basketball">More</Link>
           </div>
           <div className="section-grid">
@@ -305,18 +294,15 @@ export default async function Home() {
               </article>
             ))}
           </div>
-          <div className="section-more"><Link className="btn btn-secondary" href="/sports/basketball">More basketball</Link></div>
+          <div className="section-more"><Link className="btn btn-secondary" href="/sports/basketball">More</Link></div>
         </section>
       )}
 
       {/* Sports directory */}
       <section className="section-block" aria-label="Explore sports">
         <div className="section-head">
-          <div>
-            <p className="eyebrow">EXPLORE</p>
-            <h2 className="section-head__title">Sports</h2>
-          </div>
-          <Link className="section-head__link" href="/sports">All sports</Link>
+          <h2 className="section-head__title">Explore sports</h2>
+          <Link className="section-head__link" href="/sports">More</Link>
         </div>
         <div className="sport-chips">
           {sportList.map((sport) => (
@@ -327,11 +313,13 @@ export default async function Home() {
 
       {/* About / value prop */}
       <section className="section-block" aria-label="About Sporteefied">
-        <div className="page-panel" style={{ display: 'flex', justifyContent: 'space-between', gap: 20, alignItems: 'center', flexWrap: 'wrap' }}>
+        <div className="page-panel" style={{ display: 'flex', justifyContent: 'space-between', gap: 24, alignItems: 'center', flexWrap: 'wrap', padding: '28px 28px' }}>
           <div style={{ maxWidth: 760 }}>
             <p className="eyebrow">SPORTEEFIED</p>
-            <h2 style={{ margin: '8px 0 0', fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 900, letterSpacing: '-0.02em', textTransform: 'uppercase' }}>Every Sport. Every Story. Every Fan.</h2>
-            <p className="meta-line" style={{ marginTop: 10 }}>
+            <h2 style={{ margin: '10px 0 0', fontSize: 'clamp(1.6rem, 3vw, 2.4rem)', fontWeight: 900, letterSpacing: '-0.02em', color: '#111', lineHeight: 1.05 }}>
+              Every sport. Every story. Every fan.
+            </h2>
+            <p className="meta-line" style={{ marginTop: 12, fontSize: '1rem' }}>
               Live scores, trusted headlines from real publishers, and original Sporteefied editorial — in one place. External stories always link to the original source.
             </p>
           </div>

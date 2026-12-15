@@ -154,7 +154,7 @@ export default async function NewsPage({ searchParams }: { searchParams?: { q?: 
                 {a.summary && <p className="grid-card__summary">{a.summary.slice(0, 140)}{a.summary.length > 140 ? '…' : ''}</p>}
                 <div className="card-meta">
                   <span className="card-meta__time">{timeAgo(a.published_at ?? a.created_at)}</span>
-                  {a.source_url ? <a href={a.source_url} target="_blank" rel="noreferrer noopener" style={{ color: '#8f8f89', textDecoration: 'none', fontSize: '0.76rem' }}>Source ↗</a> : null}
+                  {a.source_url ? <a href={a.source_url} target="_blank" rel="noreferrer noopener" style={{ color: '#666', textDecoration: 'none', fontSize: '0.76rem' }}>Source ↗</a> : null}
                 </div>
               </article>
             ))}
