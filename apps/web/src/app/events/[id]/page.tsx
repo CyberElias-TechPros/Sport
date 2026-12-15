@@ -16,6 +16,25 @@ type EventDetail = {
   provenance: { source: string | null; attribution: string | null; lastSyncedAt: string | null };
 };
 
+type RelatedEvent = {
+  id: string;
+  start_time_utc: string;
+  status: string;
+  competition_name: string | null;
+  home_name: string | null;
+  away_name: string | null;
+  home_score: string | null;
+  away_score: string | null;
+};
+
+type RelatedNews = {
+  slug: string;
+  title: string;
+  source_name: string | null;
+  published_at: string | null;
+  created_at: string;
+};
+
 async function loadEvent(id: string): Promise<EventDetail | null> {
   if (!isDatabaseConfigured()) return null;
   const rows = await dbQuery<{
@@ -65,10 +84,61 @@ async function loadEvent(id: string): Promise<EventDetail | null> {
   };
 }
 
+async function loadRelatedEvents(event: EventDetail): Promise<RelatedEvent[]> {
+  try {
+    return await dbQuery<RelatedEvent>(
+      `select e.id, e.start_time_utc, e.status, c.name as competition_name,
+              max(case when ep.side='home' then ep.name end) as home_name,
+              max(case when ep.side='away' then ep.name end) as away_name,
+              max(case when ep.side='home' then ep.score end) as home_score,
+              max(case when ep.side='away' then ep.score end) as away_score
+       from public.events e
+       left join public.competitions c on c.id = e.competition_id
+       left join public.event_participants ep on ep.event_id = e.id
+       where e.id <> $1 and (
+         (c.slug = $2 and $2 is not null) or (e.sport_id = (select sport_id from public.events where id = $1 limit 1))
+       )
+       group by e.id, e.start_time_utc, e.status, c.name
+       order by case when e.status = 'live' then 0 when e.status = 'scheduled' then 1 else 2 end,
+                abs(extract(epoch from (e.start_time_utc - $3::timestamptz))) asc
+       limit 6`,
+      [event.id, event.competition?.slug ?? null, event.startTimeUtc],
+    );
+  } catch {
+    return [];
+  }
+}
+
+async function loadRelatedNews(event: EventDetail): Promise<RelatedNews[]> {
+  try {
+    const terms = [event.sport.name, event.competition?.name, ...event.participants.map((p) => p.name)]
+      .filter((t): t is string => Boolean(t && t.length >= 3))
+      .slice(0, 3);
+    if (terms.length === 0) return [];
+    const like = `%${terms[0]}%`;
+    return await dbQuery<RelatedNews>(
+      `select slug, title, source_name, published_at, created_at
+       from public.articles
+       where status = 'published' and (title ilike $1 or coalesce(summary,'') ilike $1)
+       order by coalesce(published_at, created_at) desc
+       limit 4`,
+      [like],
+    );
+  } catch {
+    return [];
+  }
+}
+
 function formatDate(value: string) {
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return value;
   return d.toLocaleString(undefined, { dateStyle: 'full', timeStyle: 'short' });
+}
+
+function shortDate(value: string) {
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  return d.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
 
 function labelForStatus(status: string) {
@@ -105,6 +175,10 @@ export default async function EventDetailPage({ params }: { params: { id: string
   }
 
   if (!event && !error) notFound();
+
+  const [relatedEvents, relatedNews] = event
+    ? await Promise.all([loadRelatedEvents(event), loadRelatedNews(event)])
+    : [[], []];
 
   const home = event?.participants.find((p) => p.side === 'home') ?? event?.participants[0] ?? null;
   const away = event?.participants.find((p) => p.side === 'away') ?? event?.participants[1] ?? null;
@@ -147,51 +221,144 @@ export default async function EventDetailPage({ params }: { params: { id: string
       {event && (
         <>
           <header className="page-intro">
-            <p className="eyebrow">{event.sport.name}{event.competition ? ` · ${event.competition.name}` : ''}</p>
+            <p className="eyebrow">MATCH CENTER · {event.sport.name}{event.competition ? ` · ${event.competition.name}` : ''}</p>
             <h1>{homeName} <span style={{ color: '#777', fontWeight: 700 }}>vs</span> {awayName}</h1>
             <p>{formatDate(event.startTimeUtc)}{event.venue ? ` · ${event.venue}` : ''}</p>
           </header>
 
-          <section className="match-hero" aria-label="Scoreboard">
-            <div className="match-hero__top">
-              <p className="match-hero__comp">{event.sport.name}{event.competition ? ` · ${event.competition.name}` : ''}{event.round ? ` · ${event.round}` : ''}</p>
-              <span className={`game-card__status ${event.status === 'live' ? 'is-live' : event.status === 'completed' ? 'is-final' : ''}`}>{labelForStatus(event.status)}</span>
-            </div>
-
-            <div className="match-hero__body">
-              {event.participants.length > 0 ? (
-                <div className="match-hero__teams">
-                  {event.participants.map((p) => (
-                    <div key={`${p.side}-${p.name}`} className="match-hero__team">
-                      <div>
-                        <div className="match-hero__team-name">{p.name}</div>
-                        <div className="match-hero__team-sub">{p.side === 'home' ? 'Home' : p.side === 'away' ? 'Away' : (p.shortName ?? 'Team')}</div>
-                      </div>
-                      <div className={`match-hero__score ${p.score == null ? 'is-empty' : ''}`}>{p.score ?? '–'}</div>
-                    </div>
-                  ))}
+          <div className="article-layout">
+            <div>
+              <section className="match-hero" aria-label="Scoreboard">
+                <div className="match-hero__top">
+                  <p className="match-hero__comp">{event.sport.name}{event.competition ? ` · ${event.competition.name}` : ''}{event.round ? ` · ${event.round}` : ''}</p>
+                  <span className={`game-card__status ${event.status === 'live' ? 'is-live' : event.status === 'completed' ? 'is-final' : ''}`}>{labelForStatus(event.status)}</span>
                 </div>
-              ) : (
-                <DataState title="Participants unavailable" description="Participant details have not been synced for this event yet." tone="warning" />
+
+                <div className="match-hero__body">
+                  {event.participants.length > 0 ? (
+                    <div className="match-hero__teams">
+                      {event.participants.map((p) => (
+                        <div key={`${p.side}-${p.name}`} className="match-hero__team">
+                          <div>
+                            <div className="match-hero__team-name">{p.name}</div>
+                            <div className="match-hero__team-sub">{p.side === 'home' ? 'Home' : p.side === 'away' ? 'Away' : (p.shortName ?? 'Participant')}</div>
+                          </div>
+                          <div className={`match-hero__score ${p.score == null ? 'is-empty' : ''}`}>{p.score ?? '–'}</div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <DataState title="Participants unavailable" description="Participant details have not been synced for this event yet." tone="warning" />
+                  )}
+                </div>
+
+                <dl className="match-hero__meta">
+                  <div><dt>Status</dt><dd>{labelForStatus(event.status)}</dd></div>
+                  <div><dt>Start</dt><dd>{formatDate(event.startTimeUtc)}</dd></div>
+                  <div><dt>Venue</dt><dd>{event.venue || 'TBA'}</dd></div>
+                  <div><dt>Round</dt><dd>{event.round || '—'}</dd></div>
+                </dl>
+
+                <p className="match-hero__provenance">
+                  Source: {event.provenance.source ?? 'configured provider'}{event.provenance.attribution ? ` · ${event.provenance.attribution}` : ''} · Last synced: {event.provenance.lastSyncedAt ? formatDate(event.provenance.lastSyncedAt) : 'unavailable'}
+                </p>
+              </section>
+
+              <section className="page-panel" style={{ marginTop: 20 }} aria-label="Match coverage">
+                <div className="section-heading">
+                  <div>
+                    <p className="eyebrow">COVERAGE</p>
+                    <h2>Match coverage</h2>
+                  </div>
+                </div>
+                <p className="meta-line" style={{ marginTop: 10 }}>
+                  Sporteefied shows verified schedule and score data when available. Line-by-line stats, timelines, and advanced analytics appear only when a configured provider supplies them.
+                </p>
+                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 16 }}>
+                  <Link className="btn btn-secondary" href={`/sports/${event.sport.slug}`}>More {event.sport.name}</Link>
+                  <Link className="btn btn-secondary" href="/news">Latest news</Link>
+                  <Link className="btn btn-secondary" href="/fixtures">Fixtures</Link>
+                </div>
+              </section>
+
+              {relatedEvents.length > 0 && (
+                <section className="section-block" aria-label="Related matches">
+                  <div className="section-head">
+                    <h2 className="section-head__title" style={{ fontSize: '1.7rem' }}>More matches</h2>
+                    <Link className="section-head__link" href="/scores">All scores</Link>
+                  </div>
+                  <div className="game-list">
+                    {relatedEvents.map((ev) => {
+                      const isFinal = ev.status === 'completed';
+                      const statusClass = ev.status === 'live' ? 'is-live' : isFinal ? 'is-final' : '';
+                      return (
+                        <Link key={ev.id} href={`/events/${ev.id}`} className="game-card">
+                          <div className="game-card__top">
+                            <p className="game-card__comp">{ev.competition_name || event.sport.name}</p>
+                            <span className={`game-card__status ${statusClass}`}>{labelForStatus(ev.status)}</span>
+                          </div>
+                          <div className="game-card__body">
+                            <div className="game-card__team">
+                              <span className="game-card__team-name">{ev.home_name || 'TBD'}</span>
+                              <span className={`game-card__score ${ev.home_score == null ? 'is-empty' : ''}`}>{ev.home_score ?? '–'}</span>
+                            </div>
+                            <div className="game-card__team">
+                              <span className="game-card__team-name">{ev.away_name || 'TBD'}</span>
+                              <span className={`game-card__score ${ev.away_score == null ? 'is-empty' : ''}`}>{ev.away_score ?? '–'}</span>
+                            </div>
+                          </div>
+                          <div className="game-card__footer">
+                            <p className="game-card__meta">{shortDate(ev.start_time_utc)}</p>
+                            <span className="game-card__cta">Game center →</span>
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </section>
               )}
             </div>
 
-            <dl className="match-hero__meta">
-              <div><dt>Status</dt><dd>{labelForStatus(event.status)}</dd></div>
-              <div><dt>Start</dt><dd>{formatDate(event.startTimeUtc)}</dd></div>
-              <div><dt>Venue</dt><dd>{event.venue || 'TBA'}</dd></div>
-              <div><dt>Round</dt><dd>{event.round || '—'}</dd></div>
-            </dl>
+            <aside className="article-aside" aria-label="Related news and links">
+              <div className="page-panel">
+                <div className="section-heading">
+                  <div>
+                    <p className="eyebrow">RELATED NEWS</p>
+                    <h2 style={{ margin: '6px 0 0', fontSize: '1.3rem' }}>Around {event.sport.name}</h2>
+                  </div>
+                </div>
+                {relatedNews.length > 0 ? (
+                  <div className="aside-story-list">
+                    {relatedNews.map((n) => (
+                      <Link key={n.slug} href={`/news/${n.slug}`} className="aside-story">
+                        <span className="aside-story__source">{n.source_name ?? 'News'}</span>
+                        <span className="aside-story__title">{n.title}</span>
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="meta-line" style={{ marginTop: 12 }}>No related headlines yet. Run news ingestion from Admin to pull the latest stories.</p>
+                )}
+                <p style={{ marginTop: 16 }}>
+                  <Link className="text-link" href="/news">All news →</Link>
+                </p>
+              </div>
 
-            <p className="match-hero__provenance">
-              Source: {event.provenance.source ?? 'configured provider'}{event.provenance.attribution ? ` · ${event.provenance.attribution}` : ''} · Last synced: {event.provenance.lastSyncedAt ? formatDate(event.provenance.lastSyncedAt) : 'unavailable'}
-            </p>
-          </section>
-
-          <div style={{ marginTop: 20, display: 'flex', gap: 18, flexWrap: 'wrap' }}>
-            <Link className="text-link" href={`/sports/${event.sport.slug}`}>More {event.sport.name}</Link>
-            <Link className="text-link" href="/scores">All scores</Link>
-            <Link className="text-link" href="/fixtures">Fixtures</Link>
+              <div className="page-panel" style={{ marginTop: 20 }}>
+                <div className="section-heading">
+                  <div>
+                    <p className="eyebrow">QUICK LINKS</p>
+                    <h2 style={{ margin: '6px 0 0', fontSize: '1.3rem' }}>More on Sporteefied</h2>
+                  </div>
+                </div>
+                <div style={{ display: 'grid', gap: 0, marginTop: 8 }}>
+                  <Link className="list-row" href={`/sports/${event.sport.slug}`}><div className="list-row__title" style={{ marginTop: 0 }}>{event.sport.name} hub</div><div className="list-row__meta">News, schedule, and results</div></Link>
+                  <Link className="list-row" href="/live"><div className="list-row__title" style={{ marginTop: 0 }}>Live scores</div><div className="list-row__meta">What’s happening now</div></Link>
+                  <Link className="list-row" href="/fixtures"><div className="list-row__title" style={{ marginTop: 0 }}>Fixtures</div><div className="list-row__meta">Upcoming matches and events</div></Link>
+                  <Link className="list-row" href="/communities"><div className="list-row__title" style={{ marginTop: 0 }}>Communities</div><div className="list-row__meta">Talk with other fans</div></Link>
+                </div>
+              </div>
+            </aside>
           </div>
         </>
       )}

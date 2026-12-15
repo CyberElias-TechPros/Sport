@@ -186,7 +186,9 @@ export function EventBoard({ mode }: { mode: EventView }) {
         <div className="scoreboard-datebar" aria-label="Date navigation">
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <button type="button" className="btn btn-secondary" onClick={() => { setUseDateFilter(true); setSelectedDate((d) => addDays(d, -1)); }} aria-label="Previous day">‹</button>
+            <button type="button" className={`btn ${useDateFilter && selectedDate === addDays(today, -1) ? 'btn-primary' : 'btn-secondary'}`} onClick={() => { setUseDateFilter(true); setSelectedDate(addDays(today, -1)); }}>Yesterday</button>
             <button type="button" className={`btn ${useDateFilter && selectedDate === today ? 'btn-primary' : 'btn-secondary'}`} onClick={() => { setUseDateFilter(true); setSelectedDate(today); }}>Today</button>
+            <button type="button" className={`btn ${useDateFilter && selectedDate === addDays(today, 1) ? 'btn-primary' : 'btn-secondary'}`} onClick={() => { setUseDateFilter(true); setSelectedDate(addDays(today, 1)); }}>Tomorrow</button>
             <button type="button" className="btn btn-secondary" onClick={() => { setUseDateFilter(true); setSelectedDate((d) => addDays(d, 1)); }} aria-label="Next day">›</button>
             {mode === 'live' && (
               <button type="button" className={`btn ${!useDateFilter ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setUseDateFilter((v) => !v)}>
@@ -199,7 +201,7 @@ export function EventBoard({ mode }: { mode: EventView }) {
             <input
               type="date"
               value={selectedDate}
-              onChange={(e) => { setUseDateFilter(true); setSelectedDate(e.target.value); }}
+              onChange={(e) => { if (e.target.value) { setUseDateFilter(true); setSelectedDate(e.target.value); } }}
               style={{ width: 'auto', minWidth: 160 }}
             />
           </label>
