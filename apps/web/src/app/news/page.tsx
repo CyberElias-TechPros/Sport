@@ -62,6 +62,7 @@ export default async function NewsPage({ searchParams }: { searchParams?: { q?: 
   const q = (searchParams?.q ?? '').trim();
   const { configured, items: articles } = await loadArticles(q || undefined).catch(() => ({ configured: true, items: [] as ArticleRow[] }));
   const [lead, ...rest] = articles;
+  const editorial = articles.filter((a) => a.type === 'editorial' && a.id !== lead?.id).slice(0, 4);
 
   return (
     <main className="page-container content-page">
@@ -126,6 +127,41 @@ export default async function NewsPage({ searchParams }: { searchParams?: { q?: 
               <Link className="btn btn-primary" href={`/news/${lead.slug}`}>{lead.type === 'editorial' ? 'Read story' : 'Read summary'}</Link>
               {lead.source_url ? <a className="btn btn-secondary" href={lead.source_url} target="_blank" rel="noreferrer noopener">Original source ↗</a> : null}
             </div>
+          </div>
+        </section>
+      )}
+
+      {!q && editorial.length > 0 && (
+        <section aria-label="Sporteefied Originals" style={{ marginTop: 28 }}>
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">SPORTEEFIED ORIGINALS</p>
+              <h2 className="section-head__title">Full stories on Sporteefied</h2>
+            </div>
+            <Link className="section-head__link" href="/news?q=Sporteefied">All originals</Link>
+          </div>
+          <div className="section-grid">
+            {editorial.map((a) => (
+              <article key={a.id} className="grid-card">
+                <Link href={`/news/${a.slug}`} className="grid-card__media" aria-label={a.title} style={!a.image_url ? { background: 'linear-gradient(135deg, #0b0b0b, #333)', minHeight: 180, display: 'block' } : undefined}>
+                  {a.image_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={a.image_url} alt="" loading="lazy" />
+                  ) : (
+                    <div className="grid-card__placeholder" aria-hidden="true" />
+                  )}
+                </Link>
+                <p className="card-tag">Sporteefied Editorial</p>
+                <h3 className="grid-card__title">
+                  <Link href={`/news/${a.slug}`}>{a.title}</Link>
+                </h3>
+                {a.summary && <p className="grid-card__summary">{a.summary.slice(0, 160)}{a.summary.length > 160 ? '…' : ''}</p>}
+                <div className="card-meta">
+                  <span className="card-meta__time">{timeAgo(a.published_at ?? a.created_at)}</span>
+                  <span style={{ color: '#1a7f37', fontWeight: 700, fontSize: '0.76rem' }}>Full story</span>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
       )}

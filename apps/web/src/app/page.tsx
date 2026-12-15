@@ -86,11 +86,14 @@ function StoryImage({ src, alt, className, placeholderClassName }: { src: string
 
 export default async function Home() {
   const { stories, events, sports } = await loadHomeData();
-  const [lead, ...rest] = stories;
+  const editorialLead = stories.find((s) => s.type === 'editorial') ?? null;
+  const lead = editorialLead ?? stories[0] ?? null;
+  const rest = stories.filter((s) => s.id !== lead?.id);
   const stackA = rest.slice(0, 2);
   const stackB = rest.slice(2, 4);
   const latestRail = rest.slice(0, 10);
   const moreGrid = rest.slice(4, 14);
+  const editorialStories = stories.filter((s) => s.type === 'editorial' && s.id !== lead?.id).slice(0, 4);
   const footballStories = stories.filter((s) => /football|premier|liga|serie|uefa|fifa|soccer|nfl/i.test(`${s.title} ${s.source_name ?? ''}`)).slice(0, 5);
   const hoopsStories = stories.filter((s) => /nba|basketball|wnba|ncaa/i.test(`${s.title} ${s.source_name ?? ''}`)).slice(0, 5);
   const sportList = sports.length > 0 ? sports : [
@@ -272,6 +275,35 @@ export default async function Home() {
                 </Link>
               );
             })}
+          </div>
+        </section>
+      )}
+
+      {/* Sporteefied Originals */}
+      {editorialStories.length > 0 && (
+        <section className="section-block" aria-label="Sporteefied Originals">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">SPORTEEFIED ORIGINALS</p>
+              <h2 className="section-head__title">Full stories, only on Sporteefied</h2>
+            </div>
+            <Link className="section-head__link" href="/news?q=Sporteefied">More</Link>
+          </div>
+          <div className="section-grid">
+            {editorialStories.map((story) => (
+              <article key={story.id} className="grid-card">
+                <Link href={`/news/${story.slug}`} className="grid-card__media" aria-label={story.title}>
+                  <StoryImage src={story.image_url} alt="" className="" placeholderClassName="grid-card__placeholder" />
+                </Link>
+                <p className="card-tag">Sporteefied Editorial</p>
+                <h3 className="grid-card__title"><Link href={`/news/${story.slug}`}>{story.title}</Link></h3>
+                {story.summary ? <p className="grid-card__summary">{story.summary.slice(0, 140)}{story.summary.length > 140 ? '…' : ''}</p> : null}
+                <div className="card-meta">
+                  <span className="card-meta__time">{timeAgo(story.published_at ?? story.created_at)}</span>
+                  <span style={{ color: '#1a7f37', fontWeight: 700, fontSize: '0.76rem' }}>Full story</span>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
       )}

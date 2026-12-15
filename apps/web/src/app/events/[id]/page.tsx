@@ -264,16 +264,30 @@ export default async function EventDetailPage({ params }: { params: { id: string
                 </p>
               </section>
 
-              <section className="page-panel" style={{ marginTop: 20 }} aria-label="Match coverage">
+              <section className="page-panel" style={{ marginTop: 20 }} aria-label="Match brief">
                 <div className="section-heading">
                   <div>
-                    <p className="eyebrow">COVERAGE</p>
-                    <h2>Match coverage</h2>
+                    <p className="eyebrow">SPORTEEFIED MATCH BRIEF</p>
+                    <h2>{event.status === 'scheduled' ? 'Match preview' : event.status === 'live' ? 'Live match update' : 'Match report'}</h2>
                   </div>
                 </div>
-                <p className="meta-line" style={{ marginTop: 10 }}>
-                  Sporteefied shows verified schedule and score data when available. Line-by-line stats, timelines, and advanced analytics appear only when a configured provider supplies them.
-                </p>
+                <div className="article-body" style={{ marginTop: 12 }}>
+                  <p>
+                    {homeName} {event.status === 'scheduled' ? 'face' : event.status === 'live' ? 'are facing' : 'faced'} {awayName}
+                    {event.competition ? ` in ${event.competition.name}` : ` in ${event.sport.name}`}
+                    {event.round ? ` (${event.round})` : ''}.
+                    {event.venue ? ` The match ${event.status === 'scheduled' ? 'is set for' : event.status === 'live' ? 'is underway at' : 'was played at'} ${event.venue}.` : ''}
+                  </p>
+                  <p>
+                    {event.status === 'scheduled' && `Kickoff is scheduled for ${formatDate(event.startTimeUtc)}. Sporteefied will show the score and status here as provider data updates.`}
+                    {event.status === 'live' && `The match is currently live${home?.score != null && away?.score != null ? ` with the score at ${homeName} ${home.score}–${away.score} ${awayName}` : ''}. Refresh for the latest verified score.`}
+                    {event.status === 'completed' && `${home?.score != null && away?.score != null ? `The final score was ${homeName} ${home.score}–${away.score} ${awayName}.` : 'The match has finished. Final score details will appear here when the provider confirms them.'}`}
+                    {(event.status === 'postponed' || event.status === 'cancelled' || event.status === 'delayed') && `This match is currently marked as ${labelForStatus(event.status).toLowerCase()}. Check back for updated scheduling information from the data provider.`}
+                  </p>
+                  <p style={{ color: 'var(--muted)', fontSize: 14 }}>
+                    This brief is based on verified match data synced by Sporteefied{event.provenance.source ? ` (source: ${event.provenance.source})` : ''}. Line-by-line stats, timelines, and play-by-play are shown only when a configured provider supplies them.
+                  </p>
+                </div>
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 16 }}>
                   <Link className="btn btn-secondary" href={`/sports/${event.sport.slug}`}>More {event.sport.name}</Link>
                   <Link className="btn btn-secondary" href="/news">Latest news</Link>
