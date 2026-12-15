@@ -72,7 +72,8 @@ function formatDate(value: string) {
 }
 
 function labelForStatus(status: string) {
-  return status.charAt(0).toUpperCase() + status.slice(1);
+  const map: Record<string, string> = { scheduled: 'Scheduled', live: 'Live', completed: 'Full time', postponed: 'Postponed', cancelled: 'Cancelled', delayed: 'Delayed' };
+  return map[status] ?? (status.charAt(0).toUpperCase() + status.slice(1));
 }
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
@@ -132,7 +133,9 @@ export default async function EventDetailPage({ params }: { params: { id: string
     <main className="page-container content-page">
       {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
       <nav className="breadcrumb" aria-label="Breadcrumb">
-        <Link href="/events">Events</Link>
+        <Link href="/">Home</Link>
+        <span aria-hidden="true">/</span>
+        <Link href="/scores">Scores</Link>
         <span aria-hidden="true">/</span>
         <span>{event?.sport.name ?? 'Event'}</span>
       </nav>
@@ -145,52 +148,50 @@ export default async function EventDetailPage({ params }: { params: { id: string
         <>
           <header className="page-intro">
             <p className="eyebrow">{event.sport.name}{event.competition ? ` · ${event.competition.name}` : ''}</p>
-            <h1>{homeName} <span style={{ opacity: 0.7 }}>vs</span> {awayName}</h1>
+            <h1>{homeName} <span style={{ color: '#777', fontWeight: 700 }}>vs</span> {awayName}</h1>
             <p>{formatDate(event.startTimeUtc)}{event.venue ? ` · ${event.venue}` : ''}</p>
           </header>
 
-          <section className="page-panel" aria-label="Event details">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">MATCH DETAILS</p>
-                <h2>Scoreboard</h2>
-              </div>
-              <span className="status-pill">{labelForStatus(event.status)}</span>
+          <section className="match-hero" aria-label="Scoreboard">
+            <div className="match-hero__top">
+              <p className="match-hero__comp">{event.sport.name}{event.competition ? ` · ${event.competition.name}` : ''}{event.round ? ` · ${event.round}` : ''}</p>
+              <span className={`game-card__status ${event.status === 'live' ? 'is-live' : event.status === 'completed' ? 'is-final' : ''}`}>{labelForStatus(event.status)}</span>
             </div>
 
-            <div style={{ display: 'grid', gap: 12, marginTop: 16 }}>
-              {event.participants.map((p) => (
-                <div key={`${p.side}-${p.name}`} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-                  <div>
-                    <strong>{p.name}</strong>
-                    {p.shortName ? <span style={{ opacity: 0.7 }}> ({p.shortName})</span> : null}
-                    {p.side ? <span style={{ opacity: 0.7, marginLeft: 8 }}>{p.side}</span> : null}
-                  </div>
-                  <div style={{ fontVariantNumeric: 'tabular-nums', fontSize: 20, fontWeight: 700 }}>
-                    {p.score ?? '–'}
-                  </div>
+            <div className="match-hero__body">
+              {event.participants.length > 0 ? (
+                <div className="match-hero__teams">
+                  {event.participants.map((p) => (
+                    <div key={`${p.side}-${p.name}`} className="match-hero__team">
+                      <div>
+                        <div className="match-hero__team-name">{p.name}</div>
+                        <div className="match-hero__team-sub">{p.side === 'home' ? 'Home' : p.side === 'away' ? 'Away' : (p.shortName ?? 'Team')}</div>
+                      </div>
+                      <div className={`match-hero__score ${p.score == null ? 'is-empty' : ''}`}>{p.score ?? '–'}</div>
+                    </div>
+                  ))}
                 </div>
-              ))}
-              {event.participants.length === 0 && (
+              ) : (
                 <DataState title="Participants unavailable" description="Participant details have not been synced for this event yet." tone="warning" />
               )}
             </div>
 
-            <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginTop: 20 }}>
-              <div><dt className="eyebrow">Status</dt><dd>{labelForStatus(event.status)}</dd></div>
-              <div><dt className="eyebrow">Start</dt><dd>{formatDate(event.startTimeUtc)}</dd></div>
-              <div><dt className="eyebrow">Venue</dt><dd>{event.venue || 'TBA'}</dd></div>
-              <div><dt className="eyebrow">Round</dt><dd>{event.round || '—'}</dd></div>
+            <dl className="match-hero__meta">
+              <div><dt>Status</dt><dd>{labelForStatus(event.status)}</dd></div>
+              <div><dt>Start</dt><dd>{formatDate(event.startTimeUtc)}</dd></div>
+              <div><dt>Venue</dt><dd>{event.venue || 'TBA'}</dd></div>
+              <div><dt>Round</dt><dd>{event.round || '—'}</dd></div>
             </dl>
 
-            <p className="provenance-line" style={{ marginTop: 20 }}>
+            <p className="match-hero__provenance">
               Source: {event.provenance.source ?? 'configured provider'}{event.provenance.attribution ? ` · ${event.provenance.attribution}` : ''} · Last synced: {event.provenance.lastSyncedAt ? formatDate(event.provenance.lastSyncedAt) : 'unavailable'}
             </p>
           </section>
 
-          <div style={{ marginTop: 16, display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-            <Link className="text-link" href={`/sports/${event.sport.slug}`}>More {event.sport.name} <span aria-hidden="true">→</span></Link>
-            <Link className="text-link" href="/events">All events <span aria-hidden="true">→</span></Link>
+          <div style={{ marginTop: 20, display: 'flex', gap: 18, flexWrap: 'wrap' }}>
+            <Link className="text-link" href={`/sports/${event.sport.slug}`}>More {event.sport.name}</Link>
+            <Link className="text-link" href="/scores">All scores</Link>
+            <Link className="text-link" href="/fixtures">Fixtures</Link>
           </div>
         </>
       )}

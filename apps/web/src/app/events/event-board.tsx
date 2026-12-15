@@ -18,30 +18,30 @@ type EventItem = {
 const views = {
   live: {
     eyebrow: 'SCORES & EVENTS',
-    title: 'Live hub',
+    title: 'Live scores',
     description:
-      'Browse current multi-sport events. Scores and event details appear only from approved or demo-marked sources.',
+      'Follow live matches and events across sports. Scores and event details appear only from configured sources.',
     empty: 'live events',
     status: 'live',
   },
   scores: {
     eyebrow: 'RESULTS',
-    title: 'Final & recent scores',
-    description: 'Review completed results by sport. Sporteefied does not estimate or invent final scores.',
+    title: 'Scores & results',
+    description: 'Final and recent results by sport. Sporteefied does not estimate or invent scores.',
     empty: 'completed results',
     status: 'completed',
   },
   fixtures: {
     eyebrow: 'SCHEDULE',
-    title: 'Upcoming fixtures',
-    description: 'Browse upcoming event schedules from the configured data source.',
+    title: 'Fixtures',
+    description: 'Upcoming schedules across sports from the configured data source.',
     empty: 'upcoming fixtures',
     status: 'scheduled',
   },
 } as const;
 
 const tabs = [
-  { href: '/live', mode: 'live', label: 'Live now' },
+  { href: '/live', mode: 'live', label: 'Live' },
   { href: '/scores', mode: 'scores', label: 'Scores' },
   { href: '/fixtures', mode: 'fixtures', label: 'Fixtures' },
 ] as const;
@@ -51,11 +51,18 @@ type EventView = keyof typeof views;
 function formatDate(value: string) {
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return value;
-  return d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  return d.toLocaleString(undefined, { weekday: 'short', dateStyle: 'medium', timeStyle: 'short' });
 }
 
 function labelForStatus(status: string) {
-  return status.charAt(0).toUpperCase() + status.slice(1);
+  const map: Record<string, string> = { scheduled: 'Scheduled', live: 'Live', completed: 'FT', postponed: 'Postponed', cancelled: 'Cancelled', delayed: 'Delayed' };
+  return map[status] ?? (status.charAt(0).toUpperCase() + status.slice(1));
+}
+
+function scoreValue(v: string | null | undefined): number | null {
+  if (v == null || v === '') return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
 }
 
 export function EventBoard({ mode }: { mode: EventView }) {
@@ -102,7 +109,7 @@ export function EventBoard({ mode }: { mode: EventView }) {
   const sportPrefix = activeSport === 'All sports' ? '' : `${activeSport} `;
 
   return (
-    <main className="page-container content-page event-board-page">
+    <main className="page-container content-page scoreboard-page">
       <header className="page-intro">
         <p className="eyebrow">{view.eyebrow}</p>
         <h1>{view.title}</h1>
@@ -129,7 +136,7 @@ export function EventBoard({ mode }: { mode: EventView }) {
             <h2>Browse by sport</h2>
           </div>
           <span className={`status-pill ${source === 'database' ? 'status-pill--positive' : 'status-pill--warning'}`}>
-            {source === 'database' ? 'DB-backed' : source === 'loading' ? 'Loading' : 'Unavailable'}
+            {source === 'database' ? 'Live data' : source === 'loading' ? 'Loading' : 'Unavailable'}
           </span>
         </div>
 
@@ -153,7 +160,7 @@ export function EventBoard({ mode }: { mode: EventView }) {
           <>
             <DataState
               title={`No ${sportPrefix}${view.empty} available`}
-              description="No matching events are in the database yet. Demo ingestion can populate sample events (clearly marked as demo data)."
+              description="No matching events are in the database yet. Run ingestion from Admin to sync scores and schedules from configured sources."
               tone="warning"
             />
             <p className="provenance-line">Source: {source === 'database' ? 'Sporteefied database' : 'unavailable'} · Last updated: {new Date().toLocaleString()}</p>
@@ -161,26 +168,37 @@ export function EventBoard({ mode }: { mode: EventView }) {
         )}
 
         {loaded && filtered.length > 0 && (
-          <div className="event-list" style={{ display: 'grid', gap: 12 }}>
+          <div className="game-list">
             {filtered.map((event) => {
               const home = event.participants?.find((p) => p.side === 'home');
               const away = event.participants?.find((p) => p.side === 'away');
+              const hs = scoreValue(home?.score);
+              const as = scoreValue(away?.score);
+              const isFinal = event.status === 'completed';
+              const homeWin = isFinal && hs != null && as != null && hs > as;
+              const awayWin = isFinal && hs != null && as != null && as > hs;
+              const statusClass = event.status === 'live' ? 'is-live' : isFinal ? 'is-final' : '';
+
               return (
-                <Link key={event.id} href={`/events/${event.id}`} className="content-card">
-                  <div className="content-card__meta">
-                    <p className="eyebrow" style={{ margin: 0 }}>{event.sport.name}{event.competition ? ` · ${event.competition.name}` : ''}</p>
-                    <span className={`status-pill ${event.status === 'live' ? 'status-pill--positive' : ''}`}>{labelForStatus(event.status)}</span>
+                <Link key={event.id} href={`/events/${event.id}`} className="game-card">
+                  <div className="game-card__top">
+                    <p className="game-card__comp">{event.sport.name}{event.competition ? ` · ${event.competition.name}` : ''}{event.round ? ` · ${event.round}` : ''}</p>
+                    <span className={`game-card__status ${statusClass}`}>{labelForStatus(event.status)}</span>
                   </div>
-                  <h3 className="content-card__title" style={{ fontSize: '1.1rem' }}>
-                    <span>{home?.name ?? 'TBD'}</span>
-                    {home?.score != null ? <span> {home.score}</span> : null}
-                    <span style={{ opacity: 0.6, fontWeight: 500 }}> vs </span>
-                    {away?.score != null ? <span>{away.score} </span> : null}
-                    <span>{away?.name ?? 'TBD'}</span>
-                  </h3>
-                  <p className="content-card__summary">
-                    {formatDate(event.startTimeUtc)}{event.venue ? ` · ${event.venue}` : ''}{event.round ? ` · ${event.round}` : ''}
-                  </p>
+                  <div className="game-card__body">
+                    <div className="game-card__team">
+                      <span className={`game-card__team-name ${homeWin ? 'is-winner' : awayWin ? 'is-loser' : ''}`}>{home?.name ?? 'TBD'}</span>
+                      <span className={`game-card__score ${awayWin ? 'is-loser' : ''} ${home?.score == null ? 'is-empty' : ''}`}>{home?.score ?? '–'}</span>
+                    </div>
+                    <div className="game-card__team">
+                      <span className={`game-card__team-name ${awayWin ? 'is-winner' : homeWin ? 'is-loser' : ''}`}>{away?.name ?? 'TBD'}</span>
+                      <span className={`game-card__score ${homeWin ? 'is-loser' : ''} ${away?.score == null ? 'is-empty' : ''}`}>{away?.score ?? '–'}</span>
+                    </div>
+                  </div>
+                  <div className="game-card__footer">
+                    <p className="game-card__meta">{formatDate(event.startTimeUtc)}{event.venue ? ` · ${event.venue}` : ''}</p>
+                    <span className="game-card__cta">Game center →</span>
+                  </div>
                 </Link>
               );
             })}
