@@ -1,6 +1,8 @@
 import { unstable_noStore as noStore } from "next/cache";
 import Link from "next/link";
 import { dbQuery, isDatabaseConfigured } from "@/lib/server/db";
+import { bootstrapSporteefiedDatabase } from "@/lib/server/bootstrap-db";
+import { ForYouFeed } from "./for-you-feed";
 
 export const dynamic = "force-dynamic";
 
@@ -39,14 +41,23 @@ function eventTimeOrStatus(ev: FeedEvent) {
 async function loadHomeData() {
   noStore();
   let stories: FeedStory[] = [];
+  let editorial: FeedStory[] = [];
   let events: FeedEvent[] = [];
   let sports: SportRow[] = [];
   if (isDatabaseConfigured()) {
+    try { await bootstrapSporteefiedDatabase(); } catch { /* best-effort */ }
     try {
       stories = await dbQuery<FeedStory>(
         `select id, slug, title, summary, source_name, image_url, published_at, created_at, type
          from public.articles where status = 'published'
          order by coalesce(published_at, created_at) desc limit 28`,
+      );
+    } catch { /* empty */ }
+    try {
+      editorial = await dbQuery<FeedStory>(
+        `select id, slug, title, summary, source_name, image_url, published_at, created_at, type
+         from public.articles where status = 'published' and type = 'editorial'
+         order by coalesce(published_at, created_at) desc limit 4`,
       );
     } catch { /* empty */ }
     try {
@@ -71,7 +82,7 @@ async function loadHomeData() {
       sports = await dbQuery<SportRow>(`select name, slug from public.sports order by name asc limit 12`);
     } catch { /* empty */ }
   }
-  return { stories, events, sports };
+  return { stories, editorial, events, sports };
 }
 
 function StoryImage({ src, alt, className, placeholderClassName }: { src: string | null; alt: string; className: string; placeholderClassName: string }) {
@@ -83,12 +94,15 @@ function StoryImage({ src, alt, className, placeholderClassName }: { src: string
 }
 
 export default async function Home() {
-  const { stories, events, sports } = await loadHomeData();
-  const [lead, ...rest] = stories;
+  const { stories, editorial, events, sports } = await loadHomeData();
+  const editorialLead = editorial[0] ?? stories.find((s) => s.type === 'editorial') ?? null;
+  const lead = editorialLead ?? stories[0] ?? null;
+  const rest = stories.filter((s) => s.id !== lead?.id);
   const stackA = rest.slice(0, 2);
   const stackB = rest.slice(2, 4);
   const latestRail = rest.slice(0, 10);
   const moreGrid = rest.slice(4, 14);
+  const editorialStories = editorial.filter((s) => s.id !== lead?.id).slice(0, 4);
   const footballStories = stories.filter((s) => /football|premier|liga|serie|uefa|fifa|soccer|nfl/i.test(`${s.title} ${s.source_name ?? ''}`)).slice(0, 5);
   const hoopsStories = stories.filter((s) => /nba|basketball|wnba|ncaa/i.test(`${s.title} ${s.source_name ?? ''}`)).slice(0, 5);
   const sportList = sports.length > 0 ? sports : [
@@ -228,6 +242,82 @@ export default async function Home() {
           </div>
         )}
       </section>
+
+      {/* Latest scores */}
+      {events.length > 0 && (
+        <section className="section-block" aria-label="Latest scores">
+          <div className="section-head">
+            <h2 className="section-head__title">{events.some(e => e.status === 'live') ? 'Live now' : 'Scores & fixtures'}</h2>
+            <Link className="section-head__link" href="/scores">More</Link>
+          </div>
+          <div className="game-list">
+            {events.slice(0, 4).map((ev) => {
+              const homeName = ev.home_name || 'TBD';
+              const awayName = ev.away_name || 'TBD';
+              const hs = ev.home_score;
+              const as = ev.away_score;
+              const isFinal = ev.status === 'completed';
+              const homeWin = isFinal && hs != null && as != null && hs > as;
+              const awayWin = isFinal && hs != null && as != null && as > hs;
+              const statusClass = ev.status === 'live' ? 'is-live' : isFinal ? 'is-final' : '';
+              const label = ev.status === 'live' ? 'Live' : ev.status === 'completed' ? 'FT' : new Date(ev.start_time_utc).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+              return (
+                <Link key={ev.id} href={`/events/${ev.id}`} className="game-card">
+                  <div className="game-card__top">
+                    <p className="game-card__comp">{ev.competition_name || ev.sport_name}</p>
+                    <span className={`game-card__status ${statusClass}`}>{label}</span>
+                  </div>
+                  <div className="game-card__body">
+                    <div className="game-card__team">
+                      <span className={`game-card__team-name ${homeWin ? 'is-winner' : awayWin ? 'is-loser' : ''}`}>{homeName}</span>
+                      <span className={`game-card__score ${awayWin ? 'is-loser' : ''} ${hs == null ? 'is-empty' : ''}`}>{hs ?? '–'}</span>
+                    </div>
+                    <div className="game-card__team">
+                      <span className={`game-card__team-name ${awayWin ? 'is-winner' : homeWin ? 'is-loser' : ''}`}>{awayName}</span>
+                      <span className={`game-card__score ${homeWin ? 'is-loser' : ''} ${as == null ? 'is-empty' : ''}`}>{as ?? '–'}</span>
+                    </div>
+                  </div>
+                  <div className="game-card__footer">
+                    <p className="game-card__meta">{new Date(ev.start_time_utc).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>
+                    <span className="game-card__cta">Game center →</span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      <ForYouFeed />
+
+      {/* Sporteefied Originals */}
+      {editorialStories.length > 0 && (
+        <section className="section-block" aria-label="Sporteefied Originals">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">SPORTEEFIED ORIGINALS</p>
+              <h2 className="section-head__title">Full stories, only on Sporteefied</h2>
+            </div>
+            <Link className="section-head__link" href="/news?q=Sporteefied">More</Link>
+          </div>
+          <div className="section-grid">
+            {editorialStories.map((story) => (
+              <article key={story.id} className="grid-card">
+                <Link href={`/news/${story.slug}`} className="grid-card__media" aria-label={story.title}>
+                  <StoryImage src={story.image_url} alt="" className="" placeholderClassName="grid-card__placeholder" />
+                </Link>
+                <p className="card-tag">Sporteefied Editorial</p>
+                <h3 className="grid-card__title"><Link href={`/news/${story.slug}`}>{story.title}</Link></h3>
+                {story.summary ? <p className="grid-card__summary">{story.summary.slice(0, 140)}{story.summary.length > 140 ? '…' : ''}</p> : null}
+                <div className="card-meta">
+                  <span className="card-meta__time">{timeAgo(story.published_at ?? story.created_at)}</span>
+                  <span style={{ color: '#1a7f37', fontWeight: 700, fontSize: '0.76rem' }}>Full story</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* More headlines grid */}
       {moreGrid.length > 0 && (

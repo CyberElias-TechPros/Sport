@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { dbQuery, isDatabaseConfigured } from '@/lib/server/db';
+import { bootstrapSporteefiedDatabase } from '@/lib/server/bootstrap-db';
 import { DataState } from '../data-state';
 
 export const metadata: Metadata = {
@@ -22,19 +23,34 @@ type ArticleRow = {
   type: string;
 };
 
-async function loadArticles(q?: string) {
-  if (!isDatabaseConfigured()) return { configured: false, items: [] as ArticleRow[] };
+async function loadArticles(q?: string, page = 1) {
+  if (!isDatabaseConfigured()) return { configured: false, items: [] as ArticleRow[], editorial: [] as ArticleRow[], total: 0 };
+  try { await bootstrapSporteefiedDatabase(); } catch { /* best-effort */ }
   const params: unknown[] = [];
   let where = "status = 'published'";
   if (q) { params.push(`%${q}%`); where += ` and (title ilike $${params.length} or coalesce(summary,'') ilike $${params.length})`; }
-  params.push(40);
+  const pageSize = 24;
+  const safePage = Math.max(1, Math.floor(page));
+  const offset = (safePage - 1) * pageSize;
+  const countRows = await dbQuery<{ count: string }>(`select count(*)::text as count from public.articles where ${where}`, params).catch(() => [{ count: '0' }]);
+  const total = Number(countRows[0]?.count ?? 0);
+  params.push(pageSize);
+  params.push(offset);
   const items = await dbQuery<ArticleRow>(
     `select id, title, slug, summary, source_name, source_url, image_url, published_at, created_at, type
      from public.articles where ${where}
-     order by coalesce(published_at, created_at) desc limit $${params.length}`,
+     order by coalesce(published_at, created_at) desc limit $${params.length - 1} offset $${params.length}`,
     params,
   );
-  return { configured: true, items };
+  let editorial: ArticleRow[] = [];
+  try {
+    editorial = await dbQuery<ArticleRow>(
+      `select id, title, slug, summary, source_name, source_url, image_url, published_at, created_at, type
+       from public.articles where status = 'published' and type = 'editorial'
+       order by coalesce(published_at, created_at) desc limit 4`,
+    );
+  } catch { /* ignore */ }
+  return { configured: true, items, editorial, total };
 }
 
 function formatDate(value: string | null) {
@@ -56,10 +72,21 @@ function timeAgo(value: string | null) {
   return days < 7 ? `${days}d ago` : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 }
 
-export default async function NewsPage({ searchParams }: { searchParams?: { q?: string } }) {
+export default async function NewsPage({ searchParams }: { searchParams?: { q?: string; page?: string } }) {
   const q = (searchParams?.q ?? '').trim();
-  const { configured, items: articles } = await loadArticles(q || undefined).catch(() => ({ configured: true, items: [] as ArticleRow[] }));
+  const page = Math.max(1, parseInt(searchParams?.page ?? '1', 10) || 1);
+  const { configured, items: articles, editorial: editorialItems, total } = await loadArticles(q || undefined, page).catch(() => ({ configured: true, items: [] as ArticleRow[], editorial: [] as ArticleRow[], total: 0 }));
   const [lead, ...rest] = articles;
+  const editorial = editorialItems.filter((a) => a.id !== lead?.id).slice(0, 4);
+  const pageSize = 24;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const makePageHref = (p: number) => {
+    const params = new URLSearchParams();
+    if (q) params.set('q', q);
+    if (p > 1) params.set('page', String(p));
+    const qs = params.toString();
+    return `/news${qs ? `?${qs}` : ''}`;
+  };
 
   return (
     <main className="page-container content-page">
@@ -85,7 +112,7 @@ export default async function NewsPage({ searchParams }: { searchParams?: { q?: 
           <button type="submit" className="btn btn-secondary">Filter</button>
           {q ? <Link className="text-link" href="/news">Clear</Link> : null}
         </form>
-        <span className="status-pill">{articles.length > 0 ? `${articles.length} stories` : 'No stories yet'}</span>
+        <span className="status-pill">{total > 0 ? `${total} stories` : 'No stories yet'}</span>
       </section>
 
       {configured && articles.length === 0 && (
@@ -103,7 +130,7 @@ export default async function NewsPage({ searchParams }: { searchParams?: { q?: 
         </section>
       )}
 
-      {lead && !q && (
+      {lead && !q && page === 1 && (
         <section className={`hero-banner ${lead.image_url ? '' : 'hero-banner--no-image'}`} style={{ marginTop: 20, minHeight: 420 }} aria-label="Lead story">
           {lead.image_url ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -124,6 +151,41 @@ export default async function NewsPage({ searchParams }: { searchParams?: { q?: 
               <Link className="btn btn-primary" href={`/news/${lead.slug}`}>{lead.type === 'editorial' ? 'Read story' : 'Read summary'}</Link>
               {lead.source_url ? <a className="btn btn-secondary" href={lead.source_url} target="_blank" rel="noreferrer noopener">Original source ↗</a> : null}
             </div>
+          </div>
+        </section>
+      )}
+
+      {!q && page === 1 && editorial.length > 0 && (
+        <section aria-label="Sporteefied Originals" style={{ marginTop: 28 }}>
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">SPORTEEFIED ORIGINALS</p>
+              <h2 className="section-head__title">Full stories on Sporteefied</h2>
+            </div>
+            <Link className="section-head__link" href="/news?q=Sporteefied">All originals</Link>
+          </div>
+          <div className="section-grid">
+            {editorial.map((a) => (
+              <article key={a.id} className="grid-card">
+                <Link href={`/news/${a.slug}`} className="grid-card__media" aria-label={a.title} style={!a.image_url ? { background: 'linear-gradient(135deg, #0b0b0b, #333)', minHeight: 180, display: 'block' } : undefined}>
+                  {a.image_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={a.image_url} alt="" loading="lazy" />
+                  ) : (
+                    <div className="grid-card__placeholder" aria-hidden="true" />
+                  )}
+                </Link>
+                <p className="card-tag">Sporteefied Editorial</p>
+                <h3 className="grid-card__title">
+                  <Link href={`/news/${a.slug}`}>{a.title}</Link>
+                </h3>
+                {a.summary && <p className="grid-card__summary">{a.summary.slice(0, 160)}{a.summary.length > 160 ? '…' : ''}</p>}
+                <div className="card-meta">
+                  <span className="card-meta__time">{timeAgo(a.published_at ?? a.created_at)}</span>
+                  <span style={{ color: '#1a7f37', fontWeight: 700, fontSize: '0.76rem' }}>Full story</span>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
       )}
@@ -160,6 +222,16 @@ export default async function NewsPage({ searchParams }: { searchParams?: { q?: 
             ))}
           </div>
         </section>
+      )}
+
+      {configured && totalPages > 1 && (
+        <nav className="page-panel" style={{ marginTop: 24, display: 'flex', gap: 10, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }} aria-label="Pagination">
+          <span className="meta-line">Page {page} of {totalPages} · {total} stories</span>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            {page > 1 ? <Link className="btn btn-secondary" href={makePageHref(page - 1)}>Previous</Link> : <span />}
+            {page < totalPages ? <Link className="btn btn-secondary" href={makePageHref(page + 1)}>Next</Link> : null}
+          </div>
+        </nav>
       )}
     </main>
   );

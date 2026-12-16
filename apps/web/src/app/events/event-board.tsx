@@ -48,10 +48,35 @@ const tabs = [
 
 type EventView = keyof typeof views;
 
+function toDateInputValue(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function addDays(dateStr: string, days: number): string {
+  const d = new Date(`${dateStr}T12:00:00`);
+  d.setDate(d.getDate() + days);
+  return toDateInputValue(d);
+}
+
+function prettyDate(dateStr: string): string {
+  const d = new Date(`${dateStr}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return dateStr;
+  return d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+}
+
 function formatDate(value: string) {
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return value;
   return d.toLocaleString(undefined, { weekday: 'short', dateStyle: 'medium', timeStyle: 'short' });
+}
+
+function formatTime(value: string) {
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
 }
 
 function labelForStatus(status: string) {
@@ -66,15 +91,24 @@ function scoreValue(v: string | null | undefined): number | null {
 }
 
 export function EventBoard({ mode }: { mode: EventView }) {
+  const view = views[mode];
   const [activeSport, setActiveSport] = useState('All sports');
   const [events, setEvents] = useState<EventItem[]>([]);
   const [source, setSource] = useState<string>('loading');
   const [loaded, setLoaded] = useState(false);
-  const view = views[mode];
+  const [selectedDate, setSelectedDate] = useState<string>(() => toDateInputValue(new Date()));
+  const [useDateFilter, setUseDateFilter] = useState<boolean>(mode !== 'live');
+  const today = toDateInputValue(new Date());
+
+  useEffect(() => {
+    setUseDateFilter(mode !== 'live');
+  }, [mode]);
 
   useEffect(() => {
     let cancelled = false;
-    const params = new URLSearchParams({ status: view.status, limit: '50' });
+    setLoaded(false);
+    const params = new URLSearchParams({ status: view.status, limit: '60' });
+    if (useDateFilter && selectedDate) params.set('date', selectedDate);
     fetch(`/api/v1/events?${params.toString()}`, { cache: 'no-store' })
       .then((r) => r.json() as Promise<{ data?: EventItem[]; source?: string }>)
       .then((body) => {
@@ -91,10 +125,8 @@ export function EventBoard({ mode }: { mode: EventView }) {
       .finally(() => {
         if (!cancelled) setLoaded(true);
       });
-    return () => {
-      cancelled = true;
-    };
-  }, [view.status]);
+    return () => { cancelled = true; };
+  }, [view.status, selectedDate, useDateFilter]);
 
   const sports = useMemo(() => {
     const names = Array.from(new Set(events.map((e) => e.sport.name))).sort();
@@ -105,6 +137,17 @@ export function EventBoard({ mode }: { mode: EventView }) {
     () => (activeSport === 'All sports' ? events : events.filter((e) => e.sport.name === activeSport)),
     [events, activeSport],
   );
+
+  const grouped = useMemo(() => {
+    const map = new Map<string, EventItem[]>();
+    for (const ev of filtered) {
+      const key = ev.competition?.name ? `${ev.sport.name} · ${ev.competition.name}` : ev.sport.name;
+      const arr = map.get(key) ?? [];
+      arr.push(ev);
+      map.set(key, arr);
+    }
+    return Array.from(map.entries());
+  }, [filtered]);
 
   const sportPrefix = activeSport === 'All sports' ? '' : `${activeSport} `;
 
@@ -132,12 +175,36 @@ export function EventBoard({ mode }: { mode: EventView }) {
       <section className="page-panel" aria-label={`${view.title} filters and results`}>
         <div className="section-heading">
           <div>
-            <p className="eyebrow">SPORT FILTER</p>
-            <h2>Browse by sport</h2>
+            <p className="eyebrow">SCOREBOARD</p>
+            <h2>{useDateFilter ? prettyDate(selectedDate) : 'Right now'}</h2>
           </div>
           <span className={`status-pill ${source === 'database' ? 'status-pill--positive' : 'status-pill--warning'}`}>
             {source === 'database' ? 'Live data' : source === 'loading' ? 'Loading' : 'Unavailable'}
           </span>
+        </div>
+
+        <div className="scoreboard-datebar" aria-label="Date navigation">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <button type="button" className="btn btn-secondary" onClick={() => { setUseDateFilter(true); setSelectedDate((d) => addDays(d, -1)); }} aria-label="Previous day">‹</button>
+            <button type="button" className={`btn ${useDateFilter && selectedDate === addDays(today, -1) ? 'btn-primary' : 'btn-secondary'}`} onClick={() => { setUseDateFilter(true); setSelectedDate(addDays(today, -1)); }}>Yesterday</button>
+            <button type="button" className={`btn ${useDateFilter && selectedDate === today ? 'btn-primary' : 'btn-secondary'}`} onClick={() => { setUseDateFilter(true); setSelectedDate(today); }}>Today</button>
+            <button type="button" className={`btn ${useDateFilter && selectedDate === addDays(today, 1) ? 'btn-primary' : 'btn-secondary'}`} onClick={() => { setUseDateFilter(true); setSelectedDate(addDays(today, 1)); }}>Tomorrow</button>
+            <button type="button" className="btn btn-secondary" onClick={() => { setUseDateFilter(true); setSelectedDate((d) => addDays(d, 1)); }} aria-label="Next day">›</button>
+            {mode === 'live' && (
+              <button type="button" className={`btn ${!useDateFilter ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setUseDateFilter((v) => !v)}>
+                {useDateFilter ? 'Show all live' : 'Filter by date'}
+              </button>
+            )}
+          </div>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#555', fontSize: '0.86rem', fontWeight: 600 }}>
+            <span>Date</span>
+            <input
+              type="date"
+              value={selectedDate}
+              onChange={(e) => { if (e.target.value) { setUseDateFilter(true); setSelectedDate(e.target.value); } }}
+              style={{ width: 'auto', minWidth: 160 }}
+            />
+          </label>
         </div>
 
         <div className="event-sport-filters" role="group" aria-label="Filter events by sport">
@@ -159,8 +226,10 @@ export function EventBoard({ mode }: { mode: EventView }) {
         {loaded && filtered.length === 0 && (
           <>
             <DataState
-              title={`No ${sportPrefix}${view.empty} available`}
-              description="No matching events are in the database yet. Run ingestion from Admin to sync scores and schedules from configured sources."
+              title={useDateFilter ? `No ${sportPrefix}${view.empty} for this date` : `No ${sportPrefix}${view.empty} available`}
+              description={useDateFilter
+                ? 'Try another date, or switch tabs to see live, completed, or upcoming events.'
+                : 'No matching events are in the database yet. Run ingestion from Admin to sync scores and schedules from configured sources.'}
               tone="warning"
             />
             <p className="provenance-line">Source: {source === 'database' ? 'Sporteefied database' : 'unavailable'} · Last updated: {new Date().toLocaleString()}</p>
@@ -168,41 +237,54 @@ export function EventBoard({ mode }: { mode: EventView }) {
         )}
 
         {loaded && filtered.length > 0 && (
-          <div className="game-list">
-            {filtered.map((event) => {
-              const home = event.participants?.find((p) => p.side === 'home');
-              const away = event.participants?.find((p) => p.side === 'away');
-              const hs = scoreValue(home?.score);
-              const as = scoreValue(away?.score);
-              const isFinal = event.status === 'completed';
-              const homeWin = isFinal && hs != null && as != null && hs > as;
-              const awayWin = isFinal && hs != null && as != null && as > hs;
-              const statusClass = event.status === 'live' ? 'is-live' : isFinal ? 'is-final' : '';
-
-              return (
-                <Link key={event.id} href={`/events/${event.id}`} className="game-card">
-                  <div className="game-card__top">
-                    <p className="game-card__comp">{event.sport.name}{event.competition ? ` · ${event.competition.name}` : ''}{event.round ? ` · ${event.round}` : ''}</p>
-                    <span className={`game-card__status ${statusClass}`}>{labelForStatus(event.status)}</span>
-                  </div>
-                  <div className="game-card__body">
-                    <div className="game-card__team">
-                      <span className={`game-card__team-name ${homeWin ? 'is-winner' : awayWin ? 'is-loser' : ''}`}>{home?.name ?? 'TBD'}</span>
-                      <span className={`game-card__score ${awayWin ? 'is-loser' : ''} ${home?.score == null ? 'is-empty' : ''}`}>{home?.score ?? '–'}</span>
-                    </div>
-                    <div className="game-card__team">
-                      <span className={`game-card__team-name ${awayWin ? 'is-winner' : homeWin ? 'is-loser' : ''}`}>{away?.name ?? 'TBD'}</span>
-                      <span className={`game-card__score ${homeWin ? 'is-loser' : ''} ${away?.score == null ? 'is-empty' : ''}`}>{away?.score ?? '–'}</span>
-                    </div>
-                  </div>
-                  <div className="game-card__footer">
-                    <p className="game-card__meta">{formatDate(event.startTimeUtc)}{event.venue ? ` · ${event.venue}` : ''}</p>
-                    <span className="game-card__cta">Game center →</span>
-                  </div>
-                </Link>
-              );
-            })}
+          <div style={{ display: 'grid', gap: 28 }}>
+            {grouped.map(([groupName, groupEvents]) => (
+              <div key={groupName}>
+                <div className="section-head" style={{ marginBottom: 14 }}>
+                  <h3 className="section-head__title" style={{ fontSize: '1.3rem' }}>{groupName}</h3>
+                  <span style={{ color: '#666', fontSize: '0.82rem', fontWeight: 700 }}>{groupEvents.length} {groupEvents.length === 1 ? 'game' : 'games'}</span>
+                </div>
+                <div className="game-list">
+                  {groupEvents.map((event) => {
+                    const home = event.participants?.find((p) => p.side === 'home');
+                    const away = event.participants?.find((p) => p.side === 'away');
+                    const hs = scoreValue(home?.score);
+                    const as = scoreValue(away?.score);
+                    const isFinal = event.status === 'completed';
+                    const homeWin = isFinal && hs != null && as != null && hs > as;
+                    const awayWin = isFinal && hs != null && as != null && as > hs;
+                    const statusClass = event.status === 'live' ? 'is-live' : isFinal ? 'is-final' : '';
+                    return (
+                      <Link key={event.id} href={`/events/${event.id}`} className="game-card">
+                        <div className="game-card__top">
+                          <p className="game-card__comp">{event.competition?.name ?? event.sport.name}{event.round ? ` · ${event.round}` : ''}</p>
+                          <span className={`game-card__status ${statusClass}`}>{labelForStatus(event.status)}</span>
+                        </div>
+                        <div className="game-card__body">
+                          <div className="game-card__team">
+                            <span className={`game-card__team-name ${homeWin ? 'is-winner' : awayWin ? 'is-loser' : ''}`}>{home?.name ?? 'TBD'}</span>
+                            <span className={`game-card__score ${awayWin ? 'is-loser' : ''} ${home?.score == null ? 'is-empty' : ''}`}>{home?.score ?? '–'}</span>
+                          </div>
+                          <div className="game-card__team">
+                            <span className={`game-card__team-name ${awayWin ? 'is-winner' : homeWin ? 'is-loser' : ''}`}>{away?.name ?? 'TBD'}</span>
+                            <span className={`game-card__score ${homeWin ? 'is-loser' : ''} ${away?.score == null ? 'is-empty' : ''}`}>{away?.score ?? '–'}</span>
+                          </div>
+                        </div>
+                        <div className="game-card__footer">
+                          <p className="game-card__meta">{formatTime(event.startTimeUtc)}{event.venue ? ` · ${event.venue}` : ''}</p>
+                          <span className="game-card__cta">Game center →</span>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
+        )}
+
+        {loaded && filtered.length > 0 && (
+          <p className="provenance-line" style={{ marginTop: 18 }}>Source: Sporteefied database · Last updated: {new Date().toLocaleString()}</p>
         )}
       </section>
     </main>

@@ -567,7 +567,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .scoreboard-datebar__title { margin: 0; font-size: 1rem; font-weight: 800; color: #111; }
 .scoreboard-datebar__meta { color: #666; font-size: 0.86rem; }
 
-.game-list { display: grid; gap: 14px; }
+.game-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 900px) { .game-list { grid-template-columns: 1fr; } }
 .game-card {
   display: block; background: #fff; border: 1px solid #d8d8d4; border-radius: 2px;
   text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s; overflow: hidden;
