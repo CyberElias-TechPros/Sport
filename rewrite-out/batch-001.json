@@ -1,0 +1,227 @@
+{
+  "batch": 1,
+  "rewrittenAt": "2026-12-16T16:30:00+01:00",
+  "rules": "Simple English rewrite for the Sporteefied news app. Facts kept accurate; jargon explained; source + link kept for attribution. Republishing note: per source-rights register, app shows these rewrites as Sporteefied content with credit + link to original.",
+  "items": [
+    {
+      "id": 1,
+      "originalTitle": "2020 Alabama, 2019 LSU and every CFP team ever, ranked",
+      "simpleTitle": "ESPN ranks all 76 teams that have played in the College Football Playoff",
+      "simpleText": "ESPN writer Bill Connelly has ranked all 76 teams that have ever played in the College Football Playoff (CFP) — the season-end competition to crown the best American college football team. The ranking mixes numbers with his own opinion, starting from his SP+ team ratings. For the first 10 years, the bar was very high: most teams that made it won their big conference and lost at most one game. In 2024 the field grew to 12 teams, so the bar went down — 20 of the 36 teams that have made the 12-team playoff had at least two losses. Next year the field doubles to 24 teams. In this year's edition, he looks at how teams like Georgia and unbeaten Utah might do. At No. 1 he puts 2020 Alabama, the best team of the CFP era: they finished 13-0, beat Notre Dame 31-14 in the semifinal and Ohio State 52-24 in the championship, and allowed only 15 points a game after mid-October. At the bottom: No. 76 is 2025 Tulane, No. 75 is 2024 Clemson, No. 74 is 2025 James Madison, No. 73 is 2024 SMU and No. 72 is 2024 Boise State.",
+      "sourceName": "ESPN College Football",
+      "sourceUrl": "https://www.espn.com/college-football/story/_/id/42874905/ranking-every-team-college-football-playoff-history",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:25:53 EST",
+      "category": "american-football"
+    },
+    {
+      "id": 2,
+      "originalTitle": "Inside the trick plays and proposal: Boise State's immortal Fiesta Bowl 20 years later",
+      "simpleTitle": "20 years on, Boise State players look back on their famous 2007 Fiesta Bowl win",
+      "simpleText": "Twenty years after the moment shocked college football, ESPN asked Boise State players how they did it. On January 1, 2007, unbeaten Boise State played Oklahoma in the Fiesta Bowl as big underdogs — Oklahoma was the Big 12 champion. The Broncos built an 18-point lead in the third quarter, but Oklahoma rallied. With just over a minute left, Oklahoma returned an interception for a touchdown to take their first lead. What followed became one of the most surprising finishes in college football history. Two decades later, the upset, the clever trick plays and the famous proposal — running back Ian Johnson proposed to his girlfriend in the tunnel after the win — still stand out. One player told a story from a flight: a gate agent recognized him and said she knew exactly where she was that night, and the two kept the line moving while talking about the old play.",
+      "sourceName": "ESPN College Football",
+      "sourceUrl": "https://www.espn.com/college-football/story/_/id/50000136/college-football-boise-state-trick-plays-proposal",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:25:53 EST",
+      "category": "american-football"
+    },
+    {
+      "id": 3,
+      "originalTitle": "Piped in noise? Paranoia? Either way, Tennessee's stadium is ear-splitting loud",
+      "simpleTitle": "Tennessee's stadium is so loud it confuses visiting teams",
+      "simpleText": "Tennessee's Neyland Stadium is one of the loudest places in American sports, and it matters this week because it hosts a College Football Playoff game on Saturday. Some teams claim Tennessee plays with piped-in crowd noise. Whether it is piped in or real, it makes a big difference to visitors. In their November 21 meeting, LSU's quarterback Sam Leavitt said he could barely hear the calls. The crowd covered him up: he clapped his hands for the ball, players on the wrong side moved, and the ball was lost. A decibel meter on the big screen climbed from 110 to 115 decibels — like running a chainsaw without ear protection. LSU still led 6-3 late in the first half but was pushed deep into its own end zone, and the noise kept costing them. The lesson for this week's visitors: the sound, real or imagined, is a genuine factor.",
+      "sourceName": "ESPN College Football",
+      "sourceUrl": "https://www.espn.com/college-football/story/_/id/50784924/tennessee-volunteers-neyland-stadium-noise",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:24:49 EST",
+      "category": "american-football"
+    },
+    {
+      "id": 4,
+      "originalTitle": "Nobody has dealt with tough opponents more than Arch Manning and Texas",
+      "simpleTitle": "Texas and Arch Manning have faced the toughest road in the college football playoff",
+      "simpleText": "Texas quarterback Arch Manning has played more big games than almost anyone in college football. Eight of his 28 career starts have come against teams ranked in the top 10, including a season opener against No. 3 Ohio State in the Horseshoe at Notre Dame — the most-watched season opener in college football history. His famous family name has made Texas one of the biggest draws in the sport: the Longhorns played in five of the 11 highest-rated games this season. Head coach Steve Sarkisian said it is like watching LeBron enter the NBA: nobody else gets that kind of attention. Texas has survived the toughest schedule of any team in this year's College Football Playoff, according to ESPN's FPI. Their first playoff game is against No. 12 Boise State on Saturday at 3:30 ET on TNT. Sarkisian says every team starts the playoff at 0-0, but the Longhorns are used to fighting their way to wins.",
+      "sourceName": "ESPN College Football",
+      "sourceUrl": "https://www.espn.com/college-football/story/_/id/50790797/arch-manning-texas-longhorns-cfp-tough-opponents",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:24:48 EST",
+      "category": "american-football"
+    },
+    {
+      "id": 5,
+      "originalTitle": "NBA Power Rankings: Who is the most impactful bench player on all 30 teams?",
+      "simpleTitle": "ESPN picks the most important bench player on each NBA team",
+      "simpleText": "With the NBA trade deadline coming on February 11, ESPN's NBA writers picked the single most important bench player on every one of the 30 teams. Depth matters this season: big teams survive injuries and bad stretches because of players coming off the bench. One example of how the league is trading: Brooklyn sent Michael Porter Jr. and Terance Mann plus picks to New Orleans and got back Trey Murphy III and Jordan Poole. The writers also note players like Minnesota's Bones Hyland, whose game-winner beat the LA Clippers, and the Sixth Man of the Year favorites Payton Pritchard and Jrue Holiday. San Antonio sits No. 1 in these power rankings with a 22-5 record, and its key bench man is Julian Champagnie, who has settled into his role.",
+      "sourceName": "ESPN NBA",
+      "sourceUrl": "https://www.espn.com/nba/story/_/id/50790752/power-rankings-week-8-best-bench-players",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:11:38 EST",
+      "category": "basketball"
+    },
+    {
+      "id": 6,
+      "originalTitle": "Former Croatian tennis CEO banned 18 years for giving corrupt wild cards",
+      "simpleTitle": "Croatian tennis official gets an 18-year ban for match-fixing",
+      "simpleText": "A former boss of Croatian tennis has been banned from the sport for 18 years. Tennis's watchdog, the International Tennis Integrity Agency (ITIA), said Vladimir Jovanoski, a former chief executive of the Croatian tennis association, helped set up corrupt activity at a tournament held in Croatia in August 2023. He gave some players special entry (called wild cards) so that their matches could be fixed and bet on. Jovanoski cooperated with investigators and accepted the 18-year ban and a $40,000 fine, of which $30,000 was suspended. The ITIA said it found no evidence he made money from it. A Croatian coach, Marino Jakić, who was among the players who received a wild card, was banned for five years and three months and fined $30,000, of which $21,000 was suspended. He admitted fixing one match at the Osijek tournament, getting 3,500 euros for it, and failing to report corrupt approaches made to him in 2020 and 2022. The case is part of a wider ITIA investigation into match-fixing in tennis.",
+      "sourceName": "ESPN Tennis",
+      "sourceUrl": "https://www.espn.com/tennis/story/_/id/50797679/ex-croatian-tennis-ceo-banned-18-years-corrupt-wild-cards",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:06:24 EST",
+      "category": "tennis"
+    },
+    {
+      "id": 7,
+      "originalTitle": "The 50 best women's footballers in the world for 2026, ranked!",
+      "simpleTitle": "The 50 best women's footballers in the world, ranked by experts",
+      "simpleText": "With the 2027 Women's World Cup less than 200 days away, ESPN has named its list of the 50 best women's footballers in the world. For the sixth year running, experts voted: 41 current and former top coaches, general managers, analysts and journalists each picked their top 50 in a ranked vote. A total of 216 different players earned votes — the most ever, showing how much the quality of the women's game has risen. Spain's Alexia Putellas is the new No. 1, moving up from No. 2. After long battles to recover from a torn knee (ACL) she suffered in 2022, she had an outstanding season at Barcelona, including eight goals and six assists in the Champions League, and won the competition's MVP. Last summer, at 32, she moved to London City Lionesses for a new challenge. The list includes 10 first-time entries, and five players who reached the top 15 for the first time. Ten players returned to the top 50 after being left out in 2025.",
+      "sourceName": "ESPN Top Headlines",
+      "sourceUrl": "https://www.espn.com/football/story/_/id/50650340/rank-best-50-women-soccer-players-world-cup-2026",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:02:38 EST",
+      "category": "general"
+    },
+    {
+      "id": 8,
+      "originalTitle": "Transfer rumors, news: Liverpool to rival Man United for Barcelona's Balde",
+      "simpleTitle": "Transfer news: Liverpool and Man United eye Barcelona's Balde; Madrid to talk to Mbappé",
+      "simpleText": "Here is the latest on football transfers. Barcelona left-back Alejandro Balde, 23, is now linked with both Liverpool and Manchester United in the January window, according to the UK's TalkSPORT. Balde's agents have asked Liverpool if they are interested. He wants to move to the Premier League, and Barcelona is open to selling him to help pay for new defenders; Liverpool's close relationship with Barcelona could give them an edge over United. In other news, Real Madrid are set to start new contract talks with Kylian Mbappé in 2027, Fabrizio Romano told DAZN. Mbappé, 27, lost the Ballon d'Or to Harry Kane this year. He has scored 109 goals in 126 games for Madrid, his contract runs to 2029, and he is said to be not thinking about other clubs. Chelsea are also expected to renew their interest in Roma midfielder Manu Koné, 25, in January, according to the Italian paper La Repubblica.",
+      "sourceName": "ESPN Top Headlines",
+      "sourceUrl": "https://www.espn.com/football/story/_/id/50796709/transfer-rumors-news-liverpool-man-united-barcelona-balde",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 11:45:48 EST",
+      "category": "general"
+    },
+    {
+      "id": 9,
+      "originalTitle": "IPL 2027 to be played from March 27 to May 30",
+      "simpleTitle": "IPL 2027 season runs from March 27 to May 30",
+      "simpleText": "The 2027 Indian Premier League cricket season will run from March 27 to May 30, according to Cricinfo. That gives Indian Test players a fair window: the five-match Border-Gavaskar Trophy series between India and Australia ends on March 3 in Ahmedabad. The World Test Championship final starts on June 9, so players in that final may miss the last part of the IPL. England's one-day matches against Pakistan at home run from May 15 to May 26, and the England board (ECB) will let its players finish their IPL contracts instead of calling them back. The Pakistan Super League is expected to start just before the IPL and run to early May, and Australia's Sheffield Shield tournament ends on March 29. Royal Challengers Bengaluru are the two-time defending IPL champions, having beaten Gujarat Titans in the 2026 final in Ahmedabad. The 2027 squad building begins at the mini auction in Goa, which this year was affected by many top foreign players choosing the shorter PSL instead.",
+      "sourceName": "ESPN Top Headlines",
+      "sourceUrl": "https://www.espn.com/cricket/story/_/id/50795570/ipl-2027-played-march-27-30",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 11:43:47 EST",
+      "category": "general"
+    },
+    {
+      "id": 10,
+      "originalTitle": "Aït-Nouri could leave City amid competition from Gvardiol, O'Reilly",
+      "simpleTitle": "Rayan Aït-Nouri could leave Manchester City in January",
+      "simpleText": "Manchester City boss Enzo Maresca has said left-back Rayan Aït-Nouri can leave in January if he wants, but the player has not asked to go. Aït-Nouri came off the bench to score in City's 5-0 win over Bradford City on Tuesday. The 25-year-old has not played in the Premier League this season and was left out of the squad for the 3-3 draw with Chelsea. He was offered to Manchester United at the end of the summer window. Maresca said his players who do not play much 'are probably not 100% happy and are thinking about leaving in January', but that nobody has told him they want to go. 'With Josko [Gvardiol] and Nico O'Reilly we have so many good players in that position,' Maresca said. Aït-Nouri joined City in June 2025 for about £31.8 million ($40.6 million) from Wolves. He made 28 appearances last season but has struggled to win a place since Maresca arrived.",
+      "sourceName": "ESPN Top Headlines",
+      "sourceUrl": "https://www.espn.com/football/story/_/id/50796799/rayan-ait-nouri-man-city-exit",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 11:31:01 EST",
+      "category": "general"
+    },
+    {
+      "id": 11,
+      "originalTitle": "Onuoha slams 'stupid' Evra accusation QPR threw game",
+      "simpleTitle": "QPR player Nedum Onuoha calls Patrice Evra's 2012 title claims 'stupid'",
+      "simpleText": "Former Manchester City and Queens Park Rangers defender Nedum Onuoha has answered Patrice Evra's claim that QPR deliberately threw the game that gave Manchester City the 2012 Premier League title. That famous last-day race ended with Sergio Aguero scoring late in a 3-2 win over QPR, so City topped the table on goal difference while Manchester United slipped to second. On the Piers Morgan show, Evra said he was 100% sure QPR players were not playing hard, because they knew the result would let them stay in the Premier League. Onuoha, who was at that match, called the claim stupid and said QPR were fighting for their survival just like Sunderland, so there was nothing to lose or win. He said the idea that QPR players would throw the game was wrong and that they played it as normal.",
+      "sourceName": "ESPN Top Headlines",
+      "sourceUrl": "https://www.espn.com/football/story/_/id/50796556/man-city-man-united-nedum-onuoha-patrice-evra",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 11:31:01 EST",
+      "category": "general"
+    },
+    {
+      "id": 12,
+      "originalTitle": "Timber signs new, five-year Arsenal deal",
+      "simpleTitle": "Jurriën Timber signs new five-year Arsenal contract",
+      "simpleText": "Arsenal defender Jurriën Timber has signed a new five-year deal with the Premier League champions, keeping him at the club until the summer of 2031. The 25-year-old full-back follows Declan Rice, who signed a long-term contract last week. Timber joined Arsenal from Ajax in 2023 and has made 111 appearances for Mikel Arteta's side. Arsenal have now secured the futures of their key players, after fresh contracts for Bukayo Saka, William Saliba and Gabriel too. Arsenal lead Manchester City by six points in the race to keep the Premier League title, and host Manchester United at the Emirates on Sunday. Timber said signing was like the first time: 'It still feels like I signed for my dream club... The staff, everything is on the highest level, that's exactly what I want.'",
+      "sourceName": "ESPN Top Headlines",
+      "sourceUrl": "https://www.espn.com/football/story/_/id/50797212/jurrien-timber-arsenal-new-contract-arteta",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 11:31:01 EST",
+      "category": "general"
+    },
+    {
+      "id": 13,
+      "originalTitle": "Paz's future depends on Real Madrid - Como president",
+      "simpleTitle": "Nico Paz's next move depends on Real Madrid, says Como president",
+      "simpleText": "Como president Mirwan Suwarso has said the future of playmaker Nico Paz will depend on Real Madrid. Madrid hold a right to buy the Argentine back in the summer of 2027. Paz, 22, has been named among several clubs after a great season: seven goals and 10 assists in 21 games for Como. 'We all know the same thing,' Suwarso said. 'Real Madrid have the right to buy him back. What happens will depend on whether they want to bring him back and on what Nico decides.' Paz has been a star since joining Como in 2024. He helped the club win a Champions League spot for the first time and was named the best midfielder in Italy's Serie A. He was also a 2026 World Cup finalist with Argentina and wore the number 10 shirt that used to belong to Lionel Messi. Paz scored two goals for Como in their 4-1 Champions League win over Manchester United.",
+      "sourceName": "ESPN Top Headlines",
+      "sourceUrl": "https://www.espn.com/football/story/_/id/50797663/nico-paz-como-real-madrid-argentina-transfer-news",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 11:31:00 EST",
+      "category": "general"
+    },
+    {
+      "id": 14,
+      "originalTitle": "Messi sends 'big hug' after winning MVP award",
+      "simpleTitle": "Messi wins third straight MLS MVP award",
+      "simpleText": "Inter Miami's Lionel Messi has won the MLS MVP award for 2026, becoming the first player ever to win it three years in a row. He got 79.11% of all the votes from media, players and clubs. In a video message, Messi said: 'I would have liked to win MLS Cup like last year. It's my third [trophy], the third in a row and it's a really nice honor... Big hug and thank you.' He had 26 goals and 17 assists in 31 regular-season games, the third-most goal contributions in a single season in MLS history. That also won him the 2026 Golden Boot (top scorer) for the second year in a row. Messi scored or assisted in 74% of his games this season, and he is the first player in MLS history to reach 40 goal contributions in back-to-back seasons. Even with the awards, Inter Miami lost to Columbus Crew in the first round of the playoffs. Messi said his goal has always been to make history as a team.",
+      "sourceName": "ESPN Top Headlines",
+      "sourceUrl": "https://www.espn.com/football/story/_/id/50783420/inter-miami-lionel-messi-mls-mvp",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 11:30:36 EST",
+      "category": "general"
+    },
+    {
+      "id": 15,
+      "originalTitle": "Players 'OK' as Barcelona bus vandalized",
+      "simpleTitle": "Fans smash the windows of Barcelona's bus before the Copa del Rey win",
+      "simpleText": "Fans of Real Zaragoza smashed the windows of Barcelona's team bus as the team arrived for their Copa del Rey game. Barcelona beat the side 3-0 at the Ibercaja Estadio on Tuesday. Stones, bottles and cans were thrown at the bus as it drove to the stadium. The players all got into the stadium safe. Both clubs and Spain's football governing body (RFEF) said the attack was wrong. Real Zaragoza said: 'The club rejects any violent behaviour that undermines respect... We apologise to Barcelona.' Barcelona also condemned the vandalism and said, 'Violence has no place in football or in society.' Midfielder Marc Bernal said the fans started throwing stones when the team arrived. The players were thankful nobody was hurt. It was the first meeting between the two clubs in 13 years.",
+      "sourceName": "ESPN Top Headlines",
+      "sourceUrl": "https://www.espn.com/football/story/_/id/50792711/players-ok-barcelona-bus-vandalized-copa-del-rey",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 11:30:36 EST",
+      "category": "general"
+    },
+    {
+      "id": 16,
+      "originalTitle": "Springboks' Etzebeth takes 'extended sabbatical' from all rugby",
+      "simpleTitle": "Eben Etzebeth steps away from all rugby for a rest before the World Cup",
+      "simpleText": "Eben Etzebeth, the South Africa lock who has played more Springboks games than anyone else, is taking a long rest from all rugby. He is 35 and will not play or train with his club, the Sharks, whose contract with him ends in June. He last played in South Africa's Nations Championship final defeat to France at the end of November — that was his 149th cap for the Springboks. The Sharks say the break is to look after his 'personal wellbeing, recovery and long-term player welfare' after recent injuries. 'I'm grateful to The Sharks for the understanding and support they've shown,' Etzebeth said. 'This time will allow me to focus on my wellbeing, recovery and to prepare for the challenges ahead.' The rest comes just before next year's Rugby World Cup, which he will aim to be ready for.",
+      "sourceName": "ESPN Top Headlines",
+      "sourceUrl": "https://www.espn.com/espn/story/_/id/50797439/south-africa-star-eben-etzebeth-take-extended-sabbatical-all-rugby",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 11:30:36 EST",
+      "category": "general"
+    },
+    {
+      "id": 17,
+      "originalTitle": "Enrique sends warning to PSG about Sundowns",
+      "simpleTitle": "Luis Enrique warns PSG not to take Mamelodi Sundowns lightly",
+      "simpleText": "PSG coach Luis Enrique says he is surprised his team will play Mamelodi Sundowns in the Intercontinental Cup final on Wednesday, and he warns his players not to take them lightly. The South African side shocked Brazilian giants Palmeiras in the semi-final: goalkeeper Ronwen Williams made seven saves in the 120 minutes and two more in the penalty shootout, and Sundowns won 5-4 on penalties. 'That's the best lesson I can give my players: there are no favorites in football,' Enrique said. 'PSG has the ability to handle this type of match.' It will be the first time PSG has faced an African side in a competitive game. Sundowns won their second African Champions League title in May, after a first in 2016. PSG are the defending holders of this trophy, which they won last year on penalties against Flamengo. The final is in Doha.",
+      "sourceName": "ESPN Top Headlines",
+      "sourceUrl": "https://www.espn.com/football/story/_/id/50791035/intercontinental-cup-final-2026-psg-mamelodi-sundowns",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 09:11:56 EST",
+      "category": "general"
+    },
+    {
+      "id": 18,
+      "originalTitle": "PSG vs. Mamelodi Sundowns - PK King v Africa's PotY in FIFA Intercontinental Cup final!",
+      "simpleTitle": "PSG vs. Mamelodi Sundowns: everything to know about the Intercontinental Cup final",
+      "simpleText": "Mamelodi Sundowns are one game away from winning the FIFA Intercontinental Cup, but the final is a huge test: they play back-to-back European champions Paris Saint-Germain on Wednesday in Al Rayyan, just outside Doha. Sundowns beat Palmeiras 5-4 on penalties in the semi-final after a 0-0 draw went to extra time. Goalkeeper Ronwen Williams was the hero, making seven saves in open play and two more from the spot. Coach Miguel Cardoso's team has not been consistent in South Africa this season, but they deliver when it matters most. Sundowns are famous for their style of passing football. On the other side, Luis Enrique won PSG their first UEFA Champions League title in 2024-25 with a 5-0 win over Inter, and a second in 2025-26 on penalties against Arsenal. Key details: the final is at 6 p.m. South African time on Wednesday, December 16 (7 p.m. in Qatar, 4 p.m. GMT), at the Ahmed bin Ali stadium.",
+      "sourceName": "ESPN Top Headlines",
+      "sourceUrl": "https://www.espn.com/espn/story/_/id/50787280/paris-saint-germain-vs-mamelodi-sundowns-kick-how-watch-fifa-intercontinental-cup-final",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 09:11:56 EST",
+      "category": "general"
+    },
+    {
+      "id": 19,
+      "originalTitle": "Who is South Africa's greatest fast bowler: Allan Donald, Dale Steyn or Kagiso Rabada?",
+      "simpleTitle": "Which is South Africa's greatest fast bowler: Donald, Steyn or Rabada?",
+      "simpleText": "Legendary South African cricketer Daryll Cullinan asks: who is the greatest fast bowler South Africa has ever produced — Allan Donald, Dale Steyn, or Kagiso Rabada? All three had high pace, accuracy, and natural athleticism. Cullinan says Rabada is the most naturally gifted. He played against Steyn as early as 2003, when Steyn was fast but had not yet learned the craft; by the time Cullinan captained him a year later, he saw how fast a young bowler could improve if he listened. Steyn needed rhythm: once he had enough bowling to settle, his control, movement and pace became a frightening combination, and he quickly became a master of the ball swinging late in its flight. Rabada, by contrast, seemed to arrive already knowing how to bowl. He may become South Africa's most successful Test bowler ever, but that will depend on how long he plays and on the number of Test games the Springboks schedule gives him.",
+      "sourceName": "ESPN Top Headlines",
+      "sourceUrl": "https://www.espn.com/cricket/story/_/id/50767522/daryll-cullinan-whether-kagiso-rabada-surpass-allan-donald-dale-steyn",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 08:04:41 EST",
+      "category": "general"
+    },
+    {
+      "id": 20,
+      "originalTitle": "England in South Africa: A 25-year unbeaten run in Tests",
+      "simpleTitle": "England's 25-year unbeaten record in South African Test cricket",
+      "simpleText": "England have a very strong record in South African Test cricket: they have won three of their last four tours there and drawn one, so they have not lost a series there in about 25 years. Now, led by Joe Root, they look to keep that run going against the No. 1-ranked Proteas. The last series England lost was the 1999-2000 tour, when South Africa won 2-1. That tour ended in disgrace: captain Hansie Cronje was later found to have taken payment from a bookmaker for arranging a result in the final test. Before that, England had lost badly at the Wanderers, being bowled out for 122 by Allan Donald on the debut of Michael Vaughan, who fought for two hours to make 33. England drew at Port Elizabeth and Durban but lost by an innings (that means all 10 of their players were out while South Africa still had to bat) at Cape Town. Five years later in 2004-05, with Michael Vaughan as captain, England won the series 2-1, starting the long unbeaten run that now stretches back to 2000.",
+      "sourceName": "ESPN Top Headlines",
+      "sourceUrl": "https://www.espn.com/cricket/story/_/id/50787615/england-south-africa-25-year-unbeaten-run-tests",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 08:04:40 EST",
+      "category": "general"
+    }
+  ]
+}
