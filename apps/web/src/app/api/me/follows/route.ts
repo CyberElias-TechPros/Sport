@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { dbQuery, isDatabaseConfigured } from '@/lib/server/db';
 import { getCurrentUser } from '@/lib/server/auth';
+import { assertSameOrigin } from '@/lib/server/request-security';
 
 export async function GET() {
   const user = await getCurrentUser();
@@ -14,6 +15,8 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const originError = assertSameOrigin(request);
+  if (originError) return originError;
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
   const body = (await request.json().catch(() => ({}))) as { entityType?: string; entityId?: string };
@@ -26,6 +29,8 @@ export async function POST(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
+  const originError = assertSameOrigin(request);
+  if (originError) return originError;
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
   const body = (await request.json().catch(() => ({}))) as { entityType?: string; entityId?: string };

@@ -297,12 +297,15 @@ Sporteefied is growing. As we add more sources, sports, and editorial coverage, 
               <button type="button" className="event-sport-filter" disabled={running !== null} onClick={() => void run('espn-sports')}>
                 {running === 'espn-sports' ? 'Running…' : 'Run ESPN scores/fixtures'}
               </button>
+              <button type="button" className="event-sport-filter" disabled={running !== null} onClick={() => void run('match-reports')}>
+                {running === 'match-reports' ? 'Running…' : 'Generate match reports (factual)'}
+              </button>
               <button type="button" className="event-sport-filter" disabled={running !== null} onClick={() => void run('mock-sports')}>
                 {running === 'mock-sports' ? 'Running…' : 'Run mock sports (demo)'}
               </button>
             </div>
             <p style={{ marginTop: 10, fontSize: 13, color: 'var(--muted)', lineHeight: 1.6 }}>
-              Sources (all keyless/public, attribution kept, no full-article copying): 95 RSS/Google News feeds, 18 ESPN news JSON endpoints, 15 curated Reddit sport communities (link posts only), 28 ESPN scoreboard leagues. External items are stored as headline/summary/link-out only.
+              Sources (all keyless/public, attribution kept, no full-article copying): 95 RSS/Google News feeds, 18 ESPN news JSON endpoints, 15 curated Reddit sport communities (link posts only), 28 ESPN scoreboard leagues. External items are stored as headline/summary/link-out only. Match reports are generated as Sporteefied-owned factual summaries from synced event data (no fabricated play-by-play).
             </p>
 
             {error && <p style={{ marginTop: 12, color: '#ffb4b4' }}>Error: {error}</p>}

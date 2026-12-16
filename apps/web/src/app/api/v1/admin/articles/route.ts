@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { assertSameOrigin } from '@/lib/server/request-security';
 import { dbQuery, isDatabaseConfigured } from '@/lib/server/db';
 import { isCurrentUserAdmin } from '@/lib/server/ingestion';
 
@@ -18,6 +19,8 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const originError = assertSameOrigin(request);
+  if (originError) return originError;
   const admin = await isCurrentUserAdmin();
   if (!admin) return NextResponse.json({ error: { code: 'FORBIDDEN', message: 'Admin access required.' } }, { status: 403 });
   if (!isDatabaseConfigured()) return NextResponse.json({ error: { code: 'DB_NOT_CONFIGURED', message: 'Database not configured.' } }, { status: 503 });

@@ -2,6 +2,7 @@ import { unstable_noStore as noStore } from "next/cache";
 import Link from "next/link";
 import { dbQuery, isDatabaseConfigured } from "@/lib/server/db";
 import { bootstrapSporteefiedDatabase } from "@/lib/server/bootstrap-db";
+import { ForYouFeed } from "./for-you-feed";
 
 export const dynamic = "force-dynamic";
 
@@ -286,6 +287,8 @@ export default async function Home() {
           </div>
         </section>
       )}
+
+      <ForYouFeed />
 
       {/* Sporteefied Originals */}
       {editorialStories.length > 0 && (

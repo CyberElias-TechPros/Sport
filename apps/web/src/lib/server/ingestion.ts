@@ -328,6 +328,119 @@ export async function runRedditNewsIngestion() {
   return out;
 }
 
+function formatMatchDate(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }) + ' UTC';
+}
+
+export async function runMatchReportGeneration() {
+  if (!isDatabaseConfigured()) throw new Error('Database not configured');
+  await ensureBootstrap();
+
+  const events = await dbQuery<{
+    id: string;
+    start_time_utc: string;
+    venue: string | null;
+    status: string;
+    round: string | null;
+    sport_name: string;
+    competition_name: string | null;
+    home_name: string | null;
+    away_name: string | null;
+    home_score: string | null;
+    away_score: string | null;
+    source_name: string | null;
+  }>(
+    `select e.id, e.start_time_utc, e.venue, e.status, e.round,
+            s.name as sport_name, c.name as competition_name,
+            max(case when ep.side='home' then ep.name end) as home_name,
+            max(case when ep.side='away' then ep.name end) as away_name,
+            max(case when ep.side='home' then ep.score end) as home_score,
+            max(case when ep.side='away' then ep.score end) as away_score,
+            e.sport_specific_data->>'source' as source_name
+     from public.events e
+     join public.sports s on s.id = e.sport_id
+     left join public.competitions c on c.id = e.competition_id
+     left join public.event_participants ep on ep.event_id = e.id
+     where e.status in ('completed', 'live')
+     group by e.id, e.start_time_utc, e.venue, e.status, e.round, s.name, c.name, e.sport_specific_data
+     order by e.start_time_utc desc
+     limit 60`,
+  );
+
+  let created = 0;
+  let skipped = 0;
+
+  for (const ev of events) {
+    const home = ev.home_name || 'Home team';
+    const away = ev.away_name || 'Away team';
+    const hasScore = ev.home_score != null && ev.away_score != null;
+    const slug = `match-report-${ev.id}`.toLowerCase();
+
+    const existing = await dbQuery<{ id: string }>(
+      `select id from public.articles where slug = $1 limit 1`,
+      [slug],
+    );
+    if (existing[0]) { skipped++; continue; }
+
+    const comp = ev.competition_name ? ` (${ev.competition_name})` : '';
+    const scoreLine = hasScore ? `${home} ${ev.home_score}–${ev.away_score} ${away}` : `${home} vs ${away}`;
+    const title = ev.status === 'live'
+      ? `Live: ${scoreLine}${comp}`
+      : `${scoreLine}${comp} — Match Report`;
+
+    const summary = ev.status === 'live'
+      ? `Live update: ${scoreLine}${comp}. ${ev.venue ? `Venue: ${ev.venue}. ` : ''}Follow the latest verified score on Sporteefied.`
+      : `${scoreLine}${comp}. ${ev.venue ? `Played at ${ev.venue}. ` : ''}Factual match summary from Sporteefied.`;
+
+    const paragraphs: string[] = [];
+    paragraphs.push(
+      ev.status === 'live'
+        ? `${home} and ${away} are in action${ev.competition_name ? ` in ${ev.competition_name}` : ''}${ev.round ? ` (${ev.round})` : ''}. The match is currently live${hasScore ? `, with the score at ${home} ${ev.home_score}–${ev.away_score} ${away}` : ''}.`
+        : `${home} faced ${away}${ev.competition_name ? ` in ${ev.competition_name}` : ''}${ev.round ? ` (${ev.round})` : ''}${ev.venue ? ` at ${ev.venue}` : ''}.`,
+    );
+    if (ev.status !== 'live') {
+      if (hasScore) {
+        const hs = Number(ev.home_score);
+        const as = Number(ev.away_score);
+        let outcome = 'The match ended level.';
+        if (Number.isFinite(hs) && Number.isFinite(as)) {
+          if (hs > as) outcome = `${home} won the match ${ev.home_score}–${ev.away_score}.`;
+          else if (as > hs) outcome = `${away} won the match ${ev.away_score}–${ev.home_score}.`;
+          else outcome = `The match finished in a ${ev.home_score}–${ev.away_score} draw.`;
+        }
+        paragraphs.push(outcome);
+      } else {
+        paragraphs.push('The final score was not available in the synced provider data at the time of this report.');
+      }
+    }
+    paragraphs.push(`Kickoff: ${formatMatchDate(ev.start_time_utc)}.`);
+    paragraphs.push(`This is a factual Sporteefied match report based on verified score and schedule data${ev.source_name ? ` (source: ${ev.source_name})` : ''}. It does not include fabricated play-by-play. For live updates and full coverage, visit the Sporteefied match center.`);
+
+    const body = paragraphs.join('\n\n');
+    const publishedAt = ev.status === 'live' ? new Date().toISOString() : ev.start_time_utc;
+
+    await dbQuery(
+      `insert into public.articles
+        (type, title, slug, summary, body, status, author_name, source_name, published_at)
+       values ('editorial', $1, $2, $3, $4, 'published', 'Sporteefied Desk', 'Sporteefied Match Reports', $5::timestamptz)
+       on conflict (slug) do update set
+         title = excluded.title,
+         summary = excluded.summary,
+         body = excluded.body,
+         status = 'published',
+         updated_at = now()`,
+      [title, slug, summary, body, publishedAt],
+    );
+    created++;
+  }
+
+  const out = { created, skipped, checked: events.length, note: 'Factual Sporteefied match reports generated from synced event data (no fabricated play-by-play).' };
+  await logIngestion('match-reports', out as unknown as Record<string, unknown>);
+  return out;
+}
+
 export async function runAllFreeIngestion() {
   if (!isDatabaseConfigured()) throw new Error('Database not configured');
   await ensureBootstrap();
@@ -337,11 +450,16 @@ export async function runAllFreeIngestion() {
     runRedditNewsIngestion(),
     runEspnSportsIngestion(),
   ]);
+  // Generate factual on-site match reports after sports data sync.
+  let matchReports: unknown = null;
+  try { matchReports = await runMatchReportGeneration(); } catch (e) { matchReports = { error: e instanceof Error ? e.message : 'failed' }; }
+
   const result = {
     rssNews: rss.status === 'fulfilled' ? rss.value : { error: rss.reason instanceof Error ? rss.reason.message : 'failed' },
     espnNews: espnNews.status === 'fulfilled' ? espnNews.value : { error: espnNews.reason instanceof Error ? espnNews.reason.message : 'failed' },
     redditNews: reddit.status === 'fulfilled' ? reddit.value : { error: reddit.reason instanceof Error ? reddit.reason.message : 'failed' },
     espnSports: espnSports.status === 'fulfilled' ? espnSports.value : { error: espnSports.reason instanceof Error ? espnSports.reason.message : 'failed' },
+    matchReports,
   };
   await logIngestion('all-free', result as unknown as Record<string, unknown>);
   return result;
