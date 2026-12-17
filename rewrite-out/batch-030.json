@@ -1,0 +1,234 @@
+{
+  "batch": 30,
+  "rewrittenAt": "2026-12-17T20:45:00+01:00",
+  "rules": "Simple English rewrite for the Sporteefied news app. Facts kept accurate; jargon explained; single quotes used inside prose; source + link kept for attribution. Items whose body could not be retrieved are marked 'unavailable'. Sensitive content is paraphrased, not reproduced verbatim.",
+  "items": [
+    {
+      "id": 581,
+      "originalTitle": "Mo Diawara adds to growing list of Knicks injuries with calf strain",
+      "simpleTitle": "A basketball player is out of a game with a torn calf muscle",
+      "simpleText": "A 21-year-old player on one basketball team was found to have a calf strain (an injury to the muscle at the back of the lower leg) and will miss his team's next game. He got hurt in the first half of a win the night before and did not come back on. Another player is expected to take his place in the lineup, but the team has not been strong in that position, so the injury is a worry. The injured player had also been playing at a lower level than before the hurt, averaging just over three points per game. He is in the first year of a four-year contract, but only two of those years are guaranteed.",
+      "sourceName": "Yahoo NBA",
+      "sourceUrl": "https://sports.yahoo.com/nba/articles/mo-diawara-adds-growing-list-023041291.html",
+      "imageUrl": "https://media.zenfs.com/en/ny_post_sports_articles_389/010f5882e2011fd0854417d80de79981.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 02:30:41 +0000",
+      "category": "basketball"
+    },
+    {
+      "id": 584,
+      "originalTitle": "Bo Nickal thinks beating Joe Pyfer would lead to Khamzat Chimaev or UFC title shot",
+      "simpleTitle": "A fighter believes his next win will set up a big fight",
+      "simpleText": "A mixed martial arts fighter has said that beating his next opponent would open the door to a major fight. The fighter, who competes at the middleweight (a weight class) level, has won his last few fights by knockout. He is about to face another fighter on a big event card in Cleveland. After that win, he thinks it would be time for a fight with a famous former champion, or possibly a title shot (a chance to win the belt). He said the big fight has been getting closer and closer, and that it is only a matter of which organization it happens in first.",
+      "sourceName": "Yahoo MMA",
+      "sourceUrl": "https://sports.yahoo.com/mma/articles/bo-nickal-thinks-beating-joe-022020232.html",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 02:20:20 +0000",
+      "category": "mma"
+    },
+    {
+      "id": 586,
+      "originalTitle": "A look at the Pokemon craze that's taking over the NFL",
+      "simpleTitle": "American football players are into collecting trading cards",
+      "simpleText": "A growing number of players in the professional American football league have taken up collecting Pokemon cards, the famous collectible cards featuring cartoon creatures. Some treat it as a fun hobby, while others have turned it into a way to make money. One player said he only keeps the cards he has opened himself and does not buy from shops, because the joy is in opening the packs and finding something special. The article also asks each player which creature they would pick as a teammate: one chose a very fast one, another a big water dragon, and another a strong, muscular one.",
+      "sourceName": "ESPN NFL",
+      "sourceUrl": "https://www.espn.com/nfl/story/_/id/50781944/nfl-pokemon-trading-cards-collections-charizard-pikachu",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 21:17:28 EST",
+      "category": "american-football"
+    },
+    {
+      "id": 587,
+      "originalTitle": "A.J. Brown's regular season over as Pats use last IR-return move on Henderson",
+      "simpleTitle": "A star football player's season is likely over because of an injury",
+      "simpleText": "A well-known player on one American football team will have to wait until the playoff games to come back, if his team even reaches them. He suffered a pulled hamstring (a muscle in the back of the leg) earlier in the season and was placed on the injured list. Because the team has now used up its limited number of moves that let a player return from that list early, his comeback cannot be rushed. He has only played a few games this season because of injuries. The team had signed him away from a rival club earlier in the year in a big trade.",
+      "sourceName": "ESPN NFL",
+      "sourceUrl": "https://www.espn.com/nfl/story/_/id/50791927/patriots-designate-henderson-return-brown-playoffs",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 21:17:28 EST",
+      "category": "american-football"
+    },
+    {
+      "id": 588,
+      "originalTitle": "Deion shreds Shedeur critics' predraft racial stereotypes after watching son win",
+      "simpleTitle": "A famous football coach defended his son against racist criticism",
+      "simpleText": "The father of a young American football player said he was moved to tears watching his son play well for his new team. On a podcast, he said he was hurt by the racist claims some critics had made about his son before the draft - that the young player did not know how to read the defense or run the offense. He asked people not to lie about his son. The player, who was picked later than many expected in the draft, went on to start his team's final seven games this season and has since earned praise. His father was in the stands for one of his best recent performances.",
+      "sourceName": "ESPN NFL",
+      "sourceUrl": "https://www.espn.com/nfl/story/_/id/50790930/deion-sanders-brought-tears-watching-shedeur-sanders-win",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 21:17:28 EST",
+      "category": "american-football"
+    },
+    {
+      "id": 589,
+      "originalTitle": "Eagles place pass rushers Greenard, Hunt on IR, ending their seasons",
+      "simpleTitle": "Two football players will miss the rest of the season",
+      "simpleText": "One American football team put two of its defenders - players whose job is to rush at the quarterback - on the injured list, ending their year. One of them is scheduled to have surgery on an ankle injury that he had been playing through for the whole season. His agent said the player had been fighting through the hurt to help the team, and that surgery was always going to be needed for a full recovery before next season. The team had signed him to a four-year, $100 million contract a couple of years ago after trading for him.",
+      "sourceName": "ESPN NFL",
+      "sourceUrl": "https://www.espn.com/nfl/story/_/id/50792551/eagles-put-jonathan-greenard-season-ending-ir",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 21:17:28 EST",
+      "category": "american-football"
+    },
+    {
+      "id": 590,
+      "originalTitle": "Illinois governor signs legislation aimed to keep Bears in state",
+      "simpleTitle": "A state law was signed to keep a football team from moving away",
+      "simpleText": "The head of one US state signed a bill aimed at keeping a popular American football team from moving to a neighboring state. The law would let towns create groups that can build a public stadium, which would help keep the team in the area. The team has wanted a new stadium for several years, having bought a large piece of land a few years ago. The governor said: 'From the beginning, I've been guided by two principles: the state's taxpayers should not pay for a privately-owned stadium, and the team belongs in the state. This law honors both.'"
+      ,
+      "sourceName": "ESPN NFL",
+      "sourceUrl": "https://www.espn.com/nfl/story/_/id/50790548/illinois-governor-signs-act-aimed-keep-bears-illinois",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 21:17:28 EST",
+      "category": "american-football"
+    },
+    {
+      "id": 591,
+      "originalTitle": "McCarthy defends Metcalf's 'passion' after WR's sideline spat with Rudolph",
+      "simpleTitle": "A coach backed up his player after a heated sideline exchange",
+      "simpleText": "After a football team lost a close game, its coach defended one of its players for a tense exchange with the team's quarterback (the player who throws the ball) on the sidelines. The player had confronted the quarterback after he threw the ball into the wrong hands near the end of the game. The coach said the player was just competing hard and that both men had made their choices, and that he did not see the moment as a bad thing. The quarterback said the same thing, calling the player a fierce competitor. The coach also confirmed that the same starting quarterback, not the backup, would play in the next game.",
+      "sourceName": "ESPN NFL",
+      "sourceUrl": "https://www.espn.com/nfl/story/_/id/50792891/steelers-mike-mccarthy-backs-dk-metcalf-spat-mason-rudolph",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 21:17:28 EST",
+      "category": "american-football"
+    },
+    {
+      "id": 592,
+      "originalTitle": "Saints QB Shough says shoulder responding well, still mum on return",
+      "simpleTitle": "A football quarterback is recovering from a shoulder injury",
+      "simpleText": "A player who throws the ball for one team said his injured shoulder is responding well to treatment, but it is too early to say whether he will need surgery. He hurt the joint in his throwing shoulder a few weeks ago. He is now throwing the ball at half speed while he builds up his strength. He said he is taking it week by week and wants to be smart about coming back, and that so far the signs are positive.",
+      "sourceName": "ESPN NFL",
+      "sourceUrl": "https://www.espn.com/nfl/story/_/id/50793791/saints-shough-says-shoulder-responding-well-mum-return",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 21:17:28 EST",
+      "category": "american-football"
+    },
+    {
+      "id": 593,
+      "originalTitle": "Texans claim former Patriots DL Barmore off waivers",
+      "simpleTitle": "A football player moved to a new team",
+      "simpleText": "A defensive player (someone whose job is to tackle the ball carriers and reach the quarterback) was let go by one team and quickly picked up by another. He signed a big contract a couple of years ago, with millions of dollars spread over several seasons. His main job on the field is to rush the quarterback from the inside. He had been released because other players were getting more playing time. Many people thought no team would take him because of the size of his contract, but one club moved in quickly to strengthen its defense now and possibly for the future.",
+      "sourceName": "ESPN NFL",
+      "sourceUrl": "https://www.espn.com/nfl/story/_/id/50792168/texans-claim-former-patriots-dl-christian-barmore-waivers",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 21:17:28 EST",
+      "category": "american-football"
+    },
+    {
+      "id": 594,
+      "originalTitle": "Two Chilean men plead guilty to burglary of Burrow, Morant homes",
+      "simpleTitle": "Two men admitted to breaking into famous athletes' homes",
+      "simpleText": "Two men pleaded guilty in a federal court to the break-ins of the houses of two well-known athletes - one a professional football player and one a professional basketball player. The crimes, which happened two years ago, can carry up to ten years in prison. The men were part of a larger group that used spare mobile phones and broke into the athletes' homes when they knew the players would be away, looking to steal valuable jewelry and designer items. A third man had earlier been sentenced to two years in prison for his part in the scheme.",
+      "sourceName": "ESPN NFL",
+      "sourceUrl": "https://www.espn.com/nfl/story/_/id/50791619/two-chilean-men-plead-guilty-burglary-burrow-morant-homes",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 21:17:28 EST",
+      "category": "american-football"
+    },
+    {
+      "id": 595,
+      "originalTitle": "US House passes college sports bill capping international athletes at 20%",
+      "simpleTitle": "A law to change university sports passed one part of Congress",
+      "simpleText": "Lawmakers in the US voted to pass a bill that sets new national rules for organized sports played at university level. It limits how many foreign players can be on a team to 20 percent, puts a cap on the buyout money coaches can get when they are fired, and restricts how much schools can pay athletes through brand deals. It also limits how easily players can move between schools. Some members of one party joined the majority to pass it. Now the other chamber of Congress must approve the changes quickly before the holiday break, or the bill will die when a new group of lawmakers takes over.",
+      "sourceName": "Guardian US Sport",
+      "sourceUrl": "https://www.theguardian.com/sport/2026/dec/15/us-house-passes-sweeping-overhaul-college-sports",
+      "imageUrl": "https://i.guim.co.uk/img/media/bb975e98c4e8b422e550ffa564be9d6d4156fd89/2_0_4583_3667/master/4583.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=baa72794979521f44be8e622f96452b4",
+      "publishedAt": "Wed, 16 Dec 2026 02:16:08 GMT",
+      "category": "general"
+    },
+    {
+      "id": 598,
+      "originalTitle": "Cavs still believe 'the sky is the limit' for Evan Mobley",
+      "simpleTitle": "A team still believes in its young star",
+      "simpleText": "A basketball player came into the league expected to become one of its biggest stars very quickly, after arriving with a lot of hype. So far he has had great moments - including a top honor for his defense - but some fans have wanted to see even more. His team, however, still believes there is no ceiling on how good he can become. In other words, the club thinks he is developing on the right path and can still become one of the league's very best.",
+      "sourceName": "Yahoo NBA",
+      "sourceUrl": "https://sports.yahoo.com/nba/articles/cavs-still-believe-sky-limit-021522908.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/b894c04dbf93b248f2a44d5209d77908.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 02:15:22 +0000",
+      "category": "basketball"
+    },
+    {
+      "id": 600,
+      "originalTitle": "'It Doesn't Really Motivate Me To Play Games Just To Play Games Anymore': Penguins' Karlsson Gets Honest On Popular Hockey Podcast",
+      "simpleTitle": "A veteran hockey player spoke honestly about his future",
+      "simpleText": "A well-known defender on one ice hockey team appeared on a popular podcast and was open about where things stand. His team has started the season poorly, sitting near the bottom of its conference. He said he is still enjoying his time with the club, but was honest that just playing for the sake of playing no longer drives him. In other words, his season may be close to an end, and he is thinking about what comes next.",
+      "sourceName": "Yahoo NHL",
+      "sourceUrl": "https://sports.yahoo.com/nhl/articles/doesnt-really-motivate-play-games-020926723.html",
+      "imageUrl": "https://media.zenfs.com/en/the_hockey_news_pittsburgh_penguins_articles_513/8623eac9b022f95a0daf1f704c2c7069.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 02:09:26 +0000",
+      "category": "ice-hockey"
+    },
+    {
+      "id": 582,
+      "originalTitle": "Blair Murray injury: doubt before 2 Scarlets away games",
+      "simpleTitle": "A rugby player is in doubt for two away games",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Rugby",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5la1ptRmlUVFk5cEhXTk9FTW91UWd5aWNYWjV0ajZSNlBNYVltUUtGMzlocFBVbld5V3VRODFzal80SjJXeE5hdjUwTG1rZk8zcndETm56QktsMzcwYVNZekhZS2RZNnJhZFdWcktB?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 02:30:00 GMT",
+      "category": "rugby"
+    },
+    {
+      "id": 583,
+      "originalTitle": "MLB Gameday: Nationals at Phillies, Probable Pitchers, Lineups, and more",
+      "simpleTitle": "Baseball: pre-game preview of two teams",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - MLB",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5ZRHl3TDFvLUpLSHlWdWgyQjBDLVNndXNodW9MN0todG5CZUNnNXFyNUpsdlFiRWpEcTRpbFF4ci1xNDRrTUstYzFGTXdLSVVZNzNWYnNlUkdsb2pZVEE?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 02:25:41 GMT",
+      "category": "baseball"
+    },
+    {
+      "id": 585,
+      "originalTitle": "How to watch IPL 2027 mini-auction show: Start time, TV channel, live streaming and broadcast details",
+      "simpleTitle": "How to watch a cricket player auction show",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Cricket",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQZFBWNmR1SGtnN3E1R1VHV2NKMWJzeEt1UTRGaG5xVjM0VURWYkZqelRSdU5BM3hmZzFqTjNCNGg0ZW55dDEzOFhYZF9MR0xfNk1idWpaOHNyT2E3a3hfRmNTSlBuN2c3a2VVeUZQOFhVNmJMZXZ2Mko2Q3AyOWhJTXFyYklOaEt1MGFZSg?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 02:20:00 GMT",
+      "category": "cricket"
+    },
+    {
+      "id": 596,
+      "originalTitle": "Goncalo Silva Game Log - Soccer",
+      "simpleTitle": "A football (soccer) player's match history",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Champions League",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNOV9oMjRqVld3Uk5UZWFnWWpaMTU4UWpjT3JoUExYNlQyY2V4RHhWZU9uS2ItSFdjNnlqX0VrcFJHdUwySHVHQmt3YXVxdk5nWEN2V2pIbUFLT3NuM2s5cjhyNWx1akNKWl8zUFZETDU3S2JRd3h6UDR6Z2tOaGg0SlhVWDBPZGowM1ktMlV3WDJST3Ri?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 02:15:43 GMT",
+      "category": "football"
+    },
+    {
+      "id": 597,
+      "originalTitle": "Al Fayha - Al Nassr Live - Saudi Arabian Premier League",
+      "simpleTitle": "Live football (soccer) match: scores and highlights",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Premier League",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOd0VVV0VNWW96TGdTVXgzWlpidERrM0h1b3hWUXJ1LXVmZWRjN2hHYXpTMjNVQl9tVG11c2lONjNOQS1JT3VyN2k0QzdzN1dLSHpaN0dTM1dmczdUYm5QOTRrcTY3d3hiNnZWSHpCZkdHazBMWDFuQ01ta0JHTnl6dWgwSWFFWHNLVjdlZzFCVlNGN0g1UzVaX2dUanFVQWJkNmdFRWx1SDFvenB2U3RDSHlLNjk3VkE?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 02:15:22 GMT",
+      "category": "football"
+    },
+    {
+      "id": 599,
+      "originalTitle": "Al Shabab - Neom SC Live - Saudi Arabian Premier League",
+      "simpleTitle": "Live football (soccer) match: scores and highlights",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Premier League",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQeTQ0ek13anlGSWFKSlE5aDNYeGdack5mVFpNXzEyWXdQbEs3elhRSlJ3bjkzVXllckYtNW5SLTRCSlZNZGxIQi1lSUR3TDZrclRBd1hNTGJ3bkY0VFgwTW9VbUVVNjVIbGs5bW41bEVBQW9VTFVjUklnaFN0R05fQ2Zrdzg5d3B4eVBzTktZTUlONHpoQ1MxZUhBWnVhTi1tbmZUdnBDSnpvZEl5b1J0VHFRazQ?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 02:15:20 GMT",
+      "category": "football"
+    }
+  ]
+}
