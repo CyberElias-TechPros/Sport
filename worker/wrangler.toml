@@ -1,0 +1,39 @@
+# Sporteefied news pipeline - Cloudflare Worker
+# Deploy:  npx wrangler deploy
+# Seed D1: npx wrangler d1 export/import or run scripts/seed-d1.mjs (see worker/README.md)
+name = "sporteefied-worker"
+main = "src/consumer.js"
+compatibility_date = "2025-08-01"
+compatibility_flags = ["nodejs_compat"]
+
+# MAIN worker: the queue consumer AND the HTTP API (/api/news, /api/health).
+# The 12h cron that pushes to this queue lives in wrangler-cron.toml (deployed
+# separately) so the heavy fetch never shares this worker's CPU budget.
+[vars]
+MAX_PER_RUN = "8"        # rewrites per queue invocation (keeps under the 30s free CPU cap)
+REWRITE_CONCURRENCY = "8" # parallel rewrites inside one invocation (network, not CPU)
+MAX_RETRIES = "4"
+# Comma-separated Kilo key-less free model failover chain (edit to taste).
+LLM_MODELS = "nvidia/nemotron-3-ultra-550b-a55b:free,nvidia/nemotron-3.5-lightning:free,nvidia/nemotron-3.5-super-vl:free"
+
+# D1 - source of truth for all articles
+[[d1_databases]]
+binding = "DB"
+database_name = "sporteefied-news"
+database_id = "PASTE_AFTER_CREATING"  # npx wrangler d1 create sporteefied-news
+
+# R2 - the published JSON the frontend reads
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "sporteefied-news"
+
+# Consume-only: the cron worker (wrangler-cron.toml) is the sole producer.
+[queues]
+consume = [
+  { queue = "sporteefied-news", max_batch_size = 10, max_batch_timeout_in_seconds = 5 }
+]
+
+# Optional: point the API route at a static frontend bucket if you host one here.
+# [[r2_buckets]]
+# binding = "FRONTEND_BUCKET"
+# bucket_name = "sporteefied-web"

@@ -1,0 +1,25 @@
+# CRON module for the Sporteefied pipeline.
+# Deploy separately from the main worker:  npx wrangler deploy --config wrangler-cron.toml
+# It fetches all feeds, diffs new items, and pushes them to the shared queue that
+# the main worker (wrangler.toml) consumes. Kept separate so its parallel fetch
+# never risks the main worker's 30s free CPU cap.
+name = "sporteefied-cron"
+main = "src/cron.js"
+compatibility_date = "2025-08-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+
+# Same D1 database as the main worker - the "seen" table is shared for dedup.
+[[d1_databases]]
+binding = "DB"
+database_name = "sporteefied-news"
+database_id = "PASTE_AFTER_CREATING"
+
+# Pushes new items to the queue the main worker consumes.
+[queues]
+producer = [{ queue = "sporteefied-news" }]
+
+# 12-hour schedule (00:00 and 12:00 UTC).
+[triggers]
+cron = "0 */12 * * *"
