@@ -1,0 +1,56 @@
+{
+  "batch": 102,
+  "rewrittenAt": "2026-12-17T18:35:00Z",
+  "items": [
+    {
+      "id": 2021,
+      "title": "Sign up for the Breakdown newsletter: our free rugby email",
+      "sourceName": "Guardian Sport",
+      "sourceUrl": "https://www.theguardian.com/sport/2016/aug/18/sign-up-to-the-breakdown",
+      "publishedAt": "Thu, 18 Aug 2016 09:24:57 GMT",
+      "category": "general",
+      "status": "unavailable",
+      "note": "Newsletter sign-up page; no usable news article body."
+    },
+    {
+      "id": 2022,
+      "title": "Sign up for the Spin newsletter: our free cricket email",
+      "sourceName": "Guardian Sport",
+      "sourceUrl": "https://www.theguardian.com/sport/2016/aug/18/sign-up-to-the-spin",
+      "publishedAt": "Thu, 18 Aug 2016 08:58:33 GMT",
+      "category": "general",
+      "status": "unavailable",
+      "note": "Newsletter sign-up page; no usable news article body."
+    },
+    {
+      "id": 2023,
+      "title": "James Anderson on South Africa vs England and Ollie Robinson's 'joke' skills",
+      "sourceName": "Sky Sports Cricket",
+      "sourceUrl": "https://www.skysports.com/podcasts/36578/11933948/sky-sports-cricket-podcast-with-nasser-hussain-and-michael-atherton",
+      "publishedAt": "Sun, 20 Sep 2026 08:00:00 BST",
+      "category": "cricket",
+      "status": "unavailable",
+      "note": "Sky podcast page; no usable news article body."
+    },
+    {
+      "id": 2024,
+      "title": "NFL 2026: UK times and weekly match schedule",
+      "sourceName": "Sky Sports NFL",
+      "sourceUrl": "https://www.skysports.com/nfl/news/12118/13544294/nfl-fixtures-and-schedule-2026-uk-times-for-2026-regular-season-games-and-post-season-playoffs-on-road-to-super-bowl-lxi",
+      "publishedAt": "Tue, 06 Oct 2026 06:50:00 BST",
+      "category": "american-football",
+      "status": "unavailable",
+      "note": "Sky Sports page returned 403 Access Denied; no usable body."
+    },
+    {
+      "id": 2025,
+      "title": "What cricket is live on Sky Sports and when?",
+      "sourceName": "Sky Sports Cricket",
+      "sourceUrl": "https://www.skysports.com/watch/cricket-on-sky",
+      "publishedAt": "Thu, 17 Oct 2024 18:30:00 BST",
+      "category": "cricket",
+      "status": "unavailable",
+      "note": "Sky TV-listings page; no usable news article body."
+    }
+  ]
+}
