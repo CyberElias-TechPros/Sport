@@ -1,0 +1,233 @@
+{
+  "batch": 34,
+  "rewrittenAt": "2026-12-17T21:15:00+01:00",
+  "rules": "Simple English rewrite for the Sporteefied news app. Facts kept accurate; jargon explained; single quotes used inside prose; source + link kept for attribution. Items whose body could not be retrieved are marked 'unavailable'.",
+  "items": [
+    {
+      "id": 661,
+      "originalTitle": "2026 Diamondbacks Reviews: #44 Corbin Burnes",
+      "simpleTitle": "A baseball pitcher had a disappointing season on a team that expected more",
+      "simpleText": "One baseball team signed a famous pitcher to a big contract two years ago, hoping he would help them win. For a while it looked great, but the pitcher got hurt and had surgery, and then had very few good games this season. The article reviewed his year, saying that despite the high hopes, he did not perform well. He only played a few games. The team is now hoping he will bounce back next season. He is earning a large salary while he recovers.",
+      "sourceName": "Yahoo MLB",
+      "sourceUrl": "https://sports.yahoo.com/mlb/articles/2026-diamondbacks-reviews-44-corbin-000000309.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/506dd5881f0ea6bfab508a8df4e1d5a1.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 00:00:00 +0000",
+      "category": "baseball"
+    },
+    {
+      "id": 662,
+      "originalTitle": "UFC 337: Strickland vs. Imavov 2 adds battle of bantamweight veterans",
+      "simpleTitle": "Two experienced martial artists are added to a big fight night",
+      "simpleText": "A big mixed-martial-arts (fights where the fighter can hit, kick and wrestle) event announced two more fights for its main card. Two veteran (very experienced) fighters who fight at a smaller weight limit will meet at the event. Both of them are trying to win after some recent losses. The main fight of the night is a rematch for a world title between two other well-known fighters. The event is held in one American city.",
+      "sourceName": "Yahoo MMA",
+      "sourceUrl": "https://sports.yahoo.com/mma/articles/ufc-337-strickland-vs-imavov-000000825.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/2e3b6875f32226f4473ad265da8d0715.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 00:00:00 +0000",
+      "category": "mma"
+    },
+    {
+      "id": 663,
+      "originalTitle": "UFC bound? Usman Nurmagomedov teases 'good news' following Merab attack",
+      "simpleTitle": "A fighter teased fans that big news was coming",
+      "simpleText": "A very popular fighter who had just finished his contract with one promotion was being expected to move to the biggest promotion in the sport. He posted on his social media account a short message teasing that big news was coming. He made a joke aimed at people who did not like him, saying he never wanted them to like him anyway. Fans are now waiting to hear whether he will really join the new organization. He had been one of the most admired free agents (players not tied to a contract) in the sport.",
+      "sourceName": "Yahoo MMA",
+      "sourceUrl": "https://sports.yahoo.com/mma/articles/ufc-bound-usman-nurmagomedov-teases-000000523.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/ee84ac36f317c20da1eebfed50213eee.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 00:00:00 +0000",
+      "category": "mma"
+    },
+    {
+      "id": 664,
+      "originalTitle": "Betr Promo Code YAHOOBONUS: Up to $200 Back + Free $10 Pick for Tuesday's NBA Action",
+      "simpleTitle": "A betting offer gives new users some free money to try",
+      "simpleText": "A betting (a service where people can put money on the outcome of games) company promoted a code that new users can type in to get some money back if their bets lose, plus a small free bet. The offer was tied to a specific basketball game that night. The article explained step by step how to sign up and use the code. It also listed which states the service is allowed to operate in. This kind of article is advertising, not news about the sports themselves.",
+      "sourceName": "Yahoo NBA",
+      "sourceUrl": "https://sports.yahoo.com/betting/promos/article/betr-promo-code-yahoobonus-up-to-200-back--free-10-pick-for-tuesdays-nba-action-000000940.html",
+      "imageUrl": "https://d29szjachogqwa.cloudfront.net/images/user-uploaded/betr-picks-banner-cta_6640.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 00:00:00 +0000",
+      "category": "basketball"
+    },
+    {
+      "id": 665,
+      "originalTitle": "Elena Rybakina's prize money at the 2026 Australian Open and how it compared to Margaret Court's winnings in 1970",
+      "simpleTitle": "The money a tennis champion earns today, compared with 55 years ago",
+      "simpleText": "A top tennis player won one of the four biggest events in the sport this year, beating the number-one ranked player in the final. She earned more than 2.75 million dollars for winning. The article compared that with what a famous champion from 1970 had won for the same title. In that year the winner received the equivalent of only a few thousand dollars today. This shows how much the prize money in the sport has grown over the decades.",
+      "sourceName": "Yahoo Tennis",
+      "sourceUrl": "https://sports.yahoo.com/tennis/articles/elena-rybakina-prize-money-2026-000000091.html",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 00:00:00 +0000",
+      "category": "tennis"
+    },
+    {
+      "id": 666,
+      "originalTitle": "Why Maja Chwalinska is the deserved WTA Newcomer of the Year for 2026",
+      "simpleTitle": "A young tennis player earned a top award for a first year on tour",
+      "simpleText": "A young female tennis player won a new-player award for the year. She started the season ranked very low in the world (around 146th) and finished it much higher (around 12th), showing a very fast rise. Her biggest moment was reaching the final of one of the four biggest events in the sport, where she lost only in the last match. She had beaten several well-known players to get there. She also won a top-level tournament earlier in the year. The article said she had earned the award on merit.",
+      "sourceName": "Yahoo Tennis",
+      "sourceUrl": "https://sports.yahoo.com/womens-college-basketball/articles/why-maja-chwalinska-deserved-wta-000000144.html",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 00:00:00 +0000",
+      "category": "tennis"
+    },
+    {
+      "id": 667,
+      "originalTitle": "Memorable shots good and bad from every club in the bag tell the story in golf for 2026",
+      "simpleTitle": "The most memorable shots of a year in golf, from the biggest to the smallest clubs",
+      "simpleText": "A newspaper picked out the most memorable shots (hitting the ball) from a whole season of golf. It went through every club a player carries, from the long driver (used to hit the ball the farthest) to the short putter (used to roll the ball into the hole). Some of the shots led to victories, and one was the longest ever hit on a particular hole at a famous tournament. The article told the story of the season through these standout moments, both the brilliant ones and the unlucky ones.",
+      "sourceName": "Yahoo Golf",
+      "sourceUrl": "https://sports.yahoo.com/golf/articles/memorable-shots-good-bad-every-235856670.html",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 23:58:56 +0000",
+      "category": "golf"
+    },
+    {
+      "id": 668,
+      "originalTitle": "2027 South Side Sox Prospect Vote: Round 24",
+      "simpleTitle": "A fan vote picked one young baseball player at a time",
+      "simpleText": "A group of fans ran a vote to rank the best young players (prospects, players still developing) for one baseball team. In this round they voted on who was the next-best player in the team's system. One player won the round with the most votes, and the article noted how the team's collection of shortstops (a type of fielding position) was doing well. The vote continues round by round as fans build their own ranking of the team's young talent.",
+      "sourceName": "Yahoo MLB",
+      "sourceUrl": "https://sports.yahoo.com/mlb/articles/2027-south-side-sox-prospect-235818040.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/e5933d4b32ec4a8beb5b896d91dcb688.jpg",
+      "publishedAt": "Tue, 15 Dec 2026 23:58:18 +0000",
+      "category": "baseball"
+    },
+    {
+      "id": 669,
+      "originalTitle": "Hazlewood joins Cummins on sidelines for Adelaide Test with Steve Smith to assume Australia captaincy",
+      "simpleTitle": "Two star cricket bowlers are injured and will miss a match",
+      "simpleText": "One country's cricket team lost two of its best bowlers (players who throw the ball) for a big match. The team's captain got a small shoulder injury in the first match of the series, and another top bowler also had to sit out because of a back problem. Because of this, a different famous player will step in to lead the team for this match. The injured captain said he is hopeful of coming back for the next important match a few weeks later. The series is being played against another country over several matches.",
+      "sourceName": "Guardian Sport",
+      "sourceUrl": "https://www.theguardian.com/sport/2026/dec/16/pat-cummins-miss-adelaide-test-steve-smith-australia-captain",
+      "imageUrl": "https://i.guim.co.uk/img/media/ce513e6dd8f551eb923550971c7e34e040d34a25/342_0_5000_4000/master/5000.jpg?width=140&quality=85&auto=format&fit=max&s=15f3c0f147df827f0eff121deb3593f0",
+      "publishedAt": "Tue, 15 Dec 2026 23:57:42 GMT",
+      "category": "general"
+    },
+    {
+      "id": 671,
+      "originalTitle": "PNC Championship with major champions and family members ends the year in golf",
+      "simpleTitle": "A special golf event where champions play with a family member closes the year",
+      "simpleText": "A golf tournament that only lets players in if they have won a big title (or a specific major event) and can bring along one family member is the last event of the season. This year a famous player who usually takes part was not in the field for the first time. Other notable pairings included a recent winner playing with his father, and a woman playing with her father, who had won a famous tennis title in the past. The winner takes a large share of the total prize money.",
+      "sourceName": "Yahoo Golf",
+      "sourceUrl": "https://sports.yahoo.com/golf/articles/pnc-championship-major-champions-family-235632157.html",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 23:56:32 +0000",
+      "category": "golf"
+    },
+    {
+      "id": 676,
+      "originalTitle": "Nicolson, jr. featherweight champ, signs multi-year MVP deal",
+      "simpleTitle": "A world boxing champion signed a long-term deal with a famous promoter",
+      "simpleText": "A female world boxing champion signed a new multi-year contract with a large promotion company linked to a famous boxer. She joined it earlier in the year as part of a partnership between two big groups. The next fight on her card is set in one city, where she will defend her title against another fighter. The famous boxer said she is one of the most talented fighters in the sport and that her best years are still ahead. The champion said she was happy to stay with the team that backed her. She is a former Olympic medallist who has held titles at two different weight classes.",
+      "sourceName": "ESPN Boxing",
+      "sourceUrl": "https://www.espn.com/boxing/story/_/id/50789766/skye-nicolson-boxing-jake-paul-mvp",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 18:51:31 EST",
+      "category": "boxing"
+    },
+    {
+      "id": 677,
+      "originalTitle": "Penn State football transfer portal tracker, who's in, out for 2027",
+      "simpleTitle": "Which college football players are joining or leaving a team",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Transfers",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5VcVlyVWtqV2pWdUZMZmE3Um9ETTZvX0Z3UktpOGgyamJ2X1hCTVJaTkU3enNUWEN5Z2xfM3p2bU1MM3RmdEhtbUlaWlZ5WDlqT3dwa1l3WWNjT2tIUjhTeFhsQklZQmM?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 23:51:00 GMT",
+      "category": "football"
+    },
+    {
+      "id": 678,
+      "originalTitle": "Ex-champ sees path to BMF Diego Lopes winning UFC lightweight title",
+      "simpleTitle": "A former champion thinks a new star can win the biggest title",
+      "simpleText": "A former world champion in mixed martial arts said he thinks a rising fighter can go on to win the biggest title in his weight class. That fighter had just knocked out another well-known player very quickly in a big fight. The former champion explained on a podcast that he believes the new star is good enough to beat the current top players for the title. He said the fighter has the skill to handle different fighting styles. This was a prediction of what the former champion expects to happen next.",
+      "sourceName": "Yahoo MMA",
+      "sourceUrl": "https://sports.yahoo.com/mma/articles/ex-champ-sees-path-bmf-235019502.html",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 23:50:19 +0000",
+      "category": "mma"
+    },
+    {
+      "id": 679,
+      "originalTitle": "Risers and fallers: Scottie Barnes, Zion Williamson reaching new heights",
+      "simpleTitle": "Which fantasy basketball players are playing better or worse than expected",
+      "simpleText": "A fantasy basketball (a game where people build their own teams made of real players and score points based on how those players perform) article looked at three players who are now playing much better than their usual level, and three who are struggling. One player was scoring and grabbing (rebounding) at a very high rate. Another was having his best season so far. On the other side, one star was shooting (shooting the ball toward the basket) poorly, and another player's importance had dropped after a teammate left. The article advised game managers how to react to these changes.",
+      "sourceName": "ESPN NBA",
+      "sourceUrl": "https://www.espn.com/fantasy/basketball/story/_/id/50781460/fantasy-basketball-risers-fallers-keep-cut-add-today",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 18:48:12 EST",
+      "category": "basketball"
+    },
+    {
+      "id": 680,
+      "originalTitle": "What happens to Scottie Barnes' numbers when Kawhi Leonard returns?",
+      "simpleTitle": "Will a basketball player's big numbers drop when a teammate comes back?",
+      "simpleText": "A fantasy basketball writer asked what would happen to one player's impressive season numbers when a famous teammate, who has been injured, comes back to the team. The first player had been scoring a lot while the star was away. The writer noted that the injured star had been one of the best players in the league last season, so when he returns the two will share the ball more. The question is whether the young player's numbers will fall back down or stay high. The injured player was expected to be back soon.",
+      "sourceName": "ESPN NBA",
+      "sourceUrl": "https://www.espn.com/fantasy/basketball/story/_/id/50790543/fantasy-basketball-trends-nba-2026-2027",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 18:48:12 EST",
+      "category": "basketball"
+    },
+    {
+      "id": 670,
+      "originalTitle": "How to stream the 2026 Dutch Grand Prix on F1 TV Premium",
+      "simpleTitle": "How to watch a car race on a streaming service",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Formula 1",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNVmJPb2hrTENJbUg4X25iQksxZTVqYjl0UzRfamx5ang1dWdHVjVxclRQYy03cXJPaWdTNjdjNTJQTTBOUi1NS1YyajVMbmZTNm95T1lua0lRcGp0enU3MzZaTXdJemlWeUtfbjc4dDVMTy1sTWt2WVE3MjZIQUt1dHcxaFBDSDB2cVNyRmFka0lKRVdfSzgwVlp5ZGJJcE1pS0NDUVB3SVJIcEczcmhlVDNhRzVHQzNYaDRpNDlTS19VcG43WWRlbTl5ZS1IcGNHUEF1M2Vwd2U3LXlDOXl5cEsyT25RcEJ4WEliM0E3a29wdWxjM0lLSl96SUY?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 23:57:16 GMT",
+      "category": "formula-1"
+    },
+    {
+      "id": 672,
+      "originalTitle": "Missouri State football 2027 transfer portal tracker | Who's in, who's out?",
+      "simpleTitle": "Which college football players are joining or leaving a team",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Transfers",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQLXRjN0E5ZXhwQWJmMkNiZS0xMWE2TC1ScEo1OE80OUk3Rk96OHZDMDczOXFDdFIzVkY3WlpTVVlCbFEtckhCOWF1Q2p1X19EY01FbTN6aUJxaUJscXlBX3RSbmxCOHFDRzZOVkZFbmhhMHNqMnBXMFlmWGs4TmpIcHkteXJSR2xFTTVQakptdW56NEhGSjExZ1h4czNiZkE2dFBwd2tn?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 23:56:09 GMT",
+      "category": "football"
+    },
+    {
+      "id": 673,
+      "originalTitle": "Why the Miami Grand Prix is special",
+      "simpleTitle": "What makes a particular car race unique",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Formula 1",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNOVJUbEltdHJJWTZYd0ZKUnpweW92UndhVmI5ay1nWXpZbHlVLWxuTWhCd1lkZzBlNVdhQmRjMFJyZmR6V2M2OGZEbTd5bENSU3NWOTZ4ZDdmVlRSX3VrSXh1YUctdDFwTmQwSE5OdmxqRzgtYnNKS2hPQ05aYjljOUFLYzJKd3VMb3JIMmRXZVJoRFVNa3B4QkdOenIzMGR1clpZSFFvWUx5c3NOcTF0Z1VyT04td3dJdDF1Y253amVhM0ZpSi1ieU5RcXEtSXc?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 23:55:33 GMT",
+      "category": "formula-1"
+    },
+    {
+      "id": 674,
+      "originalTitle": "Imane Khelif wins pro boxing debut 2 years after Olympic sex eligibility dispute",
+      "simpleTitle": "A boxer returned to win after a long break",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Boxing",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQcXVVYjFWTW03a0huTUlXWl9OeDB3WDBoXzlnWXk3dVl3R1FCeTRpaG12VlI0eTNjMlZIcUhBM25WTGpHemVwOWxSdmdJOUdIX21JQWUzNU15cHRwYm9NNlVDUl9JUV9DZWRKRGRaMUJzWnlyNFFsZHRPUWg3LV9sWGlNZXhjQUU4b2dQX19uenBvSDROaTAzR0E0SkpMb3Z0RjlFYnBHMHpaUEE?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 23:54:00 GMT",
+      "category": "boxing"
+    },
+    {
+      "id": 675,
+      "originalTitle": "What time is the 2026 Dutch GP and how can I watch it?",
+      "simpleTitle": "When is the car race and how to watch it",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Formula 1",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPWnRkOHdubTZGeXFDamtrR0ZhSC05VzlkQXBCQlEyeGhieDdOMGJua2U2V2wzcDFSWGdPdkEzeHduS0tKNGZFVjJxTktQcEJUX2R0eEJmT3JVMG45amMzVm91ZTByUWhtNWxyRFJ5eWRFYU5tTVlhelNleTVqNkRuLUZFUXBITDdITDdwVEd3SnVuSjVRWFlyM3JrSHdTS1J2Sk5TdGFVV2I2MkpRRmg1T1N2MW9uQ0RCS2haTVcxdVFrZmM4V3ZxRWN5WlV3cU83UTRhOWV3?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 23:53:06 GMT",
+      "category": "formula-1"
+    }
+  ]
+}
