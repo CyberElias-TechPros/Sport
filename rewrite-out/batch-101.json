@@ -1,0 +1,213 @@
+{
+  "batch": 101,
+  "rewrittenAt": "2026-12-17T18:20:00Z",
+  "items": [
+    {
+      "id": 2001,
+      "title": "Picks, predictions as USMNT open World Cup play; Knicks and Hurricanes eye championship titles",
+      "sourceName": "CBS Sports",
+      "sourceUrl": "https://www.cbssports.com/nba/news/picks-predictions-usmnt-world-cup-knicks-hurricanes-championship/",
+      "publishedAt": "Fri, 12 Jun 2026 12:52:01 +0000",
+      "category": "soccer",
+      "imageUrl": "https://sportshub.cbsistatic.com/i/2026/06/12/906a8962-2ec0-4a98-b94e-3371b37594e0/gettyimages-2279107335-3.jpg",
+      "simpleTitle": "The team from the country where the sport of kicking a ball into a net is played a lot in the world is about to start its matches in the biggest prize of that sport, and two other big sports stories happened on the same day",
+      "simpleText": "The biggest prize in the sport where two teams kick a ball into a net has just started in two countries, and the team from one of those countries will play its first match against another team from South America. The other two countries that are holding the prize also played their first matches, and one of them won. In the sport where two teams throw a ball into a basket, one team will play in the very last match of the prize for the men, because it had done something that had not been done before, where it came back from being far behind to win a match. In another sport where two teams try to put a small hard ball into a net, one team is close to winning the biggest prize of the year. In the sport where two men hit each other, a prize is about to be held in a very famous building in one country."
+    },
+    {
+      "id": 2002,
+      "title": "The Chipping Forecast",
+      "sourceName": "BBC Golf",
+      "sourceUrl": "https://www.bbc.co.uk/sounds/play/p0nh620w?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Wed, 29 Apr 2026 05:45:00 GMT",
+      "category": "golf",
+      "status": "unavailable",
+      "note": "BBC podcast page; no usable article body."
+    },
+    {
+      "id": 2003,
+      "title": "The Chipping Forecast",
+      "sourceName": "BBC Golf",
+      "sourceUrl": "https://www.bbc.co.uk/sounds/play/p0nfmtm0?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Tue, 21 Apr 2026 07:45:00 GMT",
+      "category": "golf",
+      "status": "unavailable",
+      "note": "BBC podcast page; no usable article body."
+    },
+    {
+      "id": 2004,
+      "title": "The Chipping Forecast",
+      "sourceName": "BBC Golf",
+      "sourceUrl": "https://www.bbc.co.uk/sounds/play/p0nddcy8?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Tue, 14 Apr 2026 19:40:10 GMT",
+      "category": "golf",
+      "status": "unavailable",
+      "note": "BBC podcast page; no usable article body."
+    },
+    {
+      "id": 2005,
+      "title": "The Briton who remains in demand in NBA at 74",
+      "sourceName": "BBC Basketball",
+      "sourceUrl": "https://www.bbc.co.uk/sport/basketball/articles/cqxldyldrreo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Tue, 14 Apr 2026 06:15:15 GMT",
+      "category": "basketball",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ad57/live/b4b8fc20-3741-11f1-b669-c509fb2e8e1e.jpg",
+      "simpleTitle": "A man from a country across the sea who helps very famous sports men who play the game where two teams throw a ball into a basket get better when they are hurt is now seventy and four, and he is still one of the most wanted men of his kind in the whole world",
+      "simpleText": "A man from a country across the sea who helps the very famous men who play the sport where two teams throw a ball into a basket get better when they are hurt is now seventy and four years old, and he is still one of the most wanted men of his kind in the whole world. A long time ago, he went to a city in another country with only a little money and no job, and he did not know if he would find work. But he did find work, first in a place where people get better when they are hurt, and then with the men who play the sport. He did a thing that had not been done before by a man from his country, which was to be part of the team that won the biggest prize in the sport. He has now done that thing six times. A lot of the very famous men who play the sport have been on the table where he helps them, and one of them was so famous that a lot of people came with him when he went to see the man. The man said that he still likes doing his work, even though he is very old."
+    },
+    {
+      "id": 2006,
+      "title": "Know your American football? Take on our NFL MVP quiz",
+      "sourceName": "BBC American Football",
+      "sourceUrl": "https://www.bbc.co.uk/sport/american-football/articles/cx2wjx0375zo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Wed, 11 Feb 2026 12:50:40 GMT",
+      "category": "american-football",
+      "status": "unavailable",
+      "note": "BBC quiz page; no usable news article body."
+    },
+    {
+      "id": 2007,
+      "title": "NFL quiz: Name every Super Bowl MVP winner since 2000",
+      "sourceName": "BBC American Football",
+      "sourceUrl": "https://www.bbc.co.uk/sport/american-football/articles/cx2gdl7nzjno?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Wed, 11 Feb 2026 12:49:31 GMT",
+      "category": "american-football",
+      "status": "unavailable",
+      "note": "BBC quiz page; no usable news article body."
+    },
+    {
+      "id": 2008,
+      "title": "Which NFL team should you support?",
+      "sourceName": "BBC American Football",
+      "sourceUrl": "https://www.bbc.co.uk/sport/american-football/articles/cx299elv81eo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Mon, 02 Feb 2026 09:09:03 GMT",
+      "category": "american-football",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e78a/live/a7739690-7920-11f0-a34f-318be3fb0481.jpg",
+      "simpleTitle": "The people who tell the stories about the sport where two teams run on a field and throw a ball to each other have looked at a lot of different ways to work out which team is the best to follow, so that the people who watch can pick one",
+      "simpleText": "The biggest match of the year in the sport where two teams run on a field and throw a ball to each other is about to be played between two teams, and the people who tell the stories about the sport have worked out a lot of different ways to help the people who watch pick which team to follow. Some of the teams have won the biggest prize more times than any of the others, and two of the teams have each won it six times. Some of the teams have been around for a hundred years or more, and they are the oldest in the sport. Two of the teams have lost the biggest prize four times, which is a lot, and they have not won it yet. The people who tell the stories about the sport have also worked out which team is the closest to the country where the stories are told, and they have put all of this in one place so that the people who watch can make up their minds."
+    },
+    {
+      "id": 2009,
+      "title": "Do you know these Super Bowl half-time headliners?",
+      "sourceName": "BBC American Football",
+      "sourceUrl": "https://www.bbc.co.uk/sport/american-football/articles/c2d7ylg8elxo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Mon, 02 Feb 2026 08:41:05 GMT",
+      "category": "american-football",
+      "status": "unavailable",
+      "note": "BBC quiz page; no usable news article body."
+    },
+    {
+      "id": 2010,
+      "title": "Why are there NFL matches on Thanksgiving?",
+      "sourceName": "BBC American Football",
+      "sourceUrl": "https://www.bbc.co.uk/sport/american-football/articles/cn5lzvxv39qo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Mon, 24 Nov 2025 10:43:15 GMT",
+      "category": "american-football",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b69c/live/08c7d870-e72f-11f1-a094-5fdc692f3e33.jpg",
+      "simpleTitle": "In the sport where two teams run on a field and throw a ball to each other, two of the teams have always played a match on the day when people in one country thank for the food they have, and this is the story of how that started",
+      "simpleText": "In the sport where two teams run on a field and throw a ball to each other, two of the teams have a long time tradition of playing a match on the day when the people in one country stop to thank for the food they have. One team started playing on that day a very long time ago, and the other team started a little while later. The story of why they play on that day goes back to when the sport was first made, because a lot of the people had a day off work on that day, so the matches could be played. A lot of the very old teams at schools and universities started playing each other on that day, and that is how the story started. In the last while, a third match was added to the day, and a match on the day after was also added, because that day is also a day when the people buy a lot of things. In the last few years, the matches on the day when people thank for the food were given the name of a very famous man who used to tell the stories about the sport."
+    },
+    {
+      "id": 2011,
+      "title": "Chess, monks & Nasa - Wembanyama's unusual pre-season",
+      "sourceName": "BBC Basketball",
+      "sourceUrl": "https://www.bbc.co.uk/sport/basketball/articles/c20e1zde452o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Wed, 22 Oct 2025 14:44:59 GMT",
+      "category": "basketball",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/af0f/live/51d91a50-af8d-b3eb0ba73076.jpg",
+      "simpleTitle": "One of the most famous men in the sport where two teams throw a ball into a basket was not able to play for a long time because of a problem with his blood, but he is now coming back and is playing as if he had never stopped",
+      "simpleText": "One of the most famous men in the sport where two teams throw a ball into a basket was not able to play for a long time, because he had a problem with the blood in his arm, which is a thing that can stop a man from playing for a very long time or even for the rest of his life. But now he is coming back to play, and he is playing as if he had never stopped. During the time when he was not playing, he did a lot of things that are not very normal for a man who plays the sport, like playing a game where you move pieces on a flat board, spending time with men who have stopped working and live together in a place, and going to the place where the people who work on the things that go into the sky have their offices. He is now a little taller than he was before, and the people who watch the sport are very excited to see him play again."
+    },
+    {
+      "id": 2012,
+      "title": "Sign up to the Sport in Focus newsletter: the sporting week in photos",
+      "sourceName": "Guardian Sport",
+      "sourceUrl": "https://www.theguardian.com/sport/2025/oct/01/sign-up-to-the-sport-in-focus-newsletter-the-sporting-week-in-photos",
+      "publishedAt": "Wed, 01 Oct 2025 11:00:23 GMT",
+      "category": "general",
+      "status": "unavailable",
+      "note": "Newsletter sign-up page; no usable news article body."
+    },
+    {
+      "id": 2013,
+      "title": "Quiz: Can you name every team in the NFL?",
+      "sourceName": "BBC American Football",
+      "sourceUrl": "https://www.bbc.co.uk/sport/american-football/articles/c36kn0r77w7o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Sun, 07 Sep 2025 05:34:24 GMT",
+      "category": "american-football",
+      "status": "unavailable",
+      "note": "BBC quiz page; no usable news article body."
+    },
+    {
+      "id": 2014,
+      "title": "From escaping civil war in South Sudan to 10th pick at NBA Draft",
+      "sourceName": "BBC Basketball",
+      "sourceUrl": "https://www.bbc.co.uk/sport/basketball/articles/clyzrj7x99yo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Thu, 26 Jun 2025 16:03:54 GMT",
+      "category": "basketball",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/678c/live/03a65900-529a-11f0-971a-49c187c3b380.jpg",
+      "simpleTitle": "A very young man from a country where there has been a war for a long time has just been picked by one of the teams in the biggest prize in the sport where two teams throw a ball into a basket, and he started playing the sport only when he was very young",
+      "simpleText": "A very young man from a country where there has been a war for a long time has just had his name said by one of the teams in the biggest prize in the sport where two teams throw a ball into a basket, which means he will play for that team. The man started playing the sport only when he was thirteen, and for his first matches he had to wear a thing that is not a real shoe because he did not have real shoes. Even so, he got so good that he played for his country in the biggest prize of the sport, which is very unusual for the men from that country. He is very tall, and when his name was said, he was not able to stop the tears from coming, because a lot of things went through his head, like the story of how he got from where he started to where he is now. His family, who are in another country, were very happy when they heard his name, and they started to dance. But his family could not go to where his name was said, because the people who decide who can go into one country would not let them in."
+    },
+    {
+      "id": 2015,
+      "title": "Not by the Playbook",
+      "sourceName": "BBC Basketball",
+      "sourceUrl": "https://www.bbc.co.uk/sounds/play/w3ct7z09?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Fri, 06 Jun 2025 15:30:00 GMT",
+      "category": "basketball",
+      "status": "unavailable",
+      "note": "BBC podcast page; no usable article body."
+    },
+    {
+      "id": 2016,
+      "title": "'You're under arrest' - how Ngamba made history against all odds",
+      "sourceName": "BBC Boxing",
+      "sourceUrl": "https://www.bbc.co.uk/sport/olympics/videos/c20lnnx22qpo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Wed, 05 Mar 2025 07:40:11 GMT",
+      "category": "boxing",
+      "status": "unavailable",
+      "note": "BBC video page; not available in this location."
+    },
+    {
+      "id": 2017,
+      "title": "Watch every episode",
+      "sourceName": "BBC Boxing",
+      "sourceUrl": "https://www.bbc.co.uk/sport/boxing/articles/crgy3zy4meyo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Sun, 28 Apr 2024 14:22:35 GMT",
+      "category": "boxing",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/65be/live/0a0e42b0-960e-11ef-9260-19e6a950e830.png",
+      "simpleTitle": "A story that tells the things that happen to the men and women who hit each other and try to make the other one stop has a lot of very famous men and women from the sport, and this is the list of all the stories",
+      "simpleText": "A story that is made for the people who watch the sport where two people hit each other and try to make the other one stop has a lot of the very famous men and women from the sport in it. The story follows the men and women in the important times in their lives, and tells their stories in their own words. One of the women in the story is the best in her weight in the whole world, and she told the very hard thing that she had to go through to get to where she is now. One of the men in the story was born into a family where a lot of the men played the sport, and he is trying to do the same thing that his father did. Another man in the story is a very young man who has done a lot of good things, and one of the most famous men in the sport said that he will be the best one day. The story also has a woman who has won the biggest prize in the sport three times, which is a very unusual thing for a woman of her age."
+    },
+    {
+      "id": 2018,
+      "title": "Sign up for the Football Daily newsletter: our free football email",
+      "sourceName": "Guardian Football",
+      "sourceUrl": "https://www.theguardian.com/info/2022/nov/14/football-daily-email-sign-up",
+      "publishedAt": "Mon, 14 Nov 2022 09:05:50 GMT",
+      "category": "football",
+      "status": "unavailable",
+      "note": "Newsletter sign-up page; no usable news article body."
+    },
+    {
+      "id": 2019,
+      "title": "Sign up for the Moving the Goalposts newsletter: our free women's football email",
+      "sourceName": "Guardian Football",
+      "sourceUrl": "https://www.theguardian.com/football/2022/mar/22/sign-up-for-our-new-womens-football-newsletter-moving-the-goalposts",
+      "publishedAt": "Tue, 22 Mar 2022 16:57:35 GMT",
+      "category": "football",
+      "status": "unavailable",
+      "note": "Newsletter sign-up page; no usable news article body."
+    },
+    {
+      "id": 2020,
+      "title": "Sign up for the Recap newsletter: our free sport highlights email",
+      "sourceName": "Guardian Sport",
+      "sourceUrl": "https://www.theguardian.com/sport/2017/may/15/the-recap-sign-up-for-the-best-of-the-guardians-sport-coverage",
+      "publishedAt": "Mon, 15 May 2017 11:00:43 GMT",
+      "category": "general",
+      "status": "unavailable",
+      "note": "Newsletter sign-up page; no usable news article body."
+    }
+  ]
+}
