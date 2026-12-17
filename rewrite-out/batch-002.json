@@ -1,0 +1,230 @@
+{
+  "batch": 2,
+  "rewrittenAt": "2026-12-17T12:20:00+01:00",
+  "rules": "Simple English rewrite for the Sporteefied news app. Facts kept accurate; jargon explained; single quotes used inside prose; source + link kept for attribution. Items whose body could not be retrieved are marked 'unavailable' and left for the user to decide.",
+  "items": [
+    {
+      "id": 21,
+      "originalTitle": "ISPL Season 4: Falcon Risers Hyderabad chase down 134 against Ahmedabad Lions to go top of the table",
+      "simpleTitle": "Falcon Risers Hyderabad beat Ahmedabad Lions to top the ISPL table",
+      "simpleText": "Falcon Risers Hyderabad chased down 134 runs to beat Ahmedabad Lions by five wickets in the Indian Street Premier League (ISPL) Season 4, played in Goa. The final over of the chase scored 44 runs, thanks to the 'Double Trouble' rule, a street-cricket scoring rule that rewards big hits in the last over. The win extends Hyderabad's unbeaten run to four matches and puts them at the top of the ISPL table.",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://sports.yahoo.com/general/articles/ispl-season-4-falcon-risers-130100902.html",
+      "imageUrl": "https://media.zenfs.com/en/willow_sports_articles_673/bcb5ac16dfa5764111845314e988b34c.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 13:01:00 +0000",
+      "category": "general"
+    },
+    {
+      "id": 22,
+      "originalTitle": "2026 UIL football state championships: C.E. King to face North Crowley in return to Arlington",
+      "simpleTitle": "C.E. King to face North Crowley in Texas high school state final",
+      "simpleText": "C.E. King will play North Crowley for the Class 6A Division II title in the Texas high school football state championships. C.E. King lost the state game last season and is back to try again. Quarterback Khylan Davis has 32 total touchdowns this season. North Crowley won the state title in 2024. The game is part of the return of state championship games to Arlington, Texas.",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://sports.yahoo.com/high-school-sports/articles/2026-uil-football-state-championships-130000870.html",
+      "imageUrl": "https://media.zenfs.com/en/houston_chronicle_hearst_715/973e013a2c3ae045fc5cb4dda295a959.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 13:00:00 +0000",
+      "category": "general"
+    },
+    {
+      "id": 23,
+      "originalTitle": "2026 UIL football state championships: Fort Bend Crawford, Mansfield Timberview seeking first title",
+      "simpleTitle": "Two first-time contenders meet in the 5A Division II state final",
+      "simpleText": "Fort Bend Crawford and Mansfield Timberview will meet for the Class 5A Division II title in the Texas high school state football championship. Both teams are looking to win their first state title. Fort Bend Crawford has won 11 games in a row and is making its first state championship appearance this season.",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://sports.yahoo.com/high-school-sports/articles/2026-uil-football-state-championships-130000857.html",
+      "imageUrl": "https://media.zenfs.com/en/houston_chronicle_hearst_715/66de6805de287c38113a2d618888bd3d.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 13:00:00 +0000",
+      "category": "general"
+    },
+    {
+      "id": 24,
+      "originalTitle": "2026 UIL football state championships: Undefeated teams clash as Katy takes on Allen",
+      "simpleTitle": "Katy and Allen meet undefeated in the 6A Division I state final",
+      "simpleText": "Katy and Allen will play each other for the Class 6A Division I title in the Texas high school state football championship, and both teams come in unbeaten. Running back Tony Manuel of Katy has 11 rushing touchdowns in the playoffs this season. The winner will keep its perfect season going.",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://sports.yahoo.com/high-school-sports/articles/2026-uil-football-state-championships-130000194.html",
+      "imageUrl": "https://media.zenfs.com/en/houston_chronicle_hearst_715/52df5f89da65f5407789bae1243c7496.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 13:00:00 +0000",
+      "category": "general"
+    },
+    {
+      "id": 25,
+      "originalTitle": "Bill Foley admits NBA indicating they wanted 'new arena' led to him pulling out of Vegas bid",
+      "simpleTitle": "Bill Foley drops out of Las Vegas NBA bid, cites cost of a new arena",
+      "simpleText": "Las Vegas Golden Knights owner Bill Foley has admitted he pulled his group out of the race for a new NBA team in Las Vegas because the NBA expected a brand-new arena. Foley, who won the city's NHL team in 2016, was one of the final three bidding groups for the NBA expansion franchise. His group thought T-Mobile Arena could be made NBA-ready for $700 to $800 million, but its partner at T-Mobile did not back that plan. The group of Bill and Nancy Walton Laurie is now the favorite to win the bid, with a stake of possibly $13 billion. Foley calls NBA expansion 'very, very expensive.'",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://sports.yahoo.com/sports-business/articles/bill-foley-admits-nba-indicating-130000102.html",
+      "imageUrl": "https://media.zenfs.com/en/hitc_articles_832/3f5ef51d70621013cb2b334432bf8686.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 13:00:00 +0000",
+      "category": "general"
+    },
+    {
+      "id": 26,
+      "originalTitle": "Steve Sarkisian and Will Muschamp don't buy Boise State as an underdog | Bohls' nine things",
+      "simpleTitle": "Texas coaches are not taking the Boise State underdog role lightly",
+      "simpleText": "Before their College Football Playoff opener, Texas does not think of No. 18 Boise State as just a big underdog. Head coach Steve Sarkisian and defensive coordinator Will Muschamp said the Broncos are very dangerous. Muschamp, in his first year coaching Texas's defense, said his players 'better strap their (bleep) up and get ready to play a really good offense.' He noted that Boise State averages over 200 rushing and 200 passing yards a game, and is a physical team that wants to outwork its opponents. In 13 games, the Broncos scored on eight opening drives and had strong start-to-start play, which makes them hard to beat once they settle in. Sarkisian and Muschamp want the Longhorns to respect that and be ready from the first snap.",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://sports.yahoo.com/college-football/articles/steve-sarkisian-muschamp-dont-buy-130000203.html",
+      "imageUrl": "https://media.zenfs.com/en/houston_chronicle_hearst_715/5003009dffadb1409f685b6c5b31113cb.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 13:00:00 +0000",
+      "category": "general"
+    },
+    {
+      "id": 27,
+      "originalTitle": "Texas baseball: Longhorns lose pitching depth as Brett Crossland has elbow surgery",
+      "simpleTitle": "Texas baseball: pitcher Brett Crossland out with elbow injury",
+      "simpleText": "Texas baseball has lost an important part of its pitching staff. On Tuesday, the Longhorns said that second-year right-handed pitcher Brett Crossland will sit out the coming season after having elbow surgery. The team expects him to be back for the start of the 2028 baseball season. Crossland is a key starter, so the Longhorns lose real depth with him out as the new season gets set to start in about two months.",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://sports.yahoo.com/college-sports/articles/texas-baseball-longhorns-lose-pitching-130000513.html",
+      "imageUrl": "https://media.zenfs.com/en/austin_american_statesman_hearst_articles_361/a0af24c74be1115ef995c604a5ec3651.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 13:00:00 +0000",
+      "category": "general"
+    },
+    {
+      "id": 28,
+      "originalTitle": "Kim Clijsters speaks after coaching Jessica Pegula and Frances Tiafoe to World Team Tennis title",
+      "simpleTitle": "Kim Clijsters leads New York Empire to World Team Tennis title",
+      "simpleText": "Former world No. 1 Kim Clijsters has led the New York Empire to the 2026 World Team Tennis title. As team captain, Clijsters steered a squad of Jessica Pegula, Frances Tiafoe, Taylor Fritz, Michael Zheng, Caty McNally and Camila Osorio to the trophy in the new team-based tennis league. On the final day, New York lost a match 3-2 against the Florida Flamingos, a team that included Coco Gauff, but the Empire won the title by having more total sets won. Clijsters became the first captain to win the league in its new format. She said she is 'very excited' to be part of it, praising the team chemistry and the support of players cheering from the sidelines. 'It's so important; I think that's why you see the energy that all the players bring,' she said.",
+      "sourceName": "Yahoo Tennis",
+      "sourceUrl": "https://sports.yahoo.com/tennis/articles/kim-clijsters-speaks-coaching-jessica-130000361.html",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 13:00:00 +0000",
+      "category": "tennis"
+    },
+    {
+      "id": 29,
+      "originalTitle": "NBA Manchester Game 2027: What's instore - Basketball England",
+      "simpleTitle": "NBA Manchester Game 2027: What's in store",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - NBA",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNaXVfaGFTVTBWSUJGM0UwSlZKM2tnOE1fTmlJNnlVWFhuUW9ZR0plVUlmRlZMNGN6WHZKVC1vMVNwZW1jalRNVDFJd253dzRUX1VoNnNJcXRWcjRvSElhZ2lmY0VzMnRrSU1xOFNROE5FaHI2bms5eDM4ZFZuSE5SNmJn?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:59:09 GMT",
+      "category": "basketball"
+    },
+    {
+      "id": 30,
+      "originalTitle": "IPL 2027 mini auction results: Complete list of players sold with price",
+      "simpleTitle": "IPL 2027 mini auction: full list of players sold and their prices",
+      "simpleText": "Here are the full results of the Indian Premier League (IPL) 2027 mini-auction, held at the ITC Grand in Goa. The ten franchises had a combined 297.95 crore rupees to fill 66 squad slots, including 25 overseas player slots. Lucknow Super Giants entered with the biggest money available at 47.45 crore rupees. The Board of Control for Cricket in India (BCCI) picked 282 players from over 1,200 who registered - 208 Indian and 74 overseas - with base prices from 30 lakh to 2 crore rupees. This is the first IPL auction held in India since 2022, after the last few were done in Dubai, Jeddah and Abu Dhabi. The results list shows which players were sold to which teams and for how much.",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://sports.yahoo.com/cricket/articles/ipl-2027-mini-auction-results-040001664.html",
+      "imageUrl": "https://media.zenfs.com/en/the_cricket_news_articles_506/72494d052bf5da92fd72a875eedea2a2",
+      "publishedAt": "Wed, 16 Dec 2026 12:59:01 +0000",
+      "category": "general"
+    },
+    {
+      "id": 31,
+      "originalTitle": "AFCON stadium '97% complete' - KickOff",
+      "simpleTitle": "AFCON stadium is 97% complete, says project report",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - African Football",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNSEFYTURwSmZwZWRISmc0b0pNVzJxSGQ5NFlPN3dHbU5PT2ZkZHhIZF9KeTFQVXBQUmtzajBjYlRLRHJ3Yjlob1NuWUpDdVBOdGdOcVltT19INUw1Tnl3WkV2d3VBaHVTZXpyX1ZqMlhucWJIS0ZVdUFVS1dFMXVSUUpnVDVOSWNXMkJEYUEwQzZtM2d1VUttSWhKbUl2MXRfbEE?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:58:58 GMT",
+      "category": "football"
+    },
+    {
+      "id": 32,
+      "originalTitle": "RR squad 2027 team list: Full players list of Rajasthan Royals for IPL 2027 season",
+      "simpleTitle": "Rajasthan Royals announce their squad for the 2027 IPL season",
+      "simpleText": "Rajasthan Royals (RR) have named their full squad for the 2027 Indian Premier League (IPL) season. The team will be led by captain Riyan Parag. RR finished fourth last season and reached the playoffs. On the final day of the window, the Royals signed Mohammed Shami and M Siddharth from Lucknow Super Giants (LSG) and released several players, including the powerful-hitting Shimron Hetmyer. The article lists the full squad of players for the upcoming season.",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://sports.yahoo.com/articles/rr-squad-2027-team-list-131614005.html",
+      "imageUrl": "https://media.zenfs.com/en/the_cricket_news_articles_506/6d0805f66b9eee764c2a783e06a9d295",
+      "publishedAt": "Wed, 16 Dec 2026 12:57:14 +0000",
+      "category": "general"
+    },
+    {
+      "id": 33,
+      "originalTitle": "IPL 2027 mini auction results: Complete list of players unsold",
+      "simpleTitle": "IPL 2027 mini auction: full list of players who went unsold",
+      "simpleText": "With 282 players registered for the 2027 Indian Premier League (IPL) mini-auction and only 66 squad slots across the ten teams, most of the players went without a contract. Around 214 to 216 names were unsold when bidding closed on 16 December. Not every unsold player is out for good: anyone who does not sell in their set can be brought back in a later 'accelerated round' of the auction, so some of these names may still sign. The ten teams had 66 slots to fill - 25 of them reserved for overseas players - while more than 290 players were in the pool.",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://sports.yahoo.com/cricket/articles/ipl-2027-mini-auction-results-040001314.html",
+      "imageUrl": "https://media.zenfs.com/en/the_cricket_news_articles_506/ec2888915823b7c99a212bd38ead2d97",
+      "publishedAt": "Wed, 16 Dec 2026 12:57:01 +0000",
+      "category": "general"
+    },
+    {
+      "id": 34,
+      "originalTitle": "“If you would have called me early on, I didn’t really have too much to say...”",
+      "simpleTitle": "Jimmy Butler opens up about a tough time away from basketball",
+      "simpleText": "NBA player Jimmy Butler has spoken about a low point in his career when he was not playing. 'If you would have called me early on, I did not really have too much to say. I was miserable, depressed maybe a little bit, just because I could not move the way I wanted to move,' he said. 'Now I am back to being myself.' Butler said that one of the hardest things was not being able to sit still, but that he has worked through it and feels like himself again.",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://sports.yahoo.com/nba/articles/called-early-didn-t-really-125631135.html",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:56:31 +0000",
+      "category": "general"
+    },
+    {
+      "id": 35,
+      "originalTitle": "MMA divisional rankings: Diego Lopes strengthens his case as a lightweight contender",
+      "simpleTitle": "MMA rankings: Diego Lopes jumps into the top five after shocking win",
+      "simpleText": "Diego Lopes has made a huge move into the UFC lightweight rankings after a stunning win. In his first fight at the lighter weight, moving up from featherweight, Lopes knocked out the former lightweight champion Charles Oliveira in just 58 seconds of the first round, in the main event of UFC 335 in Las Vegas. The win took the UFC's BMF title, and it moved Lopes straight up into the No. 5 spot, knocking Oliveira down to No. 6. There was also movement in the heavyweight and women's bantamweight rankings: Alex Pereira moved up two spots to No. 4 at heavyweight after knocking out Sergei Pavlovich, and Michelle Montague took the No. 10 women's bantamweight spot after beating Jacqueline Cavalcanti.",
+      "sourceName": "ESPN MMA",
+      "sourceUrl": "https://www.espn.com/mma/story/_/id/21807736/mma-divisional-rankings-ufc-pfl-weight-class",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 07:55:39 EST",
+      "category": "mma"
+    },
+    {
+      "id": 36,
+      "originalTitle": "NFL Week 15 picks, predictions, best bets: Rams drive nail in Cowboys coffin, Bears make a road statement",
+      "simpleTitle": "NFL Week 15 picks and predictions: best bets and locks",
+      "simpleText": "CBS Sports picks and predicts the result of every NFL Week 15 game and gives its best bets. This week's top lines: the Los Angeles Rams are expected to seal the Dallas Cowboys' season with a win, and the Chicago Bears are expected to make a statement on the road. The article lists five 'locks against the spread' - games the writer is most confident in - along with predictions for the rest of the slate. It also includes betting advice on the games with the most value.",
+      "sourceName": "CBS Sports",
+      "sourceUrl": "https://www.cbssports.com/nfl/news/nfl-week-15-picks-predictions-best-bets-cowboys-rams-2026/",
+      "imageUrl": "https://sportshub.cbsistatic.com/i/2026/12/16/f43803b1-1979-44a8-aad4-83369c8805b4/template-pic.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:55:14 +0000",
+      "category": "general"
+    },
+    {
+      "id": 37,
+      "originalTitle": "RFU warns Cleall for verbally abusing Atkin-Davies",
+      "simpleTitle": "Poppy Cleall gets written warning from rugby union governing body",
+      "simpleText": "The Rugby Football Union (RFU) has given Poppy Cleall a written warning for speaking to a former England teammate in a bad way after a match in October. Cleall, the Saracens prop, told Bristol hooker Lark Atkin-Davies to 'go and spend time with your baby, mate' after a PWR Next Gen Cup game. Atkin-Davies was playing her second competitive match since becoming a mother. Cleall said the comment was not an attack on Atkin-Davies being a new mother, but the RFU's discipline director ruled it was 'conduct prejudicial to the interests of the game' and issued the written warning. Cleall has 66 caps for England, but her last cap was in 2024.",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://sports.yahoo.com/general/articles/rfu-warns-cleall-verbally-abusing-125505568.html",
+      "imageUrl": "https://media.zenfs.com/en/bbc_us_articles_995/f39eb9703971a67256a7284b9f0d425d.jpg_up.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:55:05 +0000",
+      "category": "general"
+    },
+    {
+      "id": 38,
+      "originalTitle": "Greg Olsen says the media are completely wrong about his relationship with Tom Brady",
+      "simpleTitle": "Greg Olsen says media are wrong about his relationship with Tom Brady",
+      "simpleText": "Greg Olsen, 41, has said the media are 'completely wrong' about his relationship with Tom Brady after the two traded places at Fox Sports. Olsen, the former tight end, lost his role as the lead color commentator to Brady, and some people said the two had a falling out. Olsen won a Sports Emmy earlier this year for Outstanding Personality/Event Analyst, beating Brady, Troy Aikman and Cris Collinsworth. After winning, Brady texted him to congratulate him. 'He texted me. Congrats,' Olsen said. Olsen says the story that their relationship is broken is not true. Brady is now widely praised in his new role with Kevin Burkhardt, and Olsen is no longer the lead.",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://sports.yahoo.com/nfl/articles/greg-olsen-says-media-completely-125500499.html",
+      "imageUrl": "https://media.zenfs.com/en/hitc_articles_832/af17e02087608812960a85e6ea73597d.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:55:00 +0000",
+      "category": "general"
+    },
+    {
+      "id": 39,
+      "originalTitle": "Devin Booker's 33-point Night Exposes Atlanta Hawks' Need For A Star",
+      "simpleTitle": "Devin Booker's 33 points shows Atlanta needs a bigger star",
+      "simpleText": "Devin Booker scored 33 points to lead the Phoenix Suns past the Atlanta Hawks 124-106 on Monday. The win showed a clear gap in Atlanta's roster: the Hawks do not have a superstar who can take over close games the way Booker can. Booker scored 16 points in the first quarter alone. Phoenix entered the game 10-14, and Atlanta 15-9, but the Suns controlled the pace of the game because they had Booker and the Hawks had no one to match him. Atlanta has won the most comeback games in the league this season, but it will need a bigger scoring threat to win the close games it has lost so far.",
+      "sourceName": "Yahoo Sports",
+      "sourceUrl": "https://sports.yahoo.com/nba/articles/devin-booker-33-point-night-125447540.html",
+      "imageUrl": "https://media.zenfs.com/en/gameday_times_324/f479f4f0555480d217909ca8e6238c10.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:54:47 +0000",
+      "category": "general"
+    },
+    {
+      "id": 40,
+      "originalTitle": "Sri Lanka v Chinese Taipei | Match 1 | Asia Rugby Emirates Men's U19 Championship 2026",
+      "simpleTitle": "Sri Lanka v Chinese Taipei: Asia U19 Championship opening match",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Rugby",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSmZfWmVzOUNyNUI1ZXQxc0FnRlhvXzJpYkl1a2Rpd1VtTnM4YXo2UmVZWG9ScEljTDhyZHpnSkYtRmpZdWpIRmt2Z0xNTkJJVXMxMHRKX0l4ODc0RUctM2ZhTEw3ZDRWVTRYNjJFNXkyT3BBVVVoT0hXYl9xc1c1c2gxVVZWLVpBaDNKMkp0ZTVCU2ExVS1VMnhueFVCMHluR3NPbDJjZ2lrbFFtaXl5S3JLUi1GQQ?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:54:37 GMT",
+      "category": "rugby"
+    }
+  ]
+}

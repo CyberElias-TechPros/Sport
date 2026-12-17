@@ -1,0 +1,230 @@
+{
+  "batch": 5,
+  "rewrittenAt": "2026-12-17T15:52:00+01:00",
+  "rules": "Simple English rewrite for the Sporteefied news app. Facts kept accurate; jargon explained; single quotes used inside prose; source + link kept for attribution. Items whose body could not be retrieved are marked 'unavailable'.",
+  "items": [
+    {
+      "id": 81,
+      "originalTitle": "Pacers assistant Boucek not a candidate for Fever job: 'She's in the NBA'",
+      "simpleTitle": "Pacers assistant Jenny Boucek will not run the Fever",
+      "simpleText": "Pacers assistant coach Jenny Boucek will not be considered for the Indiana Fever (WNBA women's team) head coaching job, head coach Rick Carlisle said. The Pacers and Fever are owned by the same family, so people had guessed Boucek might be a fit, especially since she has coached in the WNBA before. But Carlisle said: 'She will not be a candidate for the Fever job. She is in the NBA. She would be a great candidate for NBA teams to talk to about head coaching jobs in the NBA.' Sources said five or six WNBA teams had asked Boucek about being interested, but she told them she wanted to become an NBA head coach. Boucek has coached at top clubs in both the WNBA and NBA.",
+      "sourceName": "ESPN NBA",
+      "sourceUrl": "https://www.espn.com/wnba/story/_/id/50792294/pacers-assistant-jenny-boucek-not-candidate-fever-job",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 07:30:25 EST",
+      "category": "basketball"
+    },
+    {
+      "id": 82,
+      "originalTitle": "Sources: Jokic is Nuggets' only untouchable in trade talks",
+      "simpleTitle": "Nikola Jokic is the only player the Nuggets will not trade",
+      "simpleText": "Sources told ESPN that star center Nikola Jokic is the only player the Denver Nuggets are not willing to trade before the trade deadline on February 11. That means the other four key starters, Jamal Murray, Aaron Gordon, Christian Braun and Cameron Johnson, are all available to move. Jamal Murray is the biggest name; he is having a great season, scoring 25.9 points and making 5.3 assists per game, with career-best shooting numbers. The struggling Nuggets have a lot of big player contracts that are hard to move, because they are in the second salary 'apron', which limits their options. However, they did pick up a first-round draft pick from Cleveland this summer, which they can use to sweeten deals. 'You do not have to make a deal just to make a deal,' co-general manager Jon Wallace said. 'We can actually see what makes sense for the future.'",
+      "sourceName": "ESPN NBA",
+      "sourceUrl": "https://www.espn.com/nba/story/_/id/50792077/sourcesjokic-nuggets-only-untouchable-trade-talks",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 07:30:25 EST",
+      "category": "basketball"
+    },
+    {
+      "id": 83,
+      "originalTitle": "Wemby scores 15 of Spurs' last 16 points to close out Cavs",
+      "simpleTitle": "Victor Wembanyama's big fourth quarter seals Spurs win over Cavaliers",
+      "simpleText": "Victor Wembanyama scored 39 points and 12 rebounds to lead the San Antonio Spurs to a 117-113 win over the Cleveland Cavaliers on Tuesday night. This was the Spurs' fifth straight win. In the fourth quarter, Wembanyama scored 19 of his 39 points, including 15 of the team's last 16, and the Spurs took control late. Cleveland had led 111-107 with 3:28 left on a 3-pointer by Donovan Mitchell, but the Spurs and their star center took over. Stephon Castle added 23 points and a season-high 14 assists for San Antonio, who now have the best record in the NBA at 22-5. For Cleveland, James Harden scored 24 and Mitchell added 23. The Cavs have lost eight of their last nine and five straight at home.",
+      "sourceName": "ESPN NBA",
+      "sourceUrl": "https://www.espn.com/nba/story/_/id/50795586/victor-wembanyama-closes-cavaliers-19-fourth",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 07:30:25 EST",
+      "category": "basketball"
+    },
+    {
+      "id": 84,
+      "originalTitle": "McIlroy to design 2031 Ryder Cup course in Spain",
+      "simpleTitle": "Rory McIlroy to design the course for the 2031 Ryder Cup in Spain",
+      "simpleText": "Golf star Rory McIlroy is teaming up with famous course designer Gil Hanse to create the new championship course at Camiral, in Spain, for the 2031 Ryder Cup. This will be McIlroy's first time designing a golf course. The course is expected to open in late 2029, about two years before the Ryder Cup comes. He will also help build a short course, a putting course and practice areas. McIlroy has been part of the European Ryder Cup team eight times in a row. He will be 42 years old when the event is held in Spain. 'The Ryder Cup has given me some of the greatest moments of my career,' McIlroy said.",
+      "sourceName": "Sky Sports",
+      "sourceUrl": "https://www.skysports.com/golf/news/13624444/rory-mcilroy-to-design-2031-ryder-cup-venue-at-camiral-in-spain-alongside-golf-course-architect-gil-hanse",
+      "imageUrl": "https://e1.365dm.com/26/12/1920x1080/skysports-rory-mcilroy-golf_7425863.jpg?20261206092633",
+      "publishedAt": "Wed, 16 Dec 2026 12:30:00 GMT",
+      "category": "general"
+    },
+    {
+      "id": 85,
+      "originalTitle": "McIlroy to design 2031 Ryder Cup course in Spain (Sky Sports Golf)",
+      "simpleTitle": "Sky Sports Golf: McIlroy to design 2031 Ryder Cup course in Spain",
+      "simpleText": "Rory McIlroy will work alongside esteemed golf course architect Gil Hanse to design the venue for the 2031 Ryder Cup at Camiral on the Costa Brava in Spain. It will mark the first time the five-time Ryder Cup winner has designed a golf course, with McIlroy set to also lead the construction of a short course, a putting course and practice facilities at Camiral alongside the championship course. The new championship course is expected to be open late in 2029, allowing the venue around two years to mature before Team Europe and Team USA descend on the Catalunya venue to do battle.",
+      "sourceName": "Sky Sports Golf",
+      "sourceUrl": "https://www.skysports.com/golf/news/13624444/rory-mcilroy-to-design-2031-ryder-cup-venue-at-camiral-in-spain-alongside-golf-course-architect-gil-hanse",
+      "imageUrl": "https://e1.365dm.com/26/12/1920x1080/skysports-rory-mcilroy-golf_7425863.jpg?20261206092633",
+      "publishedAt": "Wed, 16 Dec 2026 12:30:00 GMT",
+      "category": "golf"
+    },
+    {
+      "id": 86,
+      "originalTitle": "Gang Green's Big Three: Weekly First Round Mock",
+      "simpleTitle": "Jets mock draft: how the team's three first-round picks would look this week",
+      "simpleText": "The New York Jets have three first-round draft picks this year, and a fan blog is mocking all three of them every week until the draft. This week the picks move around. Last week the Jets were choosing at picks 4, 11 and 12. This week it is 6, 9 and 12. The writer uses the NFL Mock Draft Database consensus big board as a guide for who could still be available at each pick, but it is only a guide, not a rule. For example, last week the plan was to take Missouri quarterback Austin Simmons with the 4th pick and Tennessee defensive tackle Xavier Gilliam with the 11th, but the order shifts each week as the board changes.",
+      "sourceName": "Yahoo NFL",
+      "sourceUrl": "https://sports.yahoo.com/nfl/articles/gang-green-big-three-weekly-123000263.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/236f7a677c267b7bdf4f671a722e7bd0.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:30:00 +0000",
+      "category": "american-football"
+    },
+    {
+      "id": 87,
+      "originalTitle": "Miami Dolphins news roundup: Draft order, Packers preview, offensive line update",
+      "simpleTitle": "Dolphins news: focus on winning the No. 1 draft pick in 2027",
+      "simpleText": "The Miami Dolphins landing the first overall pick in the 2027 NFL Draft continues to be the big topic around the team this week. If they keep that pick, what should they do with it? Is the Heisman Trophy-winning wide receiver Jeremiah Smith the must-take player many believe? Should they use it on a quarterback like Drew Mestemaker? Or should they trade back and add more picks as they keep rebuilding? Everything is up for consideration. Other Dolphins news includes a look at the team's Week 15 game against the Green Bay Packers, an update on the team's offensive line, and whether the team should keep giving quarterback Kyle McCord playing time over Malik Willis, who is still coming back from injury.",
+      "sourceName": "Yahoo NFL",
+      "sourceUrl": "https://sports.yahoo.com/nfl/articles/miami-dolphins-news-roundup-draft-123000822.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/605487ab2e5c01765181099de3c7050a.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:30:00 +0000",
+      "category": "american-football"
+    },
+    {
+      "id": 88,
+      "originalTitle": "Why Lions fans should vote Bears QB Caleb Williams to the Pro Bowl",
+      "simpleTitle": "Why Detroit Lions fans should vote Bears QB Caleb Williams to the Pro Bowl",
+      "simpleText": "In an unusual move, Detroit Lions fans are being asked to vote for the Chicago Bears' quarterback Caleb Williams to the Pro Bowl. The reason is tied to the salary cap. The Bears have been able to build a strong team because they do not have a big veteran quarterback contract weighing down their salary cap. This season, Williams is in the last two years of his rookie deal, and the Bears have already traded away their first-round draft picks in the next two drafts. This offseason, the Bears will likely use a team-choice option to keep Williams and extend him through 2028. The article makes the (playful) point that getting him to the Pro Bowl helps the Bears' case, and it also benefits the Lions, who will face the strong Bears again.",
+      "sourceName": "Yahoo NFL",
+      "sourceUrl": "https://sports.yahoo.com/nfl/articles/why-lions-fans-vote-bears-123000328.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/908bbe7d279f69ced82addb6ba4a0d63.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:30:00 +0000",
+      "category": "american-football"
+    },
+    {
+      "id": 89,
+      "originalTitle": "'It's Easy' - Enzo Maresca Explains Rayan Ait-Nouri's Manchester City Struggles as January Exit Looms",
+      "simpleTitle": "Maresca explains why Rayan Ait-Nouri is not playing much for Manchester City",
+      "simpleText": "Manchester City manager Enzo Maresca has explained why left-back Rayan Ait-Nouri has not been playing many minutes this season. Ait-Nouri came on at half-time in the 5-0 win over Bradford City in the Carabao Cup on Tuesday and scored within two minutes of the restart, helping City reach the cup semi-final. Maresca said his players who do not play much are 'probably not 100% happy and are thinking about leaving in January', but no one has told him they want to go. 'With Josko Gvardiol and Nico O'Reilly we have so many good players in that position,' Maresca said. Ait-Nouri joined City in June 2025 for about 31.8 million pounds.",
+      "sourceName": "Yahoo Soccer",
+      "sourceUrl": "https://sports.yahoo.com/soccer/articles/easy-enzo-maresca-explains-rayan-123000136.html",
+      "imageUrl": "https://media.zenfs.com/en/city_xtra_articles_863/6b39d669b9d4c225c015f2867fb034f6.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:30:00 +0000",
+      "category": "football"
+    },
+    {
+      "id": 90,
+      "originalTitle": "Rory McIlroy, Gil Hanse to design 2031 Ryder Cup host course in Spain",
+      "simpleTitle": "McIlroy and Gil Hanse will design the new course for the 2031 Ryder Cup",
+      "simpleText": "Ryder Cup Europe announced that Rory McIlroy will team up with renowned architect Gil Hanse and Jim Wagner to design the new championship course at Camiral in Spain that will host the 2031 Ryder Cup. The course is McIlroy's first design project and is scheduled to open in late 2029. 'It is an incredible honor to help design the course that will bring the Ryder Cup back to Spain, and I look forward to working with Gil and Jim, who are two of the finest golf course architects in the world,' McIlroy said. Beyond the main course, McIlroy will also help design a short course, a putting course and practice facilities at the 36-hole resort.",
+      "sourceName": "Yahoo Golf",
+      "sourceUrl": "https://sports.yahoo.com/golf/articles/rory-mcilroy-gil-hanse-design-122952457.html",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:29:52 +0000",
+      "category": "golf"
+    },
+    {
+      "id": 91,
+      "originalTitle": "Matchup rankings for Week 15: Should you trust Richardson, DeVonta Smith, Prescott?",
+      "simpleTitle": "Fantasy football Week 15: who should you start and sit?",
+      "simpleText": "Fantasy football experts have ranked the matchups for NFL Week 15 to help you decide which players to start and which to sit. The biggest decision point this week is whether to trust running back Jahmyr Gibbs, who is the No. 1 scoring running back in fantasy football, against the Minnesota Vikings defense. The Vikings are the toughest defense in the league against running backs this season. Gibbs is coming off a missed game with a minor ankle sprain, but in normal circumstances no one would bench such a productive scorer. He has already beaten this same defense once this season with 24.8 fantasy points, and he has had at least 19 touches in all 12 games he has played this season, so a healthy Gibbs should get a big workload again.",
+      "sourceName": "ESPN NFL",
+      "sourceUrl": "https://www.espn.com/fantasy/football/story/_/id/50792718/fantasy-football-rankings-start-sit-matchup-qb-rb-wr-te",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 07:29:06 EST",
+      "category": "american-football"
+    },
+    {
+      "id": 92,
+      "originalTitle": "Rankings for Week 15",
+      "simpleTitle": "Fantasy football rankings for Week 15",
+      "simpleText": "ESPN has published its weekly fantasy football player rankings for Week 15. These rankings are a combined opinion from eight fantasy experts in the standard (PPR) format and three experts in the more defensive-focused (IDP) format, plus extra rankings for 'superflex' lineups and for planning your playoff matchups. The expert panel includes Matt Bowen, Mike Clay, Tristan H. Cockcroft, Daniel Dopp, Eric Karabell, Liz Loza, Eric Moody and Field Yates. New rankings come out every Tuesday and are updated all week for news and fresh analysis. These ranks have been refreshed to take out players from Thursday's 49ers-Chargers game.",
+      "sourceName": "ESPN NFL",
+      "sourceUrl": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26main-49797082/fantasy-football-rankings-2026-qb-rb-wr-te-dst",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 07:29:06 EST",
+      "category": "american-football"
+    },
+    {
+      "id": 93,
+      "originalTitle": "TEN things to look out for during Festive Fixtures - Premier League",
+      "simpleTitle": "Ten things to watch during the Premier League festive season",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Premier League",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQdThiYXdKQTBNQzktbFpERVJYcFhyQk5jMWluTTNwNl9PcXVyWEhmdU9mekJVTk9xblRrbFBhNF9qbWlMenFfOS0xSUZUc2FNMU80aUtfTHp2dGJQUnE0bHkxUEczYjdCWGJJZmVEemhabTkwR3JXQzZOR1VRbF9xLUIzc3daT2tMMnQ2cEFPeWhPNm9UbnZ4dUJHdUc?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:27:39 GMT",
+      "category": "football"
+    },
+    {
+      "id": 94,
+      "originalTitle": "West Ham latest: Stability will help lead Hammers to promotion says Parker",
+      "simpleTitle": "West Ham latest transfer news",
+      "simpleText": "[UNAVAILABLE - the original Sky Sports live blog was offline when fetched, so the full text could not be retrieved]",
+      "status": "unavailable",
+      "sourceName": "Sky Sports Football",
+      "sourceUrl": "https://www.skysports.com/football/live-blog/11095/13210475/west-ham-latest-news",
+      "imageUrl": "https://e0.365dm.com/26/11/1920x1080/skysports-efl-championship_7395604.jpg?20261103095817",
+      "publishedAt": "Wed, 16 Dec 2026 12:25:00 GMT",
+      "category": "football"
+    },
+    {
+      "id": 95,
+      "originalTitle": "Newcastle United announce plan to build new stadium",
+      "simpleTitle": "Newcastle United announce plan to build a new stadium",
+      "simpleText": "Newcastle United have announced that building a new stadium is the club's 'preferred direction' for the future. St James' Park has been the club's home for all of its 134-year history. The owners started a stadium study in 2023 and on Wednesday confirmed the preferred site is the planned St James' Quarter, a new city-centre area that includes St James' Park and land just north of it. Research the club paid for suggests the rebuild could add more than 2 billion pounds to the UK economy and create more than 26,000 jobs. The plan is to build a 'world-class stadium' while St James' Park 'remains fully operational'. The club stressed it is 'not a final decision' and it will carry out public consultation and a fan survey in the new year. Club chief executive David Hopkinson said: 'We have a preferred direction, not a finished plan.' The current St James' Park holds 52,000 people, making it the 13th biggest stadium in the UK.",
+      "sourceName": "BBC Sport",
+      "sourceUrl": "https://www.bbc.co.uk/sport/football/articles/cjqlqnxe06xlo?at_medium=RSS&at_campaign=rss",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/49ac/live/975b3870-f94a-11f1-91f0-89536d3253f4.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:24:05 GMT",
+      "category": "general"
+    },
+    {
+      "id": 96,
+      "originalTitle": "Rory McIlroy to co-design Ryder Cup host course with Gil Hanse",
+      "simpleTitle": "Rory McIlroy is making his start as a golf course designer in Spain",
+      "simpleText": "Golf star Rory McIlroy, the Masters champion, is taking on his first project as a golf course designer. He has agreed to co-design the course in Spain that will host the 2031 Ryder Cup. He will work with the famous designer Gil Hanse and Hanse's longtime partner Jim Wagner. The course is part of the Camiral resort, which is about 50 miles northeast of Barcelona, and it is owned by Irish businessman Denis O'Brien, a long-time friend of McIlroy. McIlroy and Hanse looked at the site last week and plan to start work in early 2027. The course is expected to open in 2029, two years before the Ryder Cup comes. 'It is obviously a big project to take on as your first dive into this world, but I have a lot of comfort in that I am doing it with Gil, and it will be an educational process for me too along the way,' McIlroy said.",
+      "sourceName": "Yahoo Golf",
+      "sourceUrl": "https://sports.yahoo.com/golf/articles/rory-mcilroy-co-design-ryder-122024699.html",
+      "imageUrl": "https://media.zenfs.com/en/usa_today_sports_golfweek_articles_635/ece7ce9c569b5adc3bd04ffc0d19f99e.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:20:24 +0000",
+      "category": "golf"
+    },
+    {
+      "id": 97,
+      "originalTitle": "Man City news: Fringe players impress but Phil Foden's worries continue - BBC",
+      "simpleTitle": "Man City news: Fringe players impress but Phil Foden's worries continue",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Premier League",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4wZ2F5ZjA0clBHSUVKTlI5aW1zZGlLdGV0dnIwMXlOSHppMGtZSGhLX0JjTXJxand5Q2pZTWVRd2lBR1VNRDdrdzBoeVl3MVJuWWp5ZTJhZndSZXJ6Q1NINlBTMTJKX3Jy?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:19:00 GMT",
+      "category": "football"
+    },
+    {
+      "id": 98,
+      "originalTitle": "Nikola Jokić, Ja Morant ejected in heated Nuggets-Trail Blazers game",
+      "simpleTitle": "Jokic and Morant both ejected in heated Nuggets-Blazers game",
+      "simpleText": "Heads clashed between Denver Nuggets center Nikola Jokic and Portland Trail Blazers guard Ja Morant during a physical game on Tuesday. The argument ended with the Blazers' bench rushing onto the court to pull the players apart. With less than three minutes left, both Jokic and Morant got technical fouls and were sent off after a series of hard plays. At one point, Morant pushed Jokic from behind, and Jokic kicked back just below Morant's waist. Before the ejections, Jokic had 30 points, 5 rebounds and 6 assists in the Nuggets' 120-111 win. Morant finished with 21 points and 7 rebounds. Portland coach Micah Nori said: 'I think that when things get out of hand earlier and things get a little bit out of control, then players take matters into their own hands.'",
+      "sourceName": "Yahoo NBA",
+      "sourceUrl": "https://sports.yahoo.com/nba/articles/nikola-joki-ja-morant-ejected-121858321.html",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:18:58 +0000",
+      "category": "basketball"
+    },
+    {
+      "id": 99,
+      "originalTitle": "Cherries hope for seventh time lucky in quarter-finals",
+      "simpleTitle": "Bournemouth hope their seventh cup quarter-final goes their way",
+      "simpleText": "Bournemouth will try to make history on Wednesday when they travel to Anfield for their Carabao Cup quarter-final. It will be the seventh time the 'Cherries' have reached the quarter-finals of a major cup competition (the FA Cup or the EFL Cup), but they are still waiting for their first win at that stage in either tournament. BBC Sport looks back at their six previous attempts. The first was in 1956-57, when Bournemouth and Boscombe Athletic lost 2-1 to Manchester United in the FA Cup quarter-finals, the year before the Munich air disaster. Since then, they have had five more tries, including a 1-3 loss to Liverpool in the 2014-15 EFL Cup. Now they hope this time is different.",
+      "sourceName": "Yahoo Soccer",
+      "sourceUrl": "https://sports.yahoo.com/soccer/articles/cherries-hope-seventh-time-lucky-081913290.html",
+      "imageUrl": "https://media.zenfs.com/en/bbc_us_articles_995/62bbfd05afaaa450a5abc512e90282b8.jpg_up.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:18:30 +0000",
+      "category": "football"
+    },
+    {
+      "id": 100,
+      "originalTitle": "'It still feels like the beginning'",
+      "simpleTitle": "Arsenal's Jurrien Timber signs new long-term deal: 'It still feels like the beginning'",
+      "simpleText": "Jurrien Timber has signed a new long-term contract with Arsenal that runs until 2031. The Netherlands defender joined the club from Ajax in 2023 and has made more than 100 appearances. On the club's website, Timber said: 'It is hard to explain. It is almost a bit like the first time when I signed. It still feels like I signed for my dream club. When I first joined, I wanted to win big prizes. I wanted to play in the Premier League. I wanted to play for Arsenal with the best players and also develop as a player myself and as a person. When I spoke with the manager before I came to Arsenal, everything sounded so good. When I came, it was even better. I can't believe I have been here for so long. It still feels like the beginning.'",
+      "sourceName": "Yahoo Soccer",
+      "sourceUrl": "https://sports.yahoo.com/soccer/articles/still-feels-beginning-105422688.html",
+      "imageUrl": "https://media.zenfs.com/en/bbc_us_articles_995/d56cfacc211e9d2153fb82c9996b8821.jpg_up.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:18:19 +0000",
+      "category": "football"
+    }
+  ]
+}

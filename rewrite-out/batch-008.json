@@ -1,0 +1,232 @@
+{
+  "batch": 8,
+  "rewrittenAt": "2026-12-17T16:10:00+01:00",
+  "rules": "Simple English rewrite for the Sporteefied news app. Facts kept accurate; jargon explained; single quotes used inside prose; source + link kept for attribution. Items whose body could not be retrieved are marked 'unavailable'.",
+  "items": [
+    {
+      "id": 144,
+      "originalTitle": "Newcastle to explore development of new 'world-class' stadium",
+      "simpleTitle": "Newcastle plan to explore building a new stadium to replace St James' Park",
+      "simpleText": "Newcastle United's board has approved plans to explore building a new 'world-class' stadium to replace St James' Park, where the club has played since 1892. The new stadium would be on the land of the current stadium and the area to the north, in a proposed new city-centre district called the St James' Quarter. The club stresses this is not a final decision. The new stadium would have a capacity of at least 66,000, making it the second-biggest club ground in the country. It would cost more than 1 billion pounds and be finished in the early 2030s. Research the club paid for suggests the rebuild could add 2 billion pounds to the UK economy and create more than 26,000 jobs. The club says it is open to views from its fans and will consult them.",
+      "sourceName": "Sky Sports",
+      "sourceUrl": "https://www.skysports.com/football/news/13624403/newcastle-united-have-revealed-plans-to-explore-building-a-new-world-class-stadium-to-replace-st-james-park",
+      "imageUrl": "https://e1.365dm.com/26/12/1920x1080/skysports-st-james-park-newcastle_7434485.jpg?20261216120638",
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 GMT",
+      "category": "general"
+    },
+    {
+      "id": 146,
+      "originalTitle": "Newcastle to explore development of new 'world-class' stadium (Sky Sports Football)",
+      "simpleTitle": "Newcastle plan to explore a new stadium to replace St James' Park",
+      "simpleText": "Newcastle United's board has backed plans to explore building a new stadium in the St James' Quarter area, which includes the current home ground and space to the north. The club says this is not a final decision, but it believes a new stadium is the right thing to do. The new stadium would have a capacity of at least 66,000, making it the second-biggest club ground in the country. It would cost more than 1 billion pounds and be finished in the early 2030s. Research suggests the rebuild could boost the UK economy by 2 billion pounds and create more than 26,000 jobs.",
+      "sourceName": "Sky Sports Football",
+      "sourceUrl": "https://www.skysports.com/football/news/13624403/newcastle-united-have-revealed-plans-to-explore-building-a-new-world-class-stadium-to-replace-st-james-park",
+      "imageUrl": "https://e1.365dm.com/26/12/1920x1080/skysports-st-james-park-newcastle_7434485.jpg?20261216120638",
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 GMT",
+      "category": "football"
+    },
+    {
+      "id": 148,
+      "originalTitle": "Newcastle to explore development of new 'world-class' stadium (Sky Sports Premier League)",
+      "simpleTitle": "Newcastle plan to explore a new stadium to replace St James' Park",
+      "simpleText": "Newcastle United's board has backed plans to explore building a new stadium in the St James' Quarter area. The club says this is not a final decision, but it believes a new stadium is the right thing to do. The new stadium would have a capacity of at least 66,000, making it the second-biggest club ground in the country. It would cost more than 1 billion pounds and be finished in the early 2030s. Research suggests the rebuild could boost the UK economy by 2 billion pounds and create more than 26,000 jobs.",
+      "sourceName": "Sky Sports Premier League",
+      "sourceUrl": "https://www.skysports.com/football/news/13624403/newcastle-united-have-revealed-plans-to-explore-building-a-new-world-class-stadium-to-replace-st-james-park",
+      "imageUrl": "https://e1.365dm.com/26/12/1920x1080/skysports-st-james-park-newcastle_7434485.jpg?20261216120638",
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 GMT",
+      "category": "football"
+    },
+    {
+      "id": 149,
+      "originalTitle": "Chicago Cubs history unpacked — December 16",
+      "simpleTitle": "What happened on December 16 in baseball history",
+      "simpleText": "A look back at what happened on December 16 in baseball history. In 1905, the Cubs traded players to Brooklyn to get outfielder Jimmy Sheckard, who would become an important player for the National League champions over the next few years. In 1974, an arbitrator ruled in favor of pitcher Jim Hunter in a dispute with the Oakland team over an unpaid insurance premium, which made him a free agent. In 1982, Tom Seaver was traded back to the Mets from the Reds. In 1983, George Steinbrenner fired Billy Martin as the New York Yankees manager for the third time and replaced him with Yogi Berra. The article also notes today is the birthday of Tyler Chatwood.",
+      "sourceName": "Yahoo MLB",
+      "sourceUrl": "https://sports.yahoo.com/mlb/articles/chicago-cubs-history-unpacked-december-120000042.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/71b5141af93d256c058263f4c0af7a95.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 +0000",
+      "category": "baseball"
+    },
+    {
+      "id": 150,
+      "originalTitle": "Orioles news: Chris Bassitt says he plans to pitch in 2027",
+      "simpleTitle": "Orioles news: Chris Bassitt says he plans to pitch in 2027",
+      "simpleText": "Former Orioles pitcher Chris Bassitt has said he plans to keep pitching in 2027. The article also looks at the ongoing Major League Baseball (MLB) lockout, where the players and owners have stopped negotiating and there is no season yet. It also checks in with former Orioles closer Chris Ray. The writer says he is mentally ready for the off-season, as December is more than half over, but he still cares about the lockout because watching and writing about baseball is a joy, and the MLB version of the game is the best.",
+      "sourceName": "Yahoo MLB",
+      "sourceUrl": "https://sports.yahoo.com/mlb/articles/orioles-news-chris-bassitt-says-120000112.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/6679c97c72e7f344526dc0bcdff42713.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 +0000",
+      "category": "baseball"
+    },
+    {
+      "id": 151,
+      "originalTitle": "Phillies news: Rob Segedin, Aidan Miller, Paul Skenes",
+      "simpleTitle": "Phillies news: Rob Segedin promoted, Paul Skenes wants a move",
+      "simpleText": "Here are the Philadelphia Phillies stories you need to know. Rob Segedin has been promoted to run the Phillies' player development system. The team's new signings before the baseball lockout may need to be careful if young player Aidan Miller improves quickly. On the wider baseball news, it seems pitcher Paul Skenes has no interest in staying in Pittsburgh. 'I want to win,' he said. The article also mentions that there is now a women's baseball page on the website Baseball Reference, and it asks what a baseball version of basketball's Victor Wembanyama might look like.",
+      "sourceName": "Yahoo MLB",
+      "sourceUrl": "https://sports.yahoo.com/mlb/articles/phillies-news-rob-segedin-aidan-120000963.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/24f4966c455e14285c5ecc8eb1482378.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 +0000",
+      "category": "baseball"
+    },
+    {
+      "id": 152,
+      "originalTitle": "Remember a Brewer: Jonathan Villar",
+      "simpleTitle": "Remember a Brewer: Jonathan Villar's short but memorable time in Milwaukee",
+      "simpleText": "This article remembers Jonathan Villar, a player who came to the Milwaukee Brewers as a 25-year-old who had never played 100 games or faced the ball 300 times in a season. Before that, he had moved back and forth between the top minor-league level and the big leagues. But the Brewers, coming off a disappointing season, were a team in transition and needed a new shortstop. Villar ended up having a very memorable season for Milwaukee, which stands out in his career. The article looks at how the Brewers found him and what he did during his short time with the team.",
+      "sourceName": "Yahoo MLB",
+      "sourceUrl": "https://sports.yahoo.com/mlb/articles/remember-brewer-jonathan-villar-120000786.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/4aedd32242fa17a068ef4e43c36496ad.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 +0000",
+      "category": "baseball"
+    },
+    {
+      "id": 153,
+      "originalTitle": "Can Commanders offense build off of running success vs Texans and deliver complete performance against Falcons on Sunday?",
+      "simpleTitle": "Can the Commanders build on their running success?",
+      "simpleText": "The Washington Commanders are looking to build on their strong running game from the win over the Houston Texans, when they rushed for 252 yards, and give a complete performance against the 3-10 Atlanta Falcons on Sunday. The article, from a fan community, also looks at other Commanders news. For example, rookie linebacker Sonny Styles continued his strong rookie year against the Texans, with eight tackles and a key interception. The big question is whether quarterback Jayden Daniels and the passing game can step up to match the running attack, so the team can win against a weak Atlanta side.",
+      "sourceName": "Yahoo NFL",
+      "sourceUrl": "https://sports.yahoo.com/nfl/articles/commanders-offense-build-off-running-120000295.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/664e888ea87f71c8cbf39e7dc36b5d00.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 +0000",
+      "category": "american-football"
+    },
+    {
+      "id": 154,
+      "originalTitle": "Cowboys news: Troy Aikman developing ESPN documentary about 90s squad",
+      "simpleTitle": "Troy Aikman is developing an ESPN documentary about the 1990s Cowboys",
+      "simpleText": "Former Dallas Cowboys quarterback Troy Aikman is teaming up with ESPN to develop a documentary series about the 1990s Cowboys team, the squad that won three Super Bowls. It will look at that dynasty through the eyes of their star quarterback. Aikman's current five-year deal with the network is set to end after he calls Super Bowl 61 with Joe Buck in February, but he will continue to work with ESPN on a separate deal for the Cowboys documentary. The network has been working on a multi-part Cowboys project for many years.",
+      "sourceName": "Yahoo NFL",
+      "sourceUrl": "https://sports.yahoo.com/nfl/articles/cowboys-news-troy-aikman-developing-120000788.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/c57ccae43ce528cbc803ed5a61d18edb.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 +0000",
+      "category": "american-football"
+    },
+    {
+      "id": 155,
+      "originalTitle": "New York Jets News: The end of the Jarvis Brownlee Jr. 'Era'",
+      "simpleTitle": "Jets waive cornerback Jarvis Brownlee Jr.",
+      "simpleText": "The New York Jets have released former starting cornerback Jarvis Brownlee Jr. On Tuesday, December 15, they waived him after he had been a healthy scratch (a player who is fit but is left out on purpose) for the last month. The decision to move on was not totally surprising, because his job had been taken by the rookie D'Angelo Ponds. Brownlee appeared in 15 games for the Jets and made five starts. In that time he had two pass deflections, a forced fumble, a sack, three tackles for loss and 52 total tackles. The article points out that the Jets quickly found out why the Tennessee Titans had moved on from him in their trade.",
+      "sourceName": "Yahoo NFL",
+      "sourceUrl": "https://sports.yahoo.com/nfl/articles/york-jets-news-end-jarvis-120000144.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/1add5bddccd6c158ae57fa2383f88ffa.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 +0000",
+      "category": "american-football"
+    },
+    {
+      "id": 156,
+      "originalTitle": "NFL Secret Superstars: 3 surprise NFC standouts from Week 14",
+      "simpleTitle": "Three underrated NFC players who stood out in Week 14",
+      "simpleText": "Football expert Doug Farrar has picked three surprise players from the NFC (one of the two halves of the league) who stood out in Week 14. The idea is that the players who really make plays are often the ones people do not know well. For example, the Washington team finally got their running game working, a Carolina tight end was too fast for the New Orleans Saints to stop, and a young receiver from a smaller school is growing up quickly in Tampa Bay. The article explains why each of these three players deserves more attention this week.",
+      "sourceName": "Yahoo NFL",
+      "sourceUrl": "https://sports.yahoo.com/nfl/articles/nfl-secret-superstars-3-surprise-120000108.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/acc4cc13a21696df8c9bdc88be8f0022.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 +0000",
+      "category": "american-football"
+    },
+    {
+      "id": 157,
+      "originalTitle": "NFL Secret Superstars: 3 underrated AFC standouts from Week 14",
+      "simpleTitle": "Three underrated AFC players who stood out in Week 14",
+      "simpleText": "Football expert Doug Farrar has looked at the game film and picked three underrated players from the AFC (the other half of the league) who stood out in Week 14. The article explains why each of these three players deserves more attention this week, looking at what they did on the field that did not get much praise. The superstars may get all the attention, but it is often the lesser-known players who make the important plays when they are needed.",
+      "sourceName": "Yahoo NFL",
+      "sourceUrl": "https://sports.yahoo.com/nfl/articles/nfl-secret-superstars-3-underrated-120000648.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/21d3fd276274f595eedcb3269024fea7.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 +0000",
+      "category": "american-football"
+    },
+    {
+      "id": 158,
+      "originalTitle": "Saints sign former Cowboys RB Jaydon Blue to the practice squad",
+      "simpleTitle": "Saints sign former Cowboys running back Jaydon Blue to the practice squad",
+      "simpleText": "The New Orleans Saints have signed former Dallas Cowboys running back Jaydon Blue to their practice squad. The practice squad is where teams keep extra players to get them ready. Blue was picked by the Cowboys in the fifth round of the 2025 draft out of the University of Texas. In his first year he played in five games, rushing for 129 yards and one touchdown. After being released by Dallas in August 2026, he joined the Philadelphia Eagles, where he spent time on the main team and the practice squad. Now the Saints have added another young, useful player to their running game, who can also help on special teams.",
+      "sourceName": "Yahoo NFL",
+      "sourceUrl": "https://sports.yahoo.com/nfl/articles/saints-sign-former-cowboys-rb-120000694.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/c9411b0ea44b8836ab290def71b4bd66.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 +0000",
+      "category": "american-football"
+    },
+    {
+      "id": 159,
+      "originalTitle": "Tennessee Titans news: Moving forward to Colts matchup",
+      "simpleTitle": "Titans look ahead to their game against the Colts",
+      "simpleText": "The Tennessee Titans are looking ahead to their Week 15 game against the Indianapolis Colts. The two teams may be out of the running for a playoff spot, but a game against a rival team from the same division always raises the intensity in December. The article also lists today's Titans news, including a look at three players the team has good reason to cut this off-season and three they should bring back. Coach Robert Saleh also explained some confusing decisions the team made.",
+      "sourceName": "Yahoo NFL",
+      "sourceUrl": "https://sports.yahoo.com/nfl/articles/tennessee-titans-news-moving-forward-120000754.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/216808710091c955e229ab10af13c5f6.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 +0000",
+      "category": "american-football"
+    },
+    {
+      "id": 160,
+      "originalTitle": "Five players who could still be awarded Australian Open wildcards, including Serena Williams",
+      "simpleTitle": "Serena Williams and four others in the running for Australian Open wildcards",
+      "simpleText": "The Australian Open is coming up, but the full list of players has not been confirmed because several 'wildcards' have not been given out yet. A wildcard is a spot in the tournament that is given to a player who did not earn it through the usual qualifying. There are five Australian Open wildcards still available. Tennis legend Serena Williams is very likely among the players being considered. After being away from the sport for almost four years, Williams made a great comeback this season and even got a wildcard at Wimbledon. Her sister and fellow legend Venus Williams, who has also used wildcards to come back, is another name that could get a spot. The organizers have a long list of players they are choosing between.",
+      "sourceName": "Yahoo Tennis",
+      "sourceUrl": "https://sports.yahoo.com/tennis/articles/five-players-could-still-awarded-120000342.html",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 +0000",
+      "category": "tennis"
+    },
+    {
+      "id": 141,
+      "originalTitle": "After a harrowing USC debut, NBA players help spark Alijah Arenas' revival",
+      "simpleTitle": "NBA players help spark Alijah Arenas' revival after his USC debut",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - NBA",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTlVubE9BMU1NNlZOYXF0VGJJS3B2RzgzeHZ4eHRTaUxxeWRHZnpuT3FQUmx5ZHVqdVBFaFcxOHF4TThPOXdzTlg3eXMzZ3lQTUJFaVhNRElZTGgyUEZVZ2xkZ1VyZ3JtWkxEVk9makoxNl95RllSLWVrUlI0VlFaOWxHWU5MQnZVSG9lQlFNSXowbUF1cmdCanJQeHNPYUo1ZlVEdHc2aw?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 GMT",
+      "category": "basketball"
+    },
+    {
+      "id": 142,
+      "originalTitle": "NBA Power Rankings: Every team's most impactful bench player",
+      "simpleTitle": "NBA Power Rankings: every team's most impactful bench player",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - NBA",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNalNVYUo2ZVVQWnZrb2V2YUg2UjVmNEJSVGpTck1fd3FRQzczOFpLOU4tR3pZTjhuUVptVFFoWER3YzBQakVSYk5MZWJlUGlWY1kyRWpfb0t4SG1xSF9GYkwwamI1SkhsVWFqeUVaOW9INUJRNUlrSTZBRmhkbjEzVnlJM0pGaG5XaS1WOGN3?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 GMT",
+      "category": "basketball"
+    },
+    {
+      "id": 143,
+      "originalTitle": "Serena Williams among five possible Australian Open wildcard recipients",
+      "simpleTitle": "Serena Williams among five possible Australian Open wildcards",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Tennis",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOSmpJRWE4Wlc0QkhiRl9tNWh2by02MDA4WG1yenp2Sk1fRGQtc0dZWlY5UDdtZGlYNnVPUERubFQtUVRjdG93VlUwM1NiWmg0UGRhZG1WTjA2SG5zeXVSVEFYMExXOTZ0elR4MWxqbVVmY3U3Sk9nNGJ2d2RNbVp2N3VkQzV3OW1mVkU3UzQ1WmZldEcxN3hvdjJzeUZDQXdBNTJSYVdqR3ZST1NpRUJaNnYzSUktZTZzYVlXQ3lMc1dZUjhhaHUxemVWQWxNQ0k?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 GMT",
+      "category": "tennis"
+    },
+    {
+      "id": 145,
+      "originalTitle": "Newcastle latest: Have your say as reasons behind new stadium revealed",
+      "simpleTitle": "Newcastle latest: new stadium news",
+      "simpleText": "[UNAVAILABLE - the original Sky Sports live blog was offline when fetched, so the full text could not be retrieved]",
+      "status": "unavailable",
+      "sourceName": "Sky Sports Football",
+      "sourceUrl": "https://www.skysports.com/football/live-blog/11095/13025496/newcastle-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+      "imageUrl": "https://e1.365dm.com/26/10/1920x1080/skysports-newcastle-united_7365666.jpg?20261001114104",
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 GMT",
+      "category": "football"
+    },
+    {
+      "id": 147,
+      "originalTitle": "Newcastle latest: Have your say as reasons behind new stadium revealed (Premier League)",
+      "simpleTitle": "Newcastle latest: new stadium news",
+      "simpleText": "[UNAVAILABLE - the original Sky Sports live blog was offline when fetched, so the full text could not be retrieved]",
+      "status": "unavailable",
+      "sourceName": "Sky Sports Premier League",
+      "sourceUrl": "https://www.skysports.com/football/live-blog/11661/13025496/newcastle-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+      "imageUrl": "https://e1.365dm.com/26/10/1920x1080/skysports-newcastle-united_7365666.jpg?20261001114104",
+      "publishedAt": "Wed, 16 Dec 2026 12:00:00 GMT",
+      "category": "football"
+    }
+  ]
+}
