@@ -1,0 +1,232 @@
+{
+  "batch": 29,
+  "rewrittenAt": "2026-12-17T20:35:00+01:00",
+  "rules": "Simple English rewrite for the Sporteefied news app. Facts kept accurate; jargon explained; single quotes used inside prose; source + link kept for attribution. Items whose body could not be retrieved are marked 'unavailable'.",
+  "items": [
+    {
+      "id": 561,
+      "originalTitle": "Who will hoist the Heisman in 2027? A way-too-early list",
+      "simpleTitle": "Who might win next year's top college football award",
+      "simpleText": "One sports writer has put together a very early list of the players most likely to win the Heisman Trophy next year - the most famous individual award in American college football, given to the best player in the country. This year's award went to one player, and the writer looks at who might do it in a year's time. Because so many of the strong players will move on to the professional league next year, the list focuses on the younger players who will still be in college. It includes a wide receiver (the player who catches the ball) from a top team and a quarterback (the player who throws the ball) from another.",
+      "sourceName": "ESPN College Football",
+      "sourceUrl": "https://www.espn.com/college-football/story/_/id/50744698/way-too-early-look-2027-heisman-trophy-race",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 22:20:17 EST",
+      "category": "american-football"
+    },
+    {
+      "id": 562,
+      "originalTitle": "Tiger Woods' recent return gave me a different kind of hope",
+      "simpleTitle": "A famous golfer's return was not good, but was still meaningful",
+      "simpleText": "A very famous golfer, Tiger Woods, recently returned to competition at a small tournament, and his golf was not good - as expected, given his age. But one writer says what made the return worth watching was something else. Woods was more open and friendly in interviews than he had been in years. He was clearer in his thinking and more thoughtful. For the writer, that honesty was the real story of the comeback, not his golf scores.",
+      "sourceName": "Yahoo Golf",
+      "sourceUrl": "https://sports.yahoo.com/golf/articles/tiger-woods-recent-return-gave-031807063.html",
+      "imageUrl": "https://media.zenfs.com/en/golf_articles_613/1678f8983bf46b2c6814392b035546e5",
+      "publishedAt": "Wed, 16 Dec 2026 03:18:07 +0000",
+      "category": "golf"
+    },
+    {
+      "id": 563,
+      "originalTitle": "MMA Junkie rankings, Dec. 15: BMF champ Diego Lopes makes lightweight splash",
+      "simpleTitle": "Two fighters climb the rankings after big wins",
+      "simpleText": "Two mixed martial arts (a fighting sport) fighters moved up the official rankings after a big event. One fighter knocked out a former champion in just 58 seconds to win a belt in a weight class called BMF (a title that stands for the best non-champion in a division). He then jumped to No. 4 at the lightweight weight. Another famous fighter also knocked out his opponent in the co-main event, which earned him a spot in the heavyweight rankings at No. 4. These were the biggest ranking changes of the night.",
+      "sourceName": "Yahoo MMA",
+      "sourceUrl": "https://sports.yahoo.com/mma/articles/mma-junkie-rankings-dec-15-031516684.html",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 03:15:16 +0000",
+      "category": "mma"
+    },
+    {
+      "id": 564,
+      "originalTitle": "Tage Thompson scores on a breakaway in OT and Sabres beat Flames 4-3 after blowing late lead",
+      "simpleTitle": "A hockey player scores an overtime winner from a fast break",
+      "simpleText": "One ice hockey team beat another 4-3 in overtime (extra time after a draw). The winning goal came when a player raced forward by himself (called a breakaway) and scored with just under two minutes left in overtime. It was his 20th goal of the season. His team had been leading 3-1 late in the game, but the other team came back to tie it before overtime decided the match.",
+      "sourceName": "Yahoo NHL",
+      "sourceUrl": "https://sports.yahoo.com/nhl/articles/tage-thompson-scores-breakaway-ot-031316052.html",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 03:13:16 +0000",
+      "category": "ice-hockey"
+    },
+    {
+      "id": 565,
+      "originalTitle": "House passes Protect College Sports Act to put Senate on clock to decide its fate",
+      "simpleTitle": "A bill to protect college sports passes one house of parliament",
+      "simpleText": "One house of the U.S. Congress passed a bill that would set new federal rules for college sports (the organized sports played by university teams). It passed 218-205. This is the first time that house has approved such sweeping (very wide-reaching) legislation for college athletics. Now the other house, the Senate, has to approve the changed version of the bill before the end of the year, or it will die when a new Congress begins in January. Supporters said: 'The Senate must now act quickly and send this bill to the President's desk before the end of the year. We owe it to student athletes, schools and the millions of fans who love college sports.'",
+      "sourceName": "CBS Sports",
+      "sourceUrl": "https://www.cbssports.com/college-football/news/protect-college-sports-act-passes-house-of-representatives-senate-ncaa/",
+      "imageUrl": "https://sportshub.cbsistatic.com/i/2026-12-16/5ab08955-f9f4-4448-80ea-cdcaf11a549a/gettyimages-2295283853-1.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 03:11:50 +0000",
+      "category": "general"
+    },
+    {
+      "id": 566,
+      "originalTitle": "NBA buzz: Latest news, updates and intel for the season",
+      "simpleTitle": "A running page of the latest basketball trade news",
+      "simpleText": "This is a constantly updated page of news about the professional basketball league as the trade deadline approaches. The deadline, when teams must stop swapping players with each other, is February 11. With more than a quarter of the season done, teams now know who they are and what they are missing, so the page tracks which clubs will move first. It also includes a podcast discussion of which teams in the eastern half of the league are serious championship contenders, and the drama around one team's TV deal.",
+      "sourceName": "ESPN NBA",
+      "sourceUrl": "https://www.espn.com/nba/story/_/id/50028196/2026-27-nba-buzz-latest-live-updates-news-intel-trades-deals",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 22:11:21 EST",
+      "category": "basketball"
+    },
+    {
+      "id": 567,
+      "originalTitle": "Mika Zibanejad scores late winner as Rangers rally for 3-2 win over Devils",
+      "simpleTitle": "A last-second goal ends a 10-game winning run",
+      "simpleText": "One ice hockey team beat another 3-2, with the winning goal scored with just 12.5 seconds left in the game. The goal ended the other team's run of 10 straight wins. Two players scored in the final period to tie the scores, and then a third player poked the ball past the goalkeeper to win it. The winning team had lost three of its previous four games before this win.",
+      "sourceName": "Yahoo NHL",
+      "sourceUrl": "https://sports.yahoo.com/nhl/articles/mika-zibanejad-scores-winner-rangers-031045625.html",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 03:10:45 +0000",
+      "category": "ice-hockey"
+    },
+    {
+      "id": 568,
+      "originalTitle": "JJ Peterka's goal in closing seconds of OT lifts Bruins past Panthers, 4-3",
+      "simpleTitle": "A hockey player scores in the final seconds of overtime",
+      "simpleText": "One ice hockey team came back to beat another 4-3 in overtime. The winning goal was scored with just three seconds left in the extra time. A player collected the puck near his own goal area, raced forward on his own, and flipped it over the other side's goalkeeper to win the game. Another player had earlier tied the scores (with one goal of his own season) to bring the team back after they were two goals down in the final period.",
+      "sourceName": "Yahoo NHL",
+      "sourceUrl": "https://sports.yahoo.com/nhl/articles/jj-peterkas-goal-closing-seconds-030759386.html",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 03:07:59 +0000",
+      "category": "ice-hockey"
+    },
+    {
+      "id": 569,
+      "originalTitle": "Where to watch Liverpool vs. Bournemouth prediction: Live stream EFL Carabao Cup, picks, kickoff time, lineups",
+      "simpleTitle": "How to watch a cup match and what to expect",
+      "simpleText": "One football (soccer) team will host another in a cup competition match. Both teams have lost their last few games, so a win would lift their spirits. The team in charge of the home side is a coach who recently took over. The winner will book a place in the cup semifinals, one step closer to winning the trophy. The article tells readers when the game kicks off, where to watch it (on a streaming service), and what the bettors are predicting. It also notes that neither team is in great form, so expect a close game.",
+      "sourceName": "CBS Sports",
+      "sourceUrl": "https://www.cbssports.com/soccer/news/where-to-watch-liverpool-vs-bournemouth-prediction-live-stream-efl-carabao-cup-picks-kickoff-time-lineups/",
+      "imageUrl": "https://sportshub.cbsistatic.com/i/2026-12-16/7ca06de0-3e20-4b67-a8cd-fb04e00a7dc4/gettyimages-2309658999.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 03:03:48 +0000",
+      "category": "general"
+    },
+    {
+      "id": 571,
+      "originalTitle": "Usman Nurmagomedov to UFC? Free Agent Hints at Good News",
+      "simpleTitle": "A fighter hints at soon joining the biggest MMA organization",
+      "simpleText": "A free-agent (a fighter not under contract with any organization) lightweight (a weight class) fighter has hinted that good news is coming, which suggests he may soon sign with the UFC (the biggest mixed martial arts organization in the world). He became free after finishing out his contract with a rival group. There was a freeze (a rule that only lets him talk to one organization) that is now over, so he can now talk to other groups. On social media he wrote: 'For those who love me, it's good news. For those who don't, it's sad news. But it's all for the better.'",
+      "sourceName": "Yahoo MMA",
+      "sourceUrl": "https://sports.yahoo.com/mma/articles/usman-nurmagomedov-ufc-free-agent-025633181.html",
+      "imageUrl": "https://media.zenfs.com/en/heavy_214/ce421ab1b2c725128e82585c891ddc14.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 02:56:33 +0000",
+      "category": "mma"
+    },
+    {
+      "id": 572,
+      "originalTitle": "Penguins/Lightning Recap: Pens survive rough stuff, beat Tampa 6-2",
+      "simpleTitle": "A detailed game-by-game recap of a hockey match",
+      "simpleText": "One ice hockey team beat another 6-2, surviving a rough start. The recap (a minute-by-minute account) describes how the winning team's first goal was actually taken away because the ball had gone out of the area (a rule called offside) before coming back in. Despite that, they came back to win comfortably. The article also notes one player from the losing team played as a forward (a scoring position) instead of his usual defensive role because of injuries.",
+      "sourceName": "Yahoo NHL",
+      "sourceUrl": "https://sports.yahoo.com/nhl/articles/penguins-lightning-recap-pens-survive-025511543.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/699b998a06482fbf78cee1dcd0a22cb5.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 02:55:11 +0000",
+      "category": "ice-hockey"
+    },
+    {
+      "id": 573,
+      "originalTitle": "Mariners announce 2027 coaching staff",
+      "simpleTitle": "A baseball team names its coaches for next season",
+      "simpleText": "One baseball team has announced the group of coaches (the people who teach and lead the players) for next season. A new manager (the head coach) will lead the team. There are just four coaches returning in their old roles, mostly on the pitching side (the coaches who work with the players who throw the ball). There are also two coaches coming back to the team after working elsewhere, and three more who are being promoted to new roles.",
+      "sourceName": "Yahoo MLB",
+      "sourceUrl": "https://sports.yahoo.com/mlb/articles/mariners-announce-2027-coaching-staff-024829931.html",
+      "imageUrl": "https://media.zenfs.com/en/sb_nation_articles_115/20537042ae3f785198bff28fdff018b4.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 02:48:29 +0000",
+      "category": "baseball"
+    },
+    {
+      "id": 574,
+      "originalTitle": "Are we witnessing the best WR season in NFL history? Barnwell puts context on Jaxon Smith-Njigba",
+      "simpleTitle": "Is one football player having the best season ever?",
+      "simpleText": "One American football player, a wide receiver (the player who catches the ball), is having a season so good that fans are chanting 'MVP' (most valuable player) at his games. He has 95 catches for 1,548 yards and 14 touchdowns (six-point scores) through 13 games. The article looks at whether this is truly the greatest season by a wide receiver in the history of the sport, and whether it could earn him the league's top individual award. It compares his numbers against players from past eras, using advanced measuring tools to make fair comparisons across different time periods.",
+      "sourceName": "ESPN NFL",
+      "sourceUrl": "https://www.espn.com/nfl/story/_/id/50770766/jaxon-smith-njigba-best-wr-season-ever-receiving-record-week-14",
+      "imageUrl": null,
+      "publishedAt": "Tue, 15 Dec 2026 21:45:20 EST",
+      "category": "american-football"
+    },
+    {
+      "id": 575,
+      "originalTitle": "Egor Demin's confidence will go a long way in answering big Nets question",
+      "simpleTitle": "A young basketball player's confidence is key to a team's rebuild",
+      "simpleText": "One basketball team, in the middle of rebuilding (rebuilding its squad with younger players), sees a young player's confidence as a top priority. The player has been struggling to shoot the ball well, and experts say the problem is more in his mind than his technique. His last two good games are helping restore his belief. A teammate said: 'It's important for him to experience the highs and lows... Just happy he was able to have a game like this. This is huge for his confidence.' A confident version of this player would be very valuable for the team's long-term plans.",
+      "sourceName": "Yahoo NBA",
+      "sourceUrl": "https://sports.yahoo.com/nba/articles/egor-demin-confidence-long-way-024427800.html",
+      "imageUrl": "https://media.zenfs.com/en/ny_post_sports_articles_389/3a9847677925924c7715b3c4e4f8cc93.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 02:44:27 +0000",
+      "category": "basketball"
+    },
+    {
+      "id": 576,
+      "originalTitle": "Nuggets vs. Trail Blazers picks, odds, prediction",
+      "simpleTitle": "Prediction and betting numbers for a basketball game",
+      "simpleText": "One basketball team will host another in a division (a group of teams in the same region) match. The home team is trying to end a run of three straight losses, while the visiting team is just one game behind in the league table. One player from the home team will miss the game because of a shoulder injury. The betting markets (where people place predictions) put the odds of the visitors winning at about 54%, with the home team at 47% - making it a closely matched game.",
+      "sourceName": "CBS Sports",
+      "sourceUrl": "https://www.cbssports.com/prediction/news/nuggets-vs-trail-blazers-picks-odds-prediction-use-the-polymarket-promo-code-cbssports-and-get-a-25-bonus-dec-15/",
+      "imageUrl": "https://sportshub.cbsistatic.com/i/2026-11-11/f8948333-b37a-429d-8f5f-2c96701d8432/nikola-jokic.jpg",
+      "publishedAt": "Wed, 16 Dec 2026 02:40:18 +0000",
+      "category": "general"
+    },
+    {
+      "id": 570,
+      "originalTitle": "Erik Karlsson scores early empty-netter as Penguins beat Lightning 6-2",
+      "simpleTitle": "A hockey player scores a strange early empty-net goal (duplicate)",
+      "simpleText": "Same story as item 515 (ESPN version) and 534. One ice hockey team beat another 6-2. A player scored a strange goal just 52 seconds into the final period, when the losing team took its goalkeeper off the ice to get an extra attacker. That left no one guarding the goal, and the player raced down the ice to score into the empty net - one of the earliest such goals in the league's history.",
+      "status": "duplicate",
+      "sourceName": "Yahoo NHL",
+      "sourceUrl": "https://sports.yahoo.com/nhl/articles/erik-karlsson-scores-early-empty-025920233.html",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 02:59:20 +0000",
+      "category": "ice-hockey"
+    },
+    {
+      "id": 577,
+      "originalTitle": "IOC recommends 38 disciplines for Brisbane 2032, with golf and equestrian left waiting",
+      "simpleTitle": "The Olympic committee recommends sports for a future Games",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Athletics",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE54X0tteHNfNjdXeGt2d0hVMFRjck9lcG8wNFNSLXhBRHEwNlc2VXJvVDluNXhSd0RZamlLbnF3VWNxbUdHTjdxRmV5LTdTQVBfc01JTGZnZTFDeUNNYU9SUGFlYWRjRVNmMGc?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 02:39:20 GMT",
+      "category": "athletics"
+    },
+    {
+      "id": 578,
+      "originalTitle": "Writers' picks: Dream Champions League ties",
+      "simpleTitle": "Dream match-ups for a football cup competition",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Champions League",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPUklPcnJicFpVRFIzaHRQVEpGR2NNTlNDdldWM2diVTJsM25TMzFaMkRIMzF3eFc2NWNKQzVJU1FoRFNtNHFZT0FhbXJiX0tMQTU0LUVXYWQtZU1SdDhJU0wza2RORl9YWWhzODBOWHNwdFVmYjdnVnZsTU95MWdlWHBkNVo4RThwQVo4?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 02:39:00 GMT",
+      "category": "football"
+    },
+    {
+      "id": 579,
+      "originalTitle": "Cricket Video - Australia Women vs South Africa Women 15th Match 2027 Match Highlights",
+      "simpleTitle": "Highlights from a women's cricket match",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Cricket",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPV1BqaklMN0FwOFJKZ1JwZFFTNC1ybjlGV2djRGp3RXhUeGE0Z3FiTzlLNU9RRnFNZmh6RFRRUU5xVHBGN3JlQ1lGQzl5bmdpMzhnTTRyb3dvaEU0VXl0WkFEOUhCQkxlOEVpQjZVTUhqQ1gwUEhmVFRFZ3JiNnBnQzNQYk00Y3RIRGJqZkUtdEl3cEhjOXVDSkpHd0VDRzVSOWJrbHRuTWxsZEU?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 02:34:58 GMT",
+      "category": "cricket"
+    },
+    {
+      "id": 580,
+      "originalTitle": "Why the Japanese Grand Prix is special",
+      "simpleTitle": "Why one car race is special",
+      "simpleText": "[UNAVAILABLE - original full text could not be retrieved from the source]",
+      "status": "unavailable",
+      "sourceName": "Google News - Formula 1",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQQXR3ekFsVzNKYjYyYjZGSG84YmRIUFRUN20wczVFd25SaGRGVGZxaXl6M3VKUWhjWUJCTVFDTVFJM1FJSUhvLWZmYlZESXVpbmFGTHFZTlAtcHE2TmJkdDZlUEhSakpzeENDZGF2ZDRZVE5UaW5RbU1vUG1jeWVuRndNTnB3QmExM2xjRENEYmNuVGhPMUFPN3hFb1Y4ajliTEFhUEV2aWo0LTViYnlsWUo1WTVxMjFjNk50elhyRUNxcGZKbjkxbW00dzBJOFZqMGc?oc=5",
+      "imageUrl": null,
+      "publishedAt": "Wed, 16 Dec 2026 02:34:08 GMT",
+      "category": "formula-1"
+    }
+  ]
+}
