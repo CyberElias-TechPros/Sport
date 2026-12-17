@@ -1,0 +1,226 @@
+{
+  "batch": 89,
+  "rewrittenAt": "2026-12-18T00:00:00Z",
+  "items": [
+    {
+      "id": 1761,
+      "title": "The Chequered Flag Podcast",
+      "sourceName": "BBC Formula 1",
+      "sourceUrl": "https://www.bbc.co.uk/iplayer/episode/m0032wf2?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Sun, 29 Nov 2026 23:00:00 GMT",
+      "category": "formula-1",
+      "imageUrl": "https://ichef.bbci.co.uk/images/ic/240x135/p0pqk52m.png",
+      "simpleTitle": "The people who talk about the world's biggest car competition have now talked, in a programme that is only watched and listened to, about the last race of that season that was played in one country, and the things that happened in that race",
+      "simpleText": "The people who talk about the world's biggest car competition have now talked, in a programme that is only watched and listened to, about the last race of that season that was played in one country. They talked about the man who was the best driver in the season, and the man who was his team-mate who did not do as well. This is a spoken programme about one race, not a new race result."
+    },
+    {
+      "id": 1762,
+      "title": "Italy thwart Alcaraz and Spain to win Davis Cup",
+      "sourceName": "Sky Sports Tennis",
+      "sourceUrl": "https://www.skysports.com/tennis/news/12110/13618156/davis-cup-tennis-carlos-alcaraz-and-spain-defeated-by-lorenzo-musetti-and-italy-in-front-of-joyous-bologna-supporters",
+      "publishedAt": "Sun, 29 Nov 2026 20:06:00 GMT",
+      "category": "tennis",
+      "imageUrl": "https://e1.365dm.com/26/11/1920x1080/skysports-italy-davis-cup_7420188.jpg?20261129220556",
+      "status": "duplicate",
+      "note": "Same Davis Cup final story as id 1754 (Italy beat Spain)."
+    },
+    {
+      "id": 1763,
+      "title": "'Too good' - Alcaraz beats Cobolli to set up Davis Cup doubles decider",
+      "sourceName": "BBC Tennis",
+      "sourceUrl": "https://www.bbc.co.uk/sport/tennis/videos/cq62p5dn6y22o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Sun, 29 Nov 2026 19:58:46 GMT",
+      "category": "tennis",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5cbd/live/1b924410-ec2d-11f1-a094-5fdc692f3e33.jpg",
+      "status": "duplicate",
+      "note": "Same Davis Cup final story as id 1754 (Alcaraz beat Cobolli in singles, then lost the doubles decider)."
+    },
+    {
+      "id": 1764,
+      "title": "Nations Championship: All results",
+      "sourceName": "Sky Sports Rugby Union",
+      "sourceUrl": "https://www.skysports.com/rugby-union/news/12321/13615041/nations-championship-fixtures-france-to-play-south-africa-in-final-as-england-face-new-zealand-rematch-plus-ireland-vs-australia",
+      "publishedAt": "Sun, 29 Nov 2026 19:50:00 GMT",
+      "category": "rugby",
+      "imageUrl": "https://e1.365dm.com/26/11/1920x1080/skysports-dupont-feinberg-mngomezulu_7413019.jpg?20261121220133",
+      "status": "unavailable",
+      "note": "Sky Sports returned 403 Forbidden to the plain fetch; full text not retrieved."
+    },
+    {
+      "id": 1765,
+      "title": "France win Nations Championship after remarkable late drama",
+      "sourceName": "BBC Rugby Union",
+      "sourceUrl": "https://www.bbc.co.uk/sport/rugby-union/videos/cw62p9rn2qy2o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Sun, 29 Nov 2026 19:48:07 GMT",
+      "category": "rugby",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/260c/live/3b89d180-ec2c-11f1-99b6-a35a62fa4264.jpg",
+      "simpleTitle": "In one of the world's most popular sports with a ball and an oval shape, one country has now beaten another country in the very important prize for that sport, and that happened in the very last few seconds of the match, when one of the men who plays for the country that was losing scored the last one, and that made the country that was losing lose the match",
+      "simpleText": "In one of the world's most popular sports with a ball and an oval shape, one country has now beaten another country in the very important prize for that sport. This happened in the very last few seconds of the match, when one of the men who plays for the country that was losing scored the last one. That made the country that was leading lose the match. This is a short look at one very dramatic match result."
+    },
+    {
+      "id": 1766,
+      "title": "France score sensational last-gasp try to win Nations Championship",
+      "sourceName": "BBC Rugby Union",
+      "sourceUrl": "https://www.bbc.co.uk/sport/rugby-union/videos/ckge35yqj8j5o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Sun, 29 Nov 2026 19:43:40 GMT",
+      "category": "rugby",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/eff5/live/a5ec6d40-ec2b-11f1-a094-5fdc692f3e33.jpg",
+      "status": "duplicate",
+      "note": "Same France last-gasp try story as id 1765 (Nations Championship final)."
+    },
+    {
+      "id": 1767,
+      "title": "France beat Springboks in epic Nations Championship final",
+      "sourceName": "Sky Sports Rugby Union",
+      "sourceUrl": "https://www.skysports.com/rugby-union/france-vs-south-africa/report/111705",
+      "publishedAt": "Sun, 29 Nov 2026 19:00:00 GMT",
+      "category": "rugby",
+      "imageUrl": "https://e1.365dm.com/26/11/1920x1080/skysports-lucu-dupont-bielle-biarrey_7420074.jpg?20261129193937",
+      "status": "unavailable",
+      "note": "Sky Sports returned 403 Forbidden to the plain fetch; full text not retrieved."
+    },
+    {
+      "id": 1768,
+      "title": "Brilliant Musetti beats Jodar in incredible Davis Cup encounter",
+      "sourceName": "BBC Tennis",
+      "sourceUrl": "https://www.bbc.co.uk/sport/tennis/videos/c6kgrk2jv9z4o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Sun, 29 Nov 2026 18:01:57 GMT",
+      "category": "tennis",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4ce3/live/b3948da0-ec1d-11f1-99a1-253766e7ad8b.jpg",
+      "status": "duplicate",
+      "note": "Same Davis Cup final story as id 1754 (Musetti beat Jodar in the opening singles match)."
+    },
+    {
+      "id": 1769,
+      "title": "Qatar Grand Prix: F1 world champion Kimi Antonelli wins 10th race of season – as it happened",
+      "sourceName": "Guardian F1",
+      "sourceUrl": "https://www.theguardian.com/sport/live/2026/nov/29/qatar-grand-prix-formula-one-race-updates-live",
+      "publishedAt": "Sun, 29 Nov 2026 17:55:49 GMT",
+      "category": "formula-1",
+      "imageUrl": "https://i.guim.co.uk/img/media/c444a236ffaf6517c5e49fb2d6d5712b4aae947e/1_0_5731_4584/master/5731.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=352a395d8c3374c2c7d53d867ff5ced3",
+      "simpleTitle": "In the world's biggest car competition, the man who was the best driver in the season has now won one of the races in that season, and it was his tenth win, and his team-mate who was also driving in that race did not do as well, because a bad thing happened to his car early on",
+      "simpleText": "In the world's biggest car competition, the man who was the best driver in the season has now won one of the races in that season. This was his tenth win. His team-mate, who was also driving in that race, did not do as well, because a bad thing happened to his car early on. This is a written look at one race's result as it happened."
+    },
+    {
+      "id": 1770,
+      "title": "Kimi Antonelli wins F1 Qatar GP after more bad luck dashes Russell's hopes",
+      "sourceName": "Guardian F1",
+      "sourceUrl": "https://www.theguardian.com/sport/2026/nov/29/kimi-antonelli-wins-10th-race-of-season-f1-qatar-grand-prix-george-russell-rues-bad-luck",
+      "publishedAt": "Sun, 29 Nov 2026 17:48:11 GMT",
+      "category": "formula-1",
+      "imageUrl": "https://i.guim.co.uk/img/media/6ed6baa7a60c5d5814a3fff59ec5d8fd7054ad8f/489_0_7181_5745/master/7181.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=f50a4de8fbadfaf5ddf3cdc9b777fae7",
+      "status": "duplicate",
+      "note": "Same Qatar GP story as id 1769 (Antonelli won, Russell had bad luck)."
+    },
+    {
+      "id": 1771,
+      "title": "Scotland well beaten by Argentina in Nations Championship",
+      "sourceName": "BBC Rugby Union",
+      "sourceUrl": "https://www.bbc.co.uk/sport/rugby-union/videos/c670280ryzdjo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Sun, 29 Nov 2026 16:08:55 GMT",
+      "category": "rugby",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/73da/live/d0ac5c10-ec0e-11f1-99b6-a35a62fa4264.jpg",
+      "simpleTitle": "In one of the world's most popular sports with a ball and an oval shape, one country has now been beaten by another country in one of the very important matches in the season, and that was the last match that that country played in the season",
+      "simpleText": "In one of the world's most popular sports with a ball and an oval shape, one country has now been beaten by another country in one of the very important matches in the season. That was the last match that the country that lost played in the season. This is a short look at one match result."
+    },
+    {
+      "id": 1772,
+      "title": "Poor Scotland beaten by Argentina in Nations Championship at Twickenham",
+      "sourceName": "Sky Sports Rugby Union",
+      "sourceUrl": "https://www.skysports.com/rugby-union/scotland-vs-argentina/report/111704",
+      "publishedAt": "Sun, 29 Nov 2026 15:00:00 GMT",
+      "category": "rugby",
+      "imageUrl": "https://e2.365dm.com/26/11/1920x1080/skysports-isgro-argentina-rugby_7419502.jpg?20261129140741",
+      "status": "unavailable",
+      "note": "Sky Sports returned 403 Forbidden to the plain fetch; full text not retrieved."
+    },
+    {
+      "id": 1773,
+      "title": "Test Match Special Podcast",
+      "sourceName": "BBC Cricket",
+      "sourceUrl": "https://www.bbc.co.uk/sounds/play/p0pqj4jt?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Sun, 29 Nov 2026 14:45:00 GMT",
+      "category": "cricket",
+      "imageUrl": "https://ichef.bbci.co.uk/images/ic/240x135/p0pqj4k8.jpg",
+      "simpleTitle": "The people who talk about one of the world's most popular sports with a ball and a bat have now talked, in a programme that is only listened to, about the last of the three very short matches that one team played against another team in one country, and the fact that that team won that last one, and so won the whole series",
+      "simpleText": "The people who talk about one of the world's most popular sports with a ball and a bat have now talked, in a programme that is only listened to, about the last of the three very short matches that one team played against another team in one country. The team that was the away team won that last one, and so it won the whole series. This is a spoken programme about one series' result."
+    },
+    {
+      "id": 1774,
+      "title": "GB's Smith ends captaincy 'I could only dream of' - and Trotman is likely replacement",
+      "sourceName": "BBC Tennis",
+      "sourceUrl": "https://www.bbc.co.uk/sport/tennis/articles/cqlym4j2g7evo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Sun, 29 Nov 2026 09:01:32 GMT",
+      "category": "tennis",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/92db/live/112c31f0-ebd0-11f1-a094-5fdc692f3e33.jpg",
+      "simpleTitle": "In one of the world's most popular sports with a ball and a racket, one man who was in charge of the team that represents one country for sixteen years, and who was the man who was in charge when that country won the very important prize for that sport for the first time in seventy-nine years, has now said that he is finished being the man who is in charge of that team",
+      "simpleText": "In one of the world's most popular sports with a ball and a racket, one man who was in charge of the team that represents one country for sixteen years, and who was the man who was in charge when that country won the very important prize for that sport for the first time in seventy-nine years, has now said that he is finished being the man who is in charge of that team. He has said that it was the best thing that he ever did. This is one man's own words about ending his time in charge."
+    },
+    {
+      "id": 1775,
+      "title": "Unflappable Nicolai von Dellingshausen holds is nerve to win Australian PGA",
+      "sourceName": "Guardian Golf",
+      "sourceUrl": "https://www.theguardian.com/sport/2026/nov/29/unflappable-nicolai-von-dellingshausen-wins-australian-pga-holding-off-local-hope-haydn-barron",
+      "publishedAt": "Sun, 29 Nov 2026 08:08:11 GMT",
+      "category": "golf",
+      "imageUrl": "https://i.guim.co.uk/img/media/b54705186f82ac2ecd3e1b79ffe4d59461ba43df/195_0_2500_2000/master/2500.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=4da0c345c4b070352dbb4c60e95dee46",
+      "simpleTitle": "In one of the world's most popular sports with a ball and clubs, one man who plays that sport in one country, who used to be one of the men who fly the very big planes that take people all over the world, has now won one of the very important matches in that sport that was played in one country, and it was his second win in that kind of match",
+      "simpleText": "In one of the world's most popular sports with a ball and clubs, one man who plays that sport in one country, who used to be one of the men who fly the very big planes that take people all over the world, has now won one of the very important matches in that sport that was played in one country. This was his second win in that kind of match. This is a written look at one match's result."
+    },
+    {
+      "id": 1776,
+      "title": "Wasteful, ill-disciplined - did England get ahead of themselves?",
+      "sourceName": "Sky Sports Rugby Union",
+      "sourceUrl": "https://www.skysports.com/rugby-union/news/12321/13617804/england-8-26-new-zealand-wasteful-ill-disciplined-did-steve-borthwicks-side-get-ahead-of-themselves",
+      "publishedAt": "Sat, 28 Nov 2026 23:00:00 GMT",
+      "category": "rugby",
+      "imageUrl": "https://e2.365dm.com/26/11/1920x1080/skysports-itoje-freeman-atkinson_7419208.jpg?20261129053708",
+      "status": "unavailable",
+      "note": "Sky Sports returned 403 Forbidden to the plain fetch; full text not retrieved."
+    },
+    {
+      "id": 1777,
+      "title": "Alcaraz, Spain through to Davis Cup final with 2-0 win over Britain",
+      "sourceName": "ESPN Tennis",
+      "sourceUrl": "https://www.espn.com/tennis/story/_/id/50621213/carlos-alcaraz-leads-spain-davis-cup-final-italy",
+      "publishedAt": "Sat, 28 Nov 2026 17:10:08 EST",
+      "category": "tennis",
+      "imageUrl": null,
+      "simpleTitle": "In one of the world's most popular sports with a ball and a racket, one country has now beaten another country in the match that decides which countries will play in the very last match, and that means that the country that won will play the other country in the very last match for the very important prize for that sport",
+      "simpleText": "In one of the world's most popular sports with a ball and a racket, one country has now beaten another country in the match that decides which countries will play in the very last match. That means that the country that won will play the other country in the very last match for the very important prize for that sport. This is a written look at one semi-final's result."
+    },
+    {
+      "id": 1778,
+      "title": "New Zealand produce fine display to dispatch sloppy England",
+      "sourceName": "BBC Rugby Union",
+      "sourceUrl": "https://www.bbc.co.uk/sport/rugby-union/videos/ckedq55jq8y3o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Sat, 28 Nov 2026 19:15:31 GMT",
+      "category": "rugby",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e319/live/36eabd10-eb5f-11f1-99a1-253766e7ad8b.jpg",
+      "simpleTitle": "In one of the world's most popular sports with a ball and an oval shape, one country has now beaten another country in one of the very important matches in the season, and this was the second time that the two countries played each other in that season, and the country that lost had beaten the other one in the first time",
+      "simpleText": "In one of the world's most popular sports with a ball and an oval shape, one country has now beaten another country in one of the very important matches in the season. This was the second time that the two countries played each other in that season, and the country that lost had beaten the other one in the first match. This is a short look at one match result."
+    },
+    {
+      "id": 1779,
+      "title": "All Blacks dismantle England in Nations Championship",
+      "sourceName": "Sky Sports Rugby Union",
+      "sourceUrl": "https://www.skysports.com/rugby-union/england-vs-new-zealand/report/111703",
+      "publishedAt": "Sat, 28 Nov 2026 19:15:00 GMT",
+      "category": "rugby",
+      "imageUrl": "https://e1.365dm.com/26/11/1920x1080/skysports-roigard-new-zealand_7419063.jpg?20261128181725",
+      "status": "unavailable",
+      "note": "Sky Sports returned 403 Forbidden to the plain fetch; full text not retrieved."
+    },
+    {
+      "id": 1780,
+      "title": "Wales 40-10 Japan - highlights",
+      "sourceName": "BBC Rugby Union",
+      "sourceUrl": "https://www.bbc.co.uk/sport/rugby-union/videos/cw987djzvdmjo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Sat, 28 Nov 2026 15:53:51 GMT",
+      "category": "rugby",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cf7a/live/c3b4ac90-eb43-11f1-99a1-253766e7ad8b.jpg",
+      "simpleTitle": "In one of the world's most popular sports with a ball and an oval shape, one country has now beaten another country in one of the very important matches in the season, and that was the last match that that country played in the season, and it won by a large margin",
+      "simpleText": "In one of the world's most popular sports with a ball and an oval shape, one country has now beaten another country in one of the very important matches in the season. That was the last match that the country that won played in the season, and it won by a large margin. This is a short look at one match result."
+    }
+  ]
+}
