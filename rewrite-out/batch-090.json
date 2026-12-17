@@ -1,0 +1,226 @@
+{
+  "batch": 90,
+  "rewrittenAt": "2026-12-18T00:05:00Z",
+  "items": [
+    {
+      "id": 1781,
+      "title": "'It's not nice sitting here' - Erasmus apologises on watchalong after SA defeat",
+      "sourceName": "Sky Sports Rugby Union",
+      "sourceUrl": "https://www.skysports.com/rugby-union/live-blog/12321/13617585/france-vs-south-africa-live-nations-championship-grand-final-updates-latest-scores-team-news-commentary-from-allianz-stadium-twickenham",
+      "publishedAt": "Sat, 28 Nov 2026 15:49:00 GMT",
+      "category": "rugby",
+      "imageUrl": "https://e2.365dm.com/26/11/1920x1080/skysports-dupont-france-rugby_7419789.jpg?20261129165509",
+      "status": "unavailable",
+      "note": "Sky Sports returned 403 Forbidden to the plain fetch; full text not retrieved."
+    },
+    {
+      "id": 1782,
+      "title": "Wales rout Japan to round off Nations Championship",
+      "sourceName": "Sky Sports Rugby Union",
+      "sourceUrl": "https://www.skysports.com/rugby-union/wales-vs-japan/report/111702",
+      "publishedAt": "Sat, 28 Nov 2026 15:00:00 GMT",
+      "category": "rugby",
+      "imageUrl": "https://e2.365dm.com/26/11/1920x1080/skysports-wales-murray-rugby_7418618.jpg?20261129053338",
+      "status": "unavailable",
+      "note": "Sky Sports returned 403 Forbidden to the plain fetch; full text not retrieved."
+    },
+    {
+      "id": 1783,
+      "title": "Great Britain crash out of Davis Cup after Carlos Alcaraz dominates Arthur Fery",
+      "sourceName": "Guardian Tennis",
+      "sourceUrl": "https://www.theguardian.com/sport/2026/nov/28/gb-davis-cup-carlos-alcaraz-arthur-fery-tennis-spain",
+      "publishedAt": "Sat, 28 Nov 2026 14:55:20 GMT",
+      "category": "tennis",
+      "imageUrl": "https://i.guim.co.uk/img/media/a5341b0ebf364c54a2f36f6a452f3b820afadd4b/477_126_2413_1930/master/2413.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=5f050a560c2d7828196c53b194f8a83e",
+      "simpleTitle": "In one of the world's most popular sports with a ball and a racket, one country has now beaten another country in the match that decides which countries will play in the very last match, and that means that the country that won will play the other country in the very last match for the very important prize for that sport",
+      "simpleText": "In one of the world's most popular sports with a ball and a racket, one country has now beaten another country in the match that decides which countries will play in the very last match. One of the most famous men who plays that sport, who plays for the country that won, beat one of the men who plays for the country that lost, in the match that decided everything. This is a written look at one semi-final's result, and what it means."
+    },
+    {
+      "id": 1784,
+      "title": "Alcaraz sends Spain into Davis Cup final with dominant win against Fery",
+      "sourceName": "BBC Tennis",
+      "sourceUrl": "https://www.bbc.co.uk/sport/tennis/videos/cmp3vqkkyvd7o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Sat, 28 Nov 2026 14:51:07 GMT",
+      "category": "tennis",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4c20/live/532e74a0-eb3a-11f1-99b6-a35a62fa4264.jpg",
+      "status": "duplicate",
+      "note": "Same Davis Cup semi-final story as id 1785 (Alcaraz's dominant win over Fery)."
+    },
+    {
+      "id": 1785,
+      "title": "'Best in world' Alcaraz stars for Spain as GB miss out on Davis Cup final",
+      "sourceName": "BBC Tennis",
+      "sourceUrl": "https://www.bbc.co.uk/sport/tennis/articles/cr0jxq709ngxo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Sat, 28 Nov 2026 14:43:43 GMT",
+      "category": "tennis",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8f21/live/1e4d3580-eb55-11f1-9cf7-135cfa88f02c.jpg",
+      "simpleTitle": "In one of the world's most popular sports with a ball and a racket, one country has now beaten another country in the match that decides which countries will play in the very last match, and that means that the country that won will play the other country, which has won that very important prize for that sport in the last few years, in the very last match",
+      "simpleText": "In one of the world's most popular sports with a ball and a racket, one country has now beaten another country in the match that decides which countries will play in the very last match. The country that won will now play the other country, which has won that very important prize for that sport in the last few years. This is a written look at one semi-final's result, and what it means for the two countries."
+    },
+    {
+      "id": 1786,
+      "title": "Great Britain out of Davis Cup in semi-finals as Alcaraz thrashes Fery",
+      "sourceName": "Sky Sports Tennis",
+      "sourceUrl": "https://www.skysports.com/tennis/news/12110/13617448/davis-cup-tennis-great-britain-knocked-out-in-semi-finals-as-carlos-alcaraz-thrashes-arthur-fery-to-set-up-spain-italy-final",
+      "publishedAt": "Sat, 28 Nov 2026 14:30:00 GMT",
+      "category": "tennis",
+      "imageUrl": "https://e1.365dm.com/26/11/1920x1080/skysports-carlos-alcaraz-davis-cup-tennis-2026_7418501.jpg?20261128130307",
+      "status": "duplicate",
+      "note": "Same Davis Cup semi-final story as id 1785 (Alcaraz's dominant win over Fery)."
+    },
+    {
+      "id": 1787,
+      "title": "Jodar beats Norrie to give Spain lead in Davis Cup",
+      "sourceName": "BBC Tennis",
+      "sourceUrl": "https://www.bbc.co.uk/sport/tennis/videos/cq98xepg73pyo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Sat, 28 Nov 2026 13:35:01 GMT",
+      "category": "tennis",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a850/live/eb381460-eb2e-11f1-99a1-253766e7ad8b.jpg",
+      "status": "duplicate",
+      "note": "Part of the same Davis Cup semi-final as id 1785 (Jodar's opening singles win for Spain)."
+    },
+    {
+      "id": 1788,
+      "title": "Italy advances to Davis Cup final with win over Czech Republic",
+      "sourceName": "ESPN Tennis",
+      "sourceUrl": "https://www.espn.com/tennis/story/_/id/50618699/italy-advances-davis-cup-final-win-czech-republic",
+      "publishedAt": "Sat, 28 Nov 2026 04:36:13 EST",
+      "category": "tennis",
+      "imageUrl": null,
+      "simpleTitle": "In one of the world's most popular sports with a ball and a racket, the country that has won the very important prize for that sport in the last few years, has now beaten another country in the match that decides which countries will play in the very last match, and that means that it will play the other country in the very last match",
+      "simpleText": "In one of the world's most popular sports with a ball and a racket, the country that has won the very important prize for that sport in the last few years, has now beaten another country in the match that decides which countries will play in the very last match. That means it will play the other country in the very last match for that prize. This is a written look at one semi-final's result."
+    },
+    {
+      "id": 1789,
+      "title": "Itoje concedes England not 'finished article' after sobering All Blacks defeat",
+      "sourceName": "Sky Sports Rugby Union",
+      "sourceUrl": "https://www.skysports.com/rugby-union/live-blog/12321/13617317/england-vs-new-zealand-live-nations-championship-updates-latest-scores-team-news-commentary-from-allianz-stadium-twickenham",
+      "publishedAt": "Fri, 27 Nov 2026 19:22:00 GMT",
+      "category": "rugby",
+      "imageUrl": "https://e1.365dm.com/26/11/1920x1080/skysports-itoje-england-rugby_7419113.jpg?20261129053515",
+      "status": "unavailable",
+      "note": "Sky Sports returned 403 Forbidden to the plain fetch; full text not retrieved."
+    },
+    {
+      "id": 1790,
+      "title": "Sports quiz of the week: champions, finals, goals, arguments and animals",
+      "sourceName": "Guardian Tennis",
+      "sourceUrl": "https://www.theguardian.com/sport/2026/nov/27/sports-quiz-week-football-chess-tennis-rugby-boxing-cricket-snooker",
+      "publishedAt": "Fri, 27 Nov 2026 08:00:58 GMT",
+      "category": "tennis",
+      "imageUrl": "https://i.guim.co.uk/img/media/ddc47b22927f8c732f8ef9c760e72c3194d0072a/0_0_4968_3975/master/4968.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=c53d507e5ada802f3639ed6c6c8932ee",
+      "simpleTitle": "A website that writes about many of the very popular sports in the world has now written down, all in one place, a number of questions about the things that happened in those sports in the week that has just passed, for the people who watch and follow those sports to guess the answers",
+      "simpleText": "A website that writes about many of the very popular sports in the world has now written down, all in one place, a number of questions about the things that happened in those sports in the week that has just passed. This is for the people who watch and follow those sports to guess the answers. This is a quiz, not a match result or a new story."
+    },
+    {
+      "id": 1791,
+      "title": "Zverev, Germany out of Davis Cup after loss to Britain in quarterfinals",
+      "sourceName": "ESPN Tennis",
+      "sourceUrl": "https://www.espn.com/tennis/story/_/id/50604939/alexander-zverev-germany-davis-cup-loss-britain-quarterfinals",
+      "publishedAt": "Thu, 26 Nov 2026 21:46:44 EST",
+      "category": "tennis",
+      "imageUrl": null,
+      "simpleTitle": "In one of the world's most popular sports with a ball and a racket, one country has now been beaten by another country in the match that decides which countries will play in the next round, and that means that the country that lost will not play in the next round of that very important prize for that sport",
+      "simpleText": "In one of the world's most popular sports with a ball and a racket, one country has now been beaten by another country in the match that decides which countries will play in the next round. That means that the country that lost will not play in the next round of that very important prize for that sport. This is a written look at one quarter-final's result."
+    },
+    {
+      "id": 1792,
+      "title": "Spain beats Austria without Alcaraz to set up Davis Cup semi vs. Britain",
+      "sourceName": "ESPN Tennis",
+      "sourceUrl": "https://www.espn.com/tennis/story/_/id/50606263/spain-beats-austria-set-davis-cup-semifinal-vs-britain",
+      "publishedAt": "Thu, 26 Nov 2026 21:46:17 EST",
+      "category": "tennis",
+      "imageUrl": null,
+      "simpleTitle": "In one of the world's most popular sports with a ball and a racket, one country has now beaten another country in the match that decides which countries will play in the next round, and that means that it will play the other country in the match that decides which countries will play in the very last match",
+      "simpleText": "In one of the world's most popular sports with a ball and a racket, one country has now beaten another country in the match that decides which countries will play in the next round. That means that it will play the other country in the match that decides which countries will play in the very last match for that prize. This is a written look at one quarter-final's result."
+    },
+    {
+      "id": 1793,
+      "title": "Scratchy Ireland still prove too strong for Australia at Twickenham",
+      "sourceName": "Sky Sports Rugby Union",
+      "sourceUrl": "https://www.skysports.com/rugby-union/ireland-vs-australia/report/111701",
+      "publishedAt": "Thu, 26 Nov 2026 22:00:00 GMT",
+      "category": "rugby",
+      "imageUrl": "https://e1.365dm.com/26/11/1920x1080/skysports-timoney-ireland-rugby_7418270.jpg?20261127215224",
+      "status": "unavailable",
+      "note": "Sky Sports returned 403 Forbidden to the plain fetch; full text not retrieved."
+    },
+    {
+      "id": 1794,
+      "title": "GB win doubles decider to reach Davis Cup semi-finals for first time since 2019",
+      "sourceName": "BBC Tennis",
+      "sourceUrl": "https://www.bbc.co.uk/sport/tennis/articles/c5m2lvevrk1mo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Thu, 26 Nov 2026 17:20:42 GMT",
+      "category": "tennis",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/329b/live/596995c0-e9aa-11f1-a094-5fdc692f3e33.jpg",
+      "simpleTitle": "In one of the world's most popular sports with a ball and a racket, one country has now beaten another country in the match that decides which countries will play in the next round, and that was the last match in that tie, because the two men who played that last match for the country that won, beat the two men who played that last match for the country that lost",
+      "simpleText": "In one of the world's most popular sports with a ball and a racket, one country has now beaten another country in the match that decides which countries will play in the next round. The two men who played that last match for the country that won, beat the two men who played that last match for the country that lost. This is a written look at one quarter-final's result, and the fact that it is the first time in seven years that one country has played in the next round."
+    },
+    {
+      "id": 1795,
+      "title": "Irish runner Beggs wins award for Boston fair play",
+      "sourceName": "BBC Athletics",
+      "sourceUrl": "https://www.bbc.co.uk/sport/athletics/articles/cm36gj08xn94o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Thu, 26 Nov 2026 15:58:38 GMT",
+      "category": "athletics",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d125/live/f8c94f80-e9ae-11f1-a094-5fdc692f3e33.png",
+      "simpleTitle": "In one of the world's most popular sports with running very long distances, two men who were running in one of the very big races in that sport, who stopped to help a third man who was struggling to keep running, so that the third man could finish the race, have now been given a very important prize for the kind and fair thing that they did",
+      "simpleText": "In one of the world's most popular sports with running very long distances, two men who were running in one of the very big races in that sport, who stopped to help a third man who was struggling to keep running, so that the third man could finish the race, have now been given a very important prize for the kind and fair thing that they did. This is a written look at one prize that was given out for a kind act."
+    },
+    {
+      "id": 1796,
+      "title": "Jannik Sinner ruled out of Australian Open with knee injury",
+      "sourceName": "Guardian Tennis",
+      "sourceUrl": "https://www.theguardian.com/sport/2026/nov/26/jannik-sinner-ruled-out-australian-open-knee-injury",
+      "publishedAt": "Thu, 26 Nov 2026 15:57:07 GMT",
+      "category": "tennis",
+      "imageUrl": "https://i.guim.co.uk/img/media/97e032589888f059020079e212c10742c277976b/182_0_2525_2020/master/2525.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=8f0a58110d21e84834ce9742dd828521",
+      "simpleTitle": "In one of the world's most popular sports with a ball and a racket, one of the very famous men who plays that sport, who has won the very important prize for that sport twice in one country, has now had an operation on one of his knees, and that means that he will not play in the very important match in that country in the month of January next year",
+      "simpleText": "In one of the world's most popular sports with a ball and a racket, one of the very famous men who plays that sport, who has won the very important prize for that sport twice in one country, has now had an operation on one of his knees. That means that he will not play in the very important match in that country in the month of January next year. This is a written look at one injury, and what it means."
+    },
+    {
+      "id": 1797,
+      "title": "Skupski and Patten win to send GB into Davis Cup semi-finals",
+      "sourceName": "BBC Tennis",
+      "sourceUrl": "https://www.bbc.co.uk/sport/tennis/videos/cmn0lrjdd9n5o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Thu, 26 Nov 2026 15:54:42 GMT",
+      "category": "tennis",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/43dc/live/8cd182e0-e9b1-11f1-a3b9-79c60ec9ab33.jpg",
+      "status": "duplicate",
+      "note": "Same Davis Cup quarter-final story as id 1794 (GB win the doubles decider over Germany)."
+    },
+    {
+      "id": 1798,
+      "title": "Steelers cut Aaron Rodgers after McCarthy blowup; Blake Corum and Rams run wild vs. Packers",
+      "sourceName": "CBS Sports NHL",
+      "sourceUrl": "https://www.cbssports.com/nfl/news/steelers-aaron-rodgers-mccarthy-corum-rams-packers-thanksgiving-nfl/",
+      "publishedAt": "Thu, 26 Nov 2026 13:50:16 +0000",
+      "category": "ice-hockey",
+      "imageUrl": "https://sportshub.cbsistatic.com/i/2026/11/26/3c33792b-eea2-4225-a460-b3d7cb8e18e3/gettyimages-2290831742-2.jpg",
+      "simpleTitle": "In one of the very big American football competitions in one country, one of the very famous men who plays the most important role for one of the teams, who was not allowed to play in the last match, and who then said very angry things about the man who looks after that team, has now been let go by that team, and in the same week, one team has beaten another team by a large margin, with one of the men who runs the ball for that team doing a lot of the work",
+      "simpleText": "In one of the very big American football competitions in one country, one of the very famous men who plays the most important role for one of the teams, who was not allowed to play in the last match, and who then said very angry things about the man who looks after that team, has now been let go by that team. In the same week, one team has beaten another team by a large margin, with one of the men who runs the ball for that team doing a lot of the work. This is a written look at several things that happened at once."
+    },
+    {
+      "id": 1799,
+      "title": "Zverev too good for Fery in Davis Cup quarter-final",
+      "sourceName": "BBC Tennis",
+      "sourceUrl": "https://www.bbc.co.uk/sport/tennis/videos/c8p3vez6zzz4o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Thu, 26 Nov 2026 13:28:11 GMT",
+      "category": "tennis",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c012/live/254481e0-e99d-11f1-a3b9-79c60ec9ab33.jpg",
+      "status": "duplicate",
+      "note": "Part of the same Davis Cup quarter-final as id 1791 (Zverev beat Fery for Germany)."
+    },
+    {
+      "id": 1800,
+      "title": "Four-time MVP Rodgers released and may have played last NFL game",
+      "sourceName": "BBC American Football",
+      "sourceUrl": "https://www.bbc.co.uk/sport/american-football/articles/c64gn8ryp7jno?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "Thu, 26 Nov 2026 07:51:10 GMT",
+      "category": "american-football",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/06b6/live/78394d70-e8d7-11f1-a3b9-79c60ec9ab33.jpg",
+      "simpleTitle": "In one of the very big American football competitions in one country, one of the most famous men who plays the most important role for one of the teams, who has won the prize for the best player in that competition four times, has now been let go by that team, and it is possible that the last match that he played for that team, in which he did not do well, is the last match that he will ever play in that competition",
+      "simpleText": "In one of the very big American football competitions in one country, one of the most famous men who plays the most important role for one of the teams, who has won the prize for the best player in that competition four times, has now been let go by that team. It is possible that the last match that he played, in which he did not do well, is the last match that he will ever play in that competition. This is a written look at one very important thing that happened to one famous player."
+    }
+  ]
+}
