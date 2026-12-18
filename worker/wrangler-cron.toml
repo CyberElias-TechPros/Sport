@@ -14,7 +14,7 @@ compatibility_flags = ["nodejs_compat"]
 [[d1_databases]]
 binding = "DB"
 database_name = "sporteefied-news"
-database_id = "PASTE_AFTER_CREATING"
+database_id = "570e4a54-f041-4489-b71d-e09fbde64c45"
 
 # Pushes new items to the queue the main worker consumes (cron.js reads env.QUEUE).
 [[queues.producers]]

@@ -5,6 +5,11 @@ name = "sporteefied-worker"
 main = "src/consumer.js"
 compatibility_date = "2025-08-01"
 compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = true
+
+# Public route on the customer domain: api.sporteefied.name.ng/* -> this worker.
+routes = ["api.sporteefied.name.ng/*"]
 
 # MAIN worker: the queue consumer AND the HTTP API (/api/news, /api/health).
 # The 12h cron that pushes to this queue lives in wrangler-cron.toml (deployed
@@ -20,7 +25,7 @@ LLM_MODELS = "nvidia/nemotron-3-ultra-550b-a55b:free,nvidia/nemotron-3.5-lightni
 [[d1_databases]]
 binding = "DB"
 database_name = "sporteefied-news"
-database_id = "PASTE_AFTER_CREATING"  # npx wrangler d1 create sporteefied-news
+database_id = "570e4a54-f041-4489-b71d-e09fbde64c45"
 
 # R2 - the published JSON the frontend reads
 [[r2_buckets]]
