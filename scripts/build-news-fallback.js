@@ -1,22 +1,21 @@
-// Build a small static fallback for the Vercel frontend from the full rewrite set.
-// The full Sport/news-rewrites.json (~1.9 MB) is too big to bundle; this ships
-// the newest N REWRITTEN items (~450 bytes each) as apps/web/public/news-fallback.json.
-// Re-run after each big batch merge to refresh the fallback.
+// Build the static fallback for the Vercel frontend from the full rewrite set.
+// Ships ALL real rewrites (no unavailable/duplicate markers) as
+// apps/web/public/news-fallback.json so the frontend carries the complete
+// dataset even before/without the Cloudflare Worker API. ~1.1 MB raw,
+// ~200 KB gzipped - trivial as a Vercel static asset. Re-run after each
+// big batch merge to refresh the fallback.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const LIMIT = 400;
 
 const full = JSON.parse(readFileSync(join(__dirname, '..', 'news-rewrites.json'), 'utf8'));
-const items = full.items
-  .filter((i) => i.simpleText) // only real rewrites, no unavailable/duplicate markers
-  .slice(0, LIMIT);
+const items = full.items.filter((i) => i.simpleText); // only real rewrites
 
 const out = {
   generatedAt: new Date().toISOString(),
-  source: 'static fallback (subset of news-rewrites.json)',
+  source: 'static fallback (full rewrite set from news-rewrites.json)',
   note: 'Live data is served by the Cloudflare Worker at NEXT_PUBLIC_NEWS_API_URL; this is the offline fallback.',
   totalItems: items.length,
   items,

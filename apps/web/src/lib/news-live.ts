@@ -97,7 +97,12 @@ export async function loadNews(
     }
   }
   try {
-    return await fetchFallbackNews();
+    const fb = await fetchFallbackNews();
+    if (opts.limit && opts.limit > 0 && fb.items.length > opts.limit) {
+      // Keep the static payload in memory but only return what the view shows.
+      return { ...fb, items: fb.items.slice(0, opts.limit) };
+    }
+    return fb;
   } catch (e) {
     return { items: [], source: 'none', error: e instanceof Error ? e.message : String(e) };
   }
