@@ -28,9 +28,10 @@ binding = "BUCKET"
 bucket_name = "sporteefied-news"
 
 # Consume-only: the cron worker (wrangler-cron.toml) is the sole producer.
+# Wrangler 4.x: [queues] table with a consumers array.
 [queues]
-consume = [
-  { queue = "sporteefied-news", max_batch_size = 10, max_batch_timeout_in_seconds = 5 }
+consumers = [
+  { queue = "sporteefied-news", max_batch_size = 10, max_batch_timeout = 5 }
 ]
 
 # Optional: point the API route at a static frontend bucket if you host one here.

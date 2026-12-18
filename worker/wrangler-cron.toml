@@ -16,10 +16,11 @@ binding = "DB"
 database_name = "sporteefied-news"
 database_id = "PASTE_AFTER_CREATING"
 
-# Pushes new items to the queue the main worker consumes.
-[queues]
-producer = [{ queue = "sporteefied-news" }]
+# Pushes new items to the queue the main worker consumes (cron.js reads env.QUEUE).
+[[queues.producers]]
+binding = "QUEUE"
+queue = "sporteefied-news"
 
-# 12-hour schedule (00:00 and 12:00 UTC).
+# 12-hour schedule (00:00 and 12:00 UTC). Wrangler 4.x: crons is an array.
 [triggers]
-cron = "0 */12 * * *"
+crons = ["0 */12 * * *"]

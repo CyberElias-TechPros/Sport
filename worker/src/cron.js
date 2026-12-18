@@ -26,10 +26,10 @@ export default {
     for (let i = 0; i < candidates.length; i += CHUNK) {
       const slice = candidates.slice(i, i + CHUNK);
       const gids = slice.map((c) => c.guid);
-      const in = gids.map(() => '?').join(',');
+      const inClause = gids.map(() => '?').join(',');
       const rows = (
         await db
-          .prepare(`SELECT guid FROM articles WHERE guid IN (${in})`)
+          .prepare(`SELECT guid FROM articles WHERE guid IN (${inClause})`)
           .bind(...gids)
           .all()
       ).results.map((r) => r.guid);
