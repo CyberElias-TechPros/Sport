@@ -1,8 +1,18 @@
 import 'server-only';
 import { dbQuery, isDatabaseConfigured } from './db';
 import { getCurrentUser } from './auth';
-import { DEFAULT_RSS_FEEDS, fetchRssFeed, articleSlug } from './rss';
+import { DEFAULT_RSS_FEEDS, fetchRssFeed, articleSlug, type RssItem } from './rss';
 import { fetchEspnScoreboardEvents, type NormalizedEvent } from './sports-providers';
+import { fetchEspnNewsItems, fetchRedditNewsItems } from './news-sources';
+import { bootstrapSporteefiedDatabase } from './bootstrap-db';
+
+async function ensureBootstrap() {
+  try {
+    await bootstrapSporteefiedDatabase();
+  } catch {
+    // best-effort; ingestion will fail with a clearer DB error if schema is truly missing
+  }
+}
 
 export const MOCK_PROVIDER = {
   key: 'mock',
@@ -79,6 +89,46 @@ export async function isCurrentUserAdmin(): Promise<boolean> {
   }
 }
 
+async function upsertNewsItems(items: RssItem[], providerLabel: string) {
+  let inserted = 0;
+  let skipped = 0;
+  for (const item of items) {
+    try {
+      const existing = await dbQuery<{ id: string }>(
+        `select id from public.articles where source_url = $1 limit 1`,
+        [item.link],
+      );
+      if (existing[0]) { skipped++; continue; }
+
+      const titleKey = item.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 120);
+      if (titleKey.length > 20) {
+        const titleDup = await dbQuery<{ id: string }>(
+          `select id from public.articles where lower(regexp_replace(title, '[^a-zA-Z0-9]+', ' ', 'g')) = $1 limit 1`,
+          [titleKey],
+        );
+        if (titleDup[0]) { skipped++; continue; }
+      }
+
+      const displaySource = item.publisherName || item.sourceName;
+      const slug = articleSlug(displaySource, item.title);
+      const slugExists = await dbQuery<{ id: string }>(`select id from public.articles where slug = $1 limit 1`, [slug]);
+      const finalSlug = slugExists[0] ? `${slug}-${Date.now().toString(36).slice(-4)}` : slug;
+
+      await dbQuery(
+        `insert into public.articles
+          (type, title, slug, summary, status, source_name, source_url, canonical_url, image_url, published_at)
+         values ('external', $1, $2, $3, 'published', $4, $5, $6, $7, $8::timestamptz)
+         on conflict (slug) do nothing`,
+        [item.title, finalSlug, item.summary, displaySource, item.link, item.link, item.imageUrl, item.publishedAt],
+      );
+      inserted++;
+    } catch {
+      skipped++;
+    }
+  }
+  return { provider: providerLabel, fetched: items.length, inserted, skipped };
+}
+
 async function upsertNormalizedEvents(events: NormalizedEvent[]) {
   let inserted = 0;
   let updated = 0;
@@ -146,6 +196,7 @@ async function upsertNormalizedEvents(events: NormalizedEvent[]) {
 
 export async function runRssNewsIngestion() {
   if (!isDatabaseConfigured()) throw new Error('Database not configured');
+  await ensureBootstrap();
 
   let inserted = 0;
   let skipped = 0;
@@ -210,6 +261,7 @@ export async function runRssNewsIngestion() {
 
 export async function runMockIngestion() {
   if (!isDatabaseConfigured()) throw new Error('Database not configured');
+  await ensureBootstrap();
   const events = mockEvents();
   const result = await upsertNormalizedEvents(events);
   const out = { provider: 'mock', ...result, note: 'Demo data only. No external licensed feed.' };
@@ -219,6 +271,7 @@ export async function runMockIngestion() {
 
 export async function runEspnSportsIngestion() {
   if (!isDatabaseConfigured()) throw new Error('Database not configured');
+  await ensureBootstrap();
   const { events, leaguesFetched, leaguesFailed, errors } = await fetchEspnScoreboardEvents();
   const result = await upsertNormalizedEvents(events);
   const out = {
@@ -245,15 +298,168 @@ async function logIngestion(action: string, metadata: Record<string, unknown>) {
   }
 }
 
+export async function runEspnNewsIngestion() {
+  if (!isDatabaseConfigured()) throw new Error('Database not configured');
+  await ensureBootstrap();
+  const { items, sourcesFetched, sourcesFailed } = await fetchEspnNewsItems();
+  const result = await upsertNewsItems(items, 'espn-news');
+  const out = {
+    ...result,
+    sourcesFetched,
+    sourcesFailed,
+    note: 'Headlines/summaries/links from ESPN public news JSON endpoints (keyless). Full articles remain on ESPN/source.',
+  };
+  await logIngestion('espn-news', out as unknown as Record<string, unknown>);
+  return out;
+}
+
+export async function runRedditNewsIngestion() {
+  if (!isDatabaseConfigured()) throw new Error('Database not configured');
+  await ensureBootstrap();
+  const { items, sourcesFetched, sourcesFailed } = await fetchRedditNewsItems();
+  const result = await upsertNewsItems(items, 'reddit');
+  const out = {
+    ...result,
+    sourcesFetched,
+    sourcesFailed,
+    note: 'Link posts from curated public sports subreddits (keyless). Links point to original publishers; no third-party article bodies copied.',
+  };
+  await logIngestion('reddit-news', out as unknown as Record<string, unknown>);
+  return out;
+}
+
+function formatMatchDate(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }) + ' UTC';
+}
+
+export async function runMatchReportGeneration() {
+  if (!isDatabaseConfigured()) throw new Error('Database not configured');
+  await ensureBootstrap();
+
+  const events = await dbQuery<{
+    id: string;
+    start_time_utc: string;
+    venue: string | null;
+    status: string;
+    round: string | null;
+    sport_name: string;
+    competition_name: string | null;
+    home_name: string | null;
+    away_name: string | null;
+    home_score: string | null;
+    away_score: string | null;
+    source_name: string | null;
+  }>(
+    `select e.id, e.start_time_utc, e.venue, e.status, e.round,
+            s.name as sport_name, c.name as competition_name,
+            max(case when ep.side='home' then ep.name end) as home_name,
+            max(case when ep.side='away' then ep.name end) as away_name,
+            max(case when ep.side='home' then ep.score end) as home_score,
+            max(case when ep.side='away' then ep.score end) as away_score,
+            e.sport_specific_data->>'source' as source_name
+     from public.events e
+     join public.sports s on s.id = e.sport_id
+     left join public.competitions c on c.id = e.competition_id
+     left join public.event_participants ep on ep.event_id = e.id
+     where e.status in ('completed', 'live')
+     group by e.id, e.start_time_utc, e.venue, e.status, e.round, s.name, c.name, e.sport_specific_data
+     order by e.start_time_utc desc
+     limit 60`,
+  );
+
+  let created = 0;
+  let skipped = 0;
+
+  for (const ev of events) {
+    const home = ev.home_name || 'Home team';
+    const away = ev.away_name || 'Away team';
+    const hasScore = ev.home_score != null && ev.away_score != null;
+    const slug = `match-report-${ev.id}`.toLowerCase();
+
+    const existing = await dbQuery<{ id: string }>(
+      `select id from public.articles where slug = $1 limit 1`,
+      [slug],
+    );
+    if (existing[0]) { skipped++; continue; }
+
+    const comp = ev.competition_name ? ` (${ev.competition_name})` : '';
+    const scoreLine = hasScore ? `${home} ${ev.home_score}–${ev.away_score} ${away}` : `${home} vs ${away}`;
+    const title = ev.status === 'live'
+      ? `Live: ${scoreLine}${comp}`
+      : `${scoreLine}${comp} — Match Report`;
+
+    const summary = ev.status === 'live'
+      ? `Live update: ${scoreLine}${comp}. ${ev.venue ? `Venue: ${ev.venue}. ` : ''}Follow the latest verified score on Sporteefied.`
+      : `${scoreLine}${comp}. ${ev.venue ? `Played at ${ev.venue}. ` : ''}Factual match summary from Sporteefied.`;
+
+    const paragraphs: string[] = [];
+    paragraphs.push(
+      ev.status === 'live'
+        ? `${home} and ${away} are in action${ev.competition_name ? ` in ${ev.competition_name}` : ''}${ev.round ? ` (${ev.round})` : ''}. The match is currently live${hasScore ? `, with the score at ${home} ${ev.home_score}–${ev.away_score} ${away}` : ''}.`
+        : `${home} faced ${away}${ev.competition_name ? ` in ${ev.competition_name}` : ''}${ev.round ? ` (${ev.round})` : ''}${ev.venue ? ` at ${ev.venue}` : ''}.`,
+    );
+    if (ev.status !== 'live') {
+      if (hasScore) {
+        const hs = Number(ev.home_score);
+        const as = Number(ev.away_score);
+        let outcome = 'The match ended level.';
+        if (Number.isFinite(hs) && Number.isFinite(as)) {
+          if (hs > as) outcome = `${home} won the match ${ev.home_score}–${ev.away_score}.`;
+          else if (as > hs) outcome = `${away} won the match ${ev.away_score}–${ev.home_score}.`;
+          else outcome = `The match finished in a ${ev.home_score}–${ev.away_score} draw.`;
+        }
+        paragraphs.push(outcome);
+      } else {
+        paragraphs.push('The final score was not available in the synced provider data at the time of this report.');
+      }
+    }
+    paragraphs.push(`Kickoff: ${formatMatchDate(ev.start_time_utc)}.`);
+    paragraphs.push(`This is a factual Sporteefied match report based on verified score and schedule data${ev.source_name ? ` (source: ${ev.source_name})` : ''}. It does not include fabricated play-by-play. For live updates and full coverage, visit the Sporteefied match center.`);
+
+    const body = paragraphs.join('\n\n');
+    const publishedAt = ev.status === 'live' ? new Date().toISOString() : ev.start_time_utc;
+
+    await dbQuery(
+      `insert into public.articles
+        (type, title, slug, summary, body, status, author_name, source_name, published_at)
+       values ('editorial', $1, $2, $3, $4, 'published', 'Sporteefied Desk', 'Sporteefied Match Reports', $5::timestamptz)
+       on conflict (slug) do update set
+         title = excluded.title,
+         summary = excluded.summary,
+         body = excluded.body,
+         status = 'published',
+         updated_at = now()`,
+      [title, slug, summary, body, publishedAt],
+    );
+    created++;
+  }
+
+  const out = { created, skipped, checked: events.length, note: 'Factual Sporteefied match reports generated from synced event data (no fabricated play-by-play).' };
+  await logIngestion('match-reports', out as unknown as Record<string, unknown>);
+  return out;
+}
+
 export async function runAllFreeIngestion() {
   if (!isDatabaseConfigured()) throw new Error('Database not configured');
-  const [rss, espn] = await Promise.allSettled([
+  await ensureBootstrap();
+  const [rss, espnNews, reddit, espnSports] = await Promise.allSettled([
     runRssNewsIngestion(),
+    runEspnNewsIngestion(),
+    runRedditNewsIngestion(),
     runEspnSportsIngestion(),
   ]);
+  // Generate factual on-site match reports after sports data sync.
+  let matchReports: unknown = null;
+  try { matchReports = await runMatchReportGeneration(); } catch (e) { matchReports = { error: e instanceof Error ? e.message : 'failed' }; }
+
   const result = {
     rssNews: rss.status === 'fulfilled' ? rss.value : { error: rss.reason instanceof Error ? rss.reason.message : 'failed' },
-    espnSports: espn.status === 'fulfilled' ? espn.value : { error: espn.reason instanceof Error ? espn.reason.message : 'failed' },
+    espnNews: espnNews.status === 'fulfilled' ? espnNews.value : { error: espnNews.reason instanceof Error ? espnNews.reason.message : 'failed' },
+    redditNews: reddit.status === 'fulfilled' ? reddit.value : { error: reddit.reason instanceof Error ? reddit.reason.message : 'failed' },
+    espnSports: espnSports.status === 'fulfilled' ? espnSports.value : { error: espnSports.reason instanceof Error ? espnSports.reason.message : 'failed' },
+    matchReports,
   };
   await logIngestion('all-free', result as unknown as Record<string, unknown>);
   return result;
