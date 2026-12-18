@@ -6,6 +6,16 @@ import { rewriteItem } from './lib.js';
 
 const PUB_KEY = 'news-rewrites.json';
 
+// CORS for the public JSON API. News is public data, so we echo the request
+// Origin (falling back to "*") and let the browser cache the preflight for 1d.
+function corsHeaders(origin, extra = {}) {
+  return {
+    'Access-Control-Allow-Origin': origin || '*',
+    Vary: 'Origin',
+    ...extra,
+  };
+}
+
 // Serialize the published dataset straight from D1 -> R2. Single source of truth:
 // D1 holds rows; R2 holds the exact JSON the frontend reads.
 async function republish(env) {
@@ -127,32 +137,55 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    const origin = request.headers.get('Origin');
+
+    // Browser preflight from the frontend origin -> allow GET on the JSON routes.
+    if (request.method === 'OPTIONS' && (path === '/api/news' || path === '/api/health')) {
+      return new Response(null, {
+        status: 204,
+        headers: corsHeaders(origin, {
+          'Access-Control-Allow-Methods': 'GET, OPTIONS',
+          'Access-Control-Allow-Headers': 'Content-Type',
+          'Access-Control-Max-Age': '86400',
+        }),
+      });
+    }
 
     if (path === '/api/health') {
-      return Response.json({ ok: true, at: new Date().toISOString() });
+      return new Response(JSON.stringify({ ok: true, at: new Date().toISOString() }), {
+        status: 200,
+        headers: corsHeaders(origin, { 'Content-Type': 'application/json' }),
+      });
     }
 
     if (path === '/api/news') {
       const obj = await env.BUCKET.get(PUB_KEY);
-      if (!obj) return Response.json({ totalItems: 0, items: [], note: 'not published yet' }, { status: 200 });
+      if (!obj) {
+        return new Response(JSON.stringify({ totalItems: 0, items: [], note: 'not published yet' }), {
+          status: 200,
+          headers: corsHeaders(origin, { 'Content-Type': 'application/json; charset=utf-8' }),
+        });
+      }
       const cat = url.searchParams.get('category');
       const limit = Math.min(Number(url.searchParams.get('limit')) || 0, 20000);
       let data = JSON.parse(await obj.text());
       if (cat) data.items = data.items.filter((i) => i.category === cat);
       if (limit > 0) data.items = data.items.slice(0, limit);
       return new Response(JSON.stringify(data), {
-        headers: {
+        status: 200,
+        headers: corsHeaders(origin, {
           'Content-Type': 'application/json; charset=utf-8',
           // Frontend can poll this; 12h max-age keeps it cheap between publishes.
           'Cache-Control': 'public, max-age=43200',
+          'Access-Control-Expose-Headers': 'x-generated-at',
           'x-generated-at': obj.httpMetadata?.generatedAt || obj.customMetadata?.generatedAt || '',
-        },
+        }),
       });
     }
 
     // Fallback: hand off to a static frontend bucket if configured, else 404.
     if (env.FRONTEND_BUCKET) {
-      return (await env.FRONTEND_BUCKET.get(url.pathname.replace(/^\//, 'index.html')));
+      return await env.FRONTEND_BUCKET.get(url.pathname.replace(/^\//, 'index.html'));
     }
     return new Response('Not found', { status: 404 });
   },

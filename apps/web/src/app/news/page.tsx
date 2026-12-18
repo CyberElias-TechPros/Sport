@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { dbQuery, isDatabaseConfigured } from '@/lib/server/db';
 import { DataState } from '../data-state';
+import LiveNewsFeed from './live-news-feed';
 
 export const metadata: Metadata = {
   title: 'Sports News',
@@ -102,6 +103,10 @@ export default async function NewsPage({ searchParams }: { searchParams?: { q?: 
           </div>
         </section>
       )}
+
+      {/* Live feed from the Cloudflare pipeline (falls back to public/news-fallback.json).
+          Set NEXT_PUBLIC_NEWS_API_URL to the deployed Worker origin to enable live mode. */}
+      <LiveNewsFeed apiBaseUrl={process.env.NEXT_PUBLIC_NEWS_API_URL} />
 
       {lead && !q && (
         <section className={`hero-banner ${lead.image_url ? '' : 'hero-banner--no-image'}`} style={{ marginTop: 20, minHeight: 420 }} aria-label="Lead story">
