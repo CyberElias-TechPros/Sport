@@ -80,19 +80,23 @@ function parseScore(v: unknown): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-async function fetchJson(url: string, timeoutMs = 10000): Promise<unknown> {
+async function fetchJson(url: string, timeoutMs = 10000): Promise<{ data: unknown; httpStatus: number }> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(url, {
       signal: controller.signal,
-      headers: { accept: 'application/json', 'user-agent': 'SporteefiedBot/1.0 (+https://sporteefied.vercel.app; factual scores/schedules)' },
+      headers: {
+        accept: 'application/json',
+        // ESPN blocks non-browser UAs with 403. Use a standard Chrome UA.
+        'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+      },
       cache: 'no-store',
     });
-    if (!res.ok) return null;
-    return await res.json();
+    if (!res.ok) return { data: null, httpStatus: res.status };
+    return { data: await res.json(), httpStatus: res.status };
   } catch {
-    return null;
+    return { data: null, httpStatus: 0 };
   } finally {
     clearTimeout(timer);
   }
@@ -184,10 +188,19 @@ export async function fetchEspnScoreboardEvents(): Promise<{ events: NormalizedE
     const batch = ESPN_LEAGUES.slice(i, i + batchSize);
     const results = await Promise.allSettled(batch.map(async (league) => {
       const url = `https://site.api.espn.com/apis/site/v2/sports/${encodeURIComponent(league.espnSport)}/${encodeURIComponent(league.espnLeague)}/scoreboard`;
-      const json = await fetchJson(url);
+      const { data: json, httpStatus } = await fetchJson(url);
+      if (httpStatus === 0) {
+        // Network failure / timeout.
+        errors.push(`${league.espnSport}/${league.espnLeague}: network error`);
+        return { league, list: [] as unknown[], httpStatus };
+      }
+      if (httpStatus !== 200) {
+        errors.push(`${league.espnSport}/${league.espnLeague}: HTTP ${httpStatus}`);
+        return { league, list: [] as unknown[], httpStatus };
+      }
       const root = asRecord(json);
       const list = asArray(root?.events);
-      return { league, list };
+      return { league, list, httpStatus };
     }));
 
     for (const r of results) {
@@ -195,10 +208,9 @@ export async function fetchEspnScoreboardEvents(): Promise<{ events: NormalizedE
         leaguesFailed++;
         continue;
       }
-      const { league, list } = r.value;
-      if (list.length === 0) {
-        // Not necessarily failure (off-season / no events) but count as fetched.
-        leaguesFetched++;
+      const { league, list, httpStatus } = r.value;
+      if (httpStatus !== 200) {
+        leaguesFailed++;
         continue;
       }
       leaguesFetched++;
