@@ -5,10 +5,12 @@
 # never risks the main worker's 30s free CPU cap.
 name = "sporteefied-cron"
 main = "src/cron.js"
+account_id = "ba3a0c06ca86c6e61d2c6b0350abb80b"
 compatibility_date = "2025-08-01"
 compatibility_flags = ["nodejs_compat"]
 
 [vars]
+SPORTS_SYNC_URL = "https://sporteefied.name.ng/api/cron/ingest-rss"
 
 # Same D1 database as the main worker - the "seen" table is shared for dedup.
 [[d1_databases]]
@@ -21,6 +23,7 @@ database_id = "570e4a54-f041-4489-b71d-e09fbde64c45"
 binding = "QUEUE"
 queue = "sporteefied-news"
 
-# 12-hour schedule (00:00 and 12:00 UTC). Wrangler 4.x: crons is an array.
+# 12-hour news pipeline (00:00 and 12:00 UTC) + 15-minute sports sync.
+# Wrangler 4.x: crons is an array of cron expressions.
 [triggers]
-crons = ["0 */12 * * *"]
+crons = ["0 */12 * * *", "*/15 * * * *"]
