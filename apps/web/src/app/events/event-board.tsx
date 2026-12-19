@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DataState } from '../data-state';
 
 type EventItem = {
@@ -96,6 +96,7 @@ export function EventBoard({ mode }: { mode: EventView }) {
   const [events, setEvents] = useState<EventItem[]>([]);
   const [source, setSource] = useState<string>('loading');
   const [loaded, setLoaded] = useState(false);
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [selectedDate, setSelectedDate] = useState<string>(() => toDateInputValue(new Date()));
   const [useDateFilter, setUseDateFilter] = useState<boolean>(mode !== 'live');
   const today = toDateInputValue(new Date());
@@ -104,29 +105,36 @@ export function EventBoard({ mode }: { mode: EventView }) {
     setUseDateFilter(mode !== 'live');
   }, [mode]);
 
-  useEffect(() => {
-    let cancelled = false;
-    setLoaded(false);
+  // Fetch the current view. On the Live tab this is re-run on a timer so
+  // in-progress games tick without the visitor reloading the page.
+  const loadEvents = useCallback(() => {
     const params = new URLSearchParams({ status: view.status, limit: '60' });
     if (useDateFilter && selectedDate) params.set('date', selectedDate);
     fetch(`/api/v1/events?${params.toString()}`, { cache: 'no-store' })
       .then((r) => r.json() as Promise<{ data?: EventItem[]; source?: string }>)
       .then((body) => {
-        if (cancelled) return;
         setEvents(Array.isArray(body.data) ? body.data : []);
         setSource(body.source ?? 'unknown');
+        setLastUpdated(new Date());
       })
       .catch(() => {
-        if (!cancelled) {
-          setEvents([]);
-          setSource('unavailable');
-        }
+        setEvents([]);
+        setSource('unavailable');
       })
-      .finally(() => {
-        if (!cancelled) setLoaded(true);
-      });
-    return () => { cancelled = true; };
-  }, [view.status, selectedDate, useDateFilter]);
+      .finally(() => setLoaded(true));
+  }, [view.status, useDateFilter, selectedDate]);
+
+  useEffect(() => {
+    setLoaded(false);
+    loadEvents();
+    if (mode !== 'live') return;
+    // Live tab: refresh every 30s. Backed by the 15-min ESPN scoreboard sync;
+    // the poll picks up the freshest in-progress game data quickly.
+    const id = setInterval(loadEvents, 30_000);
+    return () => clearInterval(id);
+  }, [mode, loadEvents]);
+
+  const lastUpdatedLabel = lastUpdated ? lastUpdated.toLocaleString() : '—';
 
   const sports = useMemo(() => {
     const names = Array.from(new Set(events.map((e) => e.sport.name))).sort();
@@ -232,7 +240,7 @@ export function EventBoard({ mode }: { mode: EventView }) {
                 : 'No matching events are in the database yet. Run ingestion from Admin to sync scores and schedules from configured sources.'}
               tone="warning"
             />
-            <p className="provenance-line">Source: {source === 'database' ? 'Sporteefied database' : 'unavailable'} · Last updated: {new Date().toLocaleString()}</p>
+            <p className="provenance-line">Source: {source === 'database' ? 'Sporteefied database' : 'unavailable'} · Last updated: {lastUpdatedLabel}</p>
           </>
         )}
 
@@ -284,7 +292,7 @@ export function EventBoard({ mode }: { mode: EventView }) {
         )}
 
         {loaded && filtered.length > 0 && (
-          <p className="provenance-line" style={{ marginTop: 18 }}>Source: Sporteefied database · Last updated: {new Date().toLocaleString()}</p>
+          <p className="provenance-line" style={{ marginTop: 18 }}>Source: Sporteefied database · Last updated: {lastUpdatedLabel}</p>
         )}
       </section>
     </main>
