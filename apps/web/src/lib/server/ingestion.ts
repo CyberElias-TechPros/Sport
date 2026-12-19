@@ -441,6 +441,26 @@ export async function runMatchReportGeneration() {
   return out;
 }
 
+export async function runSportsIngestion() {
+  if (!isDatabaseConfigured()) throw new Error('Database not configured');
+  await ensureBootstrap();
+  // Sports-only scheduled path. News ingestion is owned by the Cloudflare
+  // Worker (12h cron) and is intentionally NOT re-run here.
+  const [espnSports] = await Promise.allSettled([
+    runEspnSportsIngestion(),
+  ]);
+  let matchReports: unknown = null;
+  try { matchReports = await runMatchReportGeneration(); } catch (e) { matchReports = { error: e instanceof Error ? e.message : 'failed' }; }
+
+  const result = {
+    espnSports: espnSports.status === 'fulfilled' ? espnSports.value : { error: espnSports.reason instanceof Error ? espnSports.reason.message : 'failed' },
+    matchReports,
+    note: 'Sports-only cron path. News ingestion is owned by the Cloudflare Worker.',
+  };
+  await logIngestion('sports-cron', result as unknown as Record<string, unknown>);
+  return result;
+}
+
 export async function runAllFreeIngestion() {
   if (!isDatabaseConfigured()) throw new Error('Database not configured');
   await ensureBootstrap();

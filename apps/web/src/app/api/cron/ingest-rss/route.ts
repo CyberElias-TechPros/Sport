@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { runAllFreeIngestion } from '@/lib/server/ingestion';
+import { runSportsIngestion } from '@/lib/server/ingestion';
 
 export async function GET(request: NextRequest) {
   const secret = process.env.CRON_SECRET;
@@ -13,7 +13,9 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const result = await runAllFreeIngestion();
+    // Sports-only scheduled path. News ingestion is owned by the Cloudflare
+    // Worker (12h cron) and is intentionally NOT re-run here.
+    const result = await runSportsIngestion();
     return NextResponse.json({ ok: true, data: result });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Ingestion failed';
