@@ -1,7 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useEffect, useMemo, useState } from 'react';
 import { loadNews, sourceLabel, type LoadResult, type LiveNewsItem } from '@/lib/news-live';
+import { LiveNewsCard } from './live-news-card';
 
 type Props = {
   /** Comma-separated env var, e.g. `NEXT_PUBLIC_NEWS_API_URL=https://worker.example.workers.dev` */
@@ -10,19 +12,29 @@ type Props = {
   replaceStatic?: boolean;
 };
 
+const PAGE_SIZE = 30;
+
+function isRewritable(item: LiveNewsItem) {
+  // A "real" story has a full rewrite body; stubs (unavailable/duplicate) don't.
+  return Boolean(item.simpleText?.trim());
+}
+
 export default function LiveNewsFeed({ apiBaseUrl, replaceStatic = false }: Props) {
   const [result, setResult] = useState<LoadResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [visible, setVisible] = useState(PAGE_SIZE);
 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    loadNews(apiBaseUrl, { limit: 200 })
+    // Load the full set so every item is reachable (not just the first cap).
+    loadNews(apiBaseUrl, { limit: 20000 })
       .then((r) => {
         if (!cancelled) {
           setResult(r);
           setError(r.error ?? null);
+          setVisible(PAGE_SIZE);
         }
       })
       .catch((e) => {
@@ -33,6 +45,17 @@ export default function LiveNewsFeed({ apiBaseUrl, replaceStatic = false }: Prop
       });
     return () => { cancelled = true; };
   }, [apiBaseUrl]);
+
+  // Split the feed into readable stories (up top) and unavailable stubs (collapsed).
+  const { readable, stubs } = useMemo(() => {
+    const items = result?.items ?? [];
+    const readable = items.filter(isRewritable).sort((a, b) =>
+      new Date(b.publishedAt ?? 0).getTime() - new Date(a.publishedAt ?? 0).getTime());
+    const stubs = items.filter((i) => !isRewritable(i));
+    return { readable, stubs };
+  }, [result]);
+
+  const shown = readable.slice(0, visible);
 
   if (loading) {
     return (
@@ -65,71 +88,48 @@ export default function LiveNewsFeed({ apiBaseUrl, replaceStatic = false }: Prop
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 }}>
         <p className="eyebrow" style={{ margin: 0 }}>LIVE NEWS · {sourceText}</p>
         <span style={{ fontSize: '0.75rem', color: '#888' }}>
-          {result.totalItems ?? result.items.length} total · showing {result.items.length}
+          {result.totalItems ?? result.items.length} total · {readable.length} full stories
         </span>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16 }}>
-        {result.items.map((item) => (
+        {shown.map((item) => (
           <LiveNewsCard key={item.id} item={item} />
         ))}
       </div>
+
+      {visible < readable.length && (
+        <div style={{ marginTop: 18, textAlign: 'center' }}>
+          <button className="btn btn-secondary" onClick={() => setVisible((v) => v + PAGE_SIZE)}>
+            Show more stories ({readable.length - visible} left)
+          </button>
+        </div>
+      )}
+
+      {stubs.length > 0 && (
+        <details style={{ marginTop: 24 }}>
+          <summary style={{ cursor: 'pointer', fontSize: '0.82rem', color: '#666', fontWeight: 600 }}>
+            {stubs.length} headlines without full text
+          </summary>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 10, marginTop: 12 }}>
+            {stubs.map((item) => (
+              <Link
+                key={item.id}
+                href={`/news/live/${encodeURIComponent(item.id)}`}
+                style={{
+                  display: 'block', padding: 10, border: '1px solid #eee', borderRadius: 8,
+                  fontSize: '0.85rem', color: '#333', textDecoration: 'none', background: '#fafafa',
+                }}
+              >
+                <span style={{ color: '#999', fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', marginBottom: 4 }}>
+                  {item.sourceName ?? 'Source'}{item.category ? ` · ${item.category}` : ''}
+                </span>
+                {item.title}
+              </Link>
+            ))}
+          </div>
+        </details>
+      )}
     </section>
-  );
-}
-
-// ── Card ──────────────────────────────────────────────────────────────────────
-
-function LiveNewsCard({ item }: { item: LiveNewsItem }) {
-  // For rewritten items use the simple text; otherwise use the original title as summary.
-  const displayTitle = item.simpleTitle?.trim() || item.title;
-  const displayBody = item.simpleText?.trim() || item.title;
-
-  return (
-    <article
-      className="grid-card"
-      style={{ border: '1px solid #e5e5e5', borderRadius: 10, padding: 14, background: '#fff' }}
-    >
-      {item.imageUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={item.imageUrl}
-          alt=""
-          loading="lazy"
-          style={{ width: '100%', height: 160, objectFit: 'cover', borderRadius: 8, marginBottom: 10 }}
-        />
-      ) : null}
-
-      {item.sourceName ? (
-        <p style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#888', margin: '0 0 6px' }}>
-          {item.sourceName}
-          {item.category ? ` · ${item.category}` : ''}
-        </p>
-      ) : null}
-
-      <h3 style={{ fontSize: '1rem', fontWeight: 600, margin: '0 0 8px', lineHeight: 1.35, color: '#111' }}>
-        {displayTitle}
-      </h3>
-
-      {displayBody !== displayTitle ? (
-        <p style={{ fontSize: '0.85rem', color: '#444', lineHeight: 1.5, margin: 0 }}>
-          {displayBody.length > 220 ? `${displayBody.slice(0, 220)}…` : displayBody}
-        </p>
-      ) : null}
-
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10, fontSize: '0.72rem', color: '#888' }}>
-        <span>{item.publishedAt ? new Date(item.publishedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : ''}</span>
-        {item.sourceUrl ? (
-          <a
-            href={item.sourceUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            style={{ color: '#0066cc', textDecoration: 'none', fontWeight: 500 }}
-          >
-            Source ↗
-          </a>
-        ) : null}
-      </div>
-    </article>
   );
 }
