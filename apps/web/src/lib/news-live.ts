@@ -114,3 +114,18 @@ export function sourceLabel(source: LoadSource, generatedAt?: string | null): st
   if (source === 'fallback') return `Offline (last saved${stamp ? ` ${stamp}` : ''})`;
   return 'Unavailable';
 }
+
+// Build a readable slug for a live-feed item so its detail page is
+// /news/live/<slug> instead of /news/live/<numeric-id>.
+// Deterministic: the same headline always yields the same slug, so the
+// detail page can look the item up by matching this function across the feed.
+export function liveSlug(item: Pick<LiveNewsItem, 'title' | 'simpleTitle' | 'id'>): string {
+  const text = item.simpleTitle?.trim() || item.title?.trim() || item.id;
+  const base = text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 90)
+    .replace(/-+$/g, '');
+  return base || String(item.id);
+}

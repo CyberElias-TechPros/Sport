@@ -3,15 +3,17 @@
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { Suspense, useEffect, useMemo, useState } from 'react';
-import { loadNews, type LoadResult, type LiveNewsItem } from '@/lib/news-live';
-import { LiveNewsCard } from '../../live-news-card';
+import { loadNews, liveSlug, type LoadResult, type LiveNewsItem } from '@/lib/news-live';
+import { LiveNewsCard, ImagePlaceholder } from '../../live-news-card';
 
 const RELATED_COUNT = 5;
 
 function LiveArticleDetail() {
   const params = useParams<{ id: string }>();
   const apiBaseUrl = (typeof process !== 'undefined' ? process.env.NEXT_PUBLIC_NEWS_API_URL : undefined) || null;
-  const id = params?.id ?? '';
+  // The [id] segment now holds a readable slug (/news/live/<slug>), with a
+  // numeric id fallback so any older /news/live/<numeric> links still resolve.
+  const slugParam = params?.id ?? '';
 
   const [result, setResult] = useState<LoadResult | null>(null);
   const [loading, setLoading] = useState(true);
@@ -19,25 +21,28 @@ function LiveArticleDetail() {
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    // Load the full set (no limit) so any item can be looked up by id.
+    // Load the full set (no limit) so any item can be looked up by slug.
     loadNews(apiBaseUrl, { limit: 20000 })
       .then((r) => { if (!cancelled) setResult(r); })
       .catch(() => { if (!cancelled) setResult({ items: [], source: 'none', error: 'could not load' }); })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [apiBaseUrl, id]);
+  }, [apiBaseUrl, slugParam]);
 
-  const item: LiveNewsItem | undefined = useMemo(
-    () => result?.items.find((i) => i.id === id),
-    [result, id],
-  );
+  const item: LiveNewsItem | undefined = useMemo(() => {
+    if (!result) return undefined;
+    const decoded = decodeURIComponent(slugParam);
+    return result.items.find(
+      (i) => liveSlug(i) === decoded || String(i.id) === decoded,
+    );
+  }, [result, slugParam]);
 
   const related: LiveNewsItem[] = useMemo(() => {
     if (!result || !item) return [];
-    const sameSource = result.items.filter((i) => i.id !== id && i.sourceName && i.sourceName === item.sourceName);
-    const sameCat = result.items.filter((i) => i.id !== id && i.category && i.category === item.category && !(i.sourceName && i.sourceName === item.sourceName));
+    const sameSource = result.items.filter((i) => i.id !== item.id && i.sourceName && i.sourceName === item.sourceName);
+    const sameCat = result.items.filter((i) => i.id !== item.id && i.category && i.category === item.category && !(i.sourceName && i.sourceName === item.sourceName));
     return [...sameSource, ...sameCat].slice(0, RELATED_COUNT);
-  }, [result, item, id]);
+  }, [result, item]);
 
   if (loading) {
     return (
@@ -88,7 +93,9 @@ function LiveArticleDetail() {
           loading="lazy"
           style={{ width: '100%', maxHeight: 380, objectFit: 'cover', borderRadius: 12, margin: '0 0 18px' }}
         />
-      ) : null}
+      ) : (
+        <ImagePlaceholder item={item} />
+      )}
 
       {isUnavailable ? (
         <div style={{ background: '#f6f6f6', border: '1px solid #e5e5e5', borderRadius: 10, padding: 16, color: '#444', lineHeight: 1.6 }}>

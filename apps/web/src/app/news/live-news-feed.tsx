@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { loadNews, sourceLabel, type LoadResult, type LiveNewsItem } from '@/lib/news-live';
+import { loadNews, sourceLabel, liveSlug, type LoadResult, type LiveNewsItem } from '@/lib/news-live';
 import { LiveNewsCard } from './live-news-card';
 
 type Props = {
@@ -115,7 +115,7 @@ export default function LiveNewsFeed({ apiBaseUrl, replaceStatic = false }: Prop
             {stubs.map((item) => (
               <Link
                 key={item.id}
-                href={`/news/live/${encodeURIComponent(item.id)}`}
+                href={`/news/live/${encodeURIComponent(liveSlug(item))}`}
                 style={{
                   display: 'block', padding: 10, border: '1px solid #eee', borderRadius: 8,
                   fontSize: '0.85rem', color: '#333', textDecoration: 'none', background: '#fafafa',
